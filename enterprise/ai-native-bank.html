@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AI-Native Bank Delivery</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
+<style>
+/* Layout: one 680px reading column; diagrams break out to 980px. Colour encodes who acts; stripes and dashes repeat it for greyscale print. */
+:root{
+  --bg:#f5f6f7; --surface:#ffffff; --fg:#17212b; --muted:#5d6874; --line:#d5dae0; --grid:#e7eaee;
+  --human:#245a96; --human-bg:#e4ecf6;
+  --agent:#167a6c; --agent-bg:#e0f1ee;
+  --control:#9a5a06; --control-bg:#f8ecda;
+  --body:"IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, Consolas, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#11171d; --surface:#18212a; --fg:#e4e9ee; --muted:#9ba6b1; --line:#2c3743; --grid:#222c36;
+  --human:#8fb7e8; --human-bg:#1c2c3f;
+  --agent:#62cbbb; --agent-bg:#14302c;
+  --control:#e9b061; --control-bg:#33260f; color-scheme:dark;}}
+:root[data-theme="dark"]{
+  --bg:#11171d; --surface:#18212a; --fg:#e4e9ee; --muted:#9ba6b1; --line:#2c3743; --grid:#222c36;
+  --human:#8fb7e8; --human-bg:#1c2c3f;
+  --agent:#62cbbb; --agent-bg:#14302c;
+  --control:#e9b061; --control-bg:#33260f; color-scheme:dark;}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:17px;line-height:1.6;
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:48px 96px}
+.col{max-width:680px;margin:0 auto}
+.wide{max-width:980px;margin:0 auto}
+h1,h2{text-wrap:balance;line-height:1.2;margin:0;font-weight:600}
+h1{font-size:clamp(2rem,4.5vw,2.6rem);letter-spacing:-.015em}
+h2{font-size:1.35rem;margin-top:56px}
+p{margin:12px 0}
+ol,ul{padding-left:22px;margin:12px 0}
+li{margin:5px 0}
+.thesis{font-size:1.2rem;line-height:1.5;margin-top:16px}
+.meta{font-size:.85rem;color:var(--muted);margin:0 0 8px}
+.small{font-size:.86rem;color:var(--muted)}
+code{font-family:var(--mono);font-size:.85em}
+.h{color:var(--human);font-weight:600} .a{color:var(--agent);font-weight:600} .c{color:var(--control);font-weight:600}
+
+figure{margin:24px 0 0}
+.fig{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:20px;overflow-x:auto}
+.fig svg{display:block;width:100%;min-width:900px;height:auto}
+figcaption{max-width:680px;margin:10px auto 0;font-size:.86rem;color:var(--muted)}
+
+svg text{font-family:var(--body);fill:var(--fg)}
+svg .t13{font-size:13px} svg .t12{font-size:12px} svg .t11{font-size:11px}
+svg .b{font-weight:600} svg .m{fill:var(--muted)} svg .ta{fill:var(--agent)}
+svg .box{fill:var(--surface);stroke:var(--line);stroke-width:1.2}
+svg .bh{fill:var(--human-bg);stroke:var(--human);stroke-width:1.2}
+svg .ba{fill:url(#stripe);stroke:var(--agent);stroke-width:1.2}
+svg .bc{fill:var(--control-bg);stroke:var(--control);stroke-width:1.4;stroke-dasharray:4 2}
+svg .dash{fill:none;stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4}
+svg .ln{stroke:var(--muted);stroke-width:1.2;fill:none}
+svg .dot{stroke:var(--fg);stroke-width:1.4;stroke-dasharray:1.5 3.5;stroke-linecap:round;fill:none}
+svg .grid{stroke:var(--grid);stroke-width:1}
+svg .lane{fill:var(--bg)}
+svg .stripe-bg{fill:var(--agent-bg)} svg .stripe-fg{stroke:var(--agent);stroke-width:1.5;opacity:.45}
+
+.tbl{overflow-x:auto;margin-top:14px}
+table{border-collapse:collapse;width:100%;font-size:.9rem;min-width:520px}
+th,td{text-align:left;vertical-align:top;padding:8px 14px 8px 0;border-bottom:1px solid var(--line)}
+th{font-size:.8rem;color:var(--muted);font-weight:500}
+td:first-child{font-weight:600;white-space:nowrap}
+
+.request{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin-top:16px;font-size:.9rem}
+.request .top{font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.request dl{display:grid;grid-template-columns:96px 1fr;gap:5px 14px;margin:10px 0 0}
+.request dt{color:var(--muted)}
+.request dd{margin:0}
+.sources{margin-top:48px;font-size:.82rem;color:var(--muted)}
+.sources ul{padding-left:18px}
+a{color:var(--human)}
+@media (max-width:600px){
+  .request dl{grid-template-columns:1fr;gap:1px}
+  .request dd{margin-bottom:7px}
+  h2{margin-top:44px}
+}
+:focus-visible{outline:2px solid var(--human);outline-offset:2px}
+</style>
+
+<header class="col">
+  <p class="meta">AI Team Blueprint · enterprise extension · working draft</p>
+  <h1>AI-Native Bank Delivery</h1>
+  <p class="thesis">AI has made building software fast, but approvals have not changed. A bank's delivery speed now depends on redesigning how risk, legal and brand oversee change, not on faster coding.</p>
+</header>
+
+<main>
+<section class="col">
+  <h2>What changed</h2>
+  <ul>
+    <li>AI agents can now produce a first working version of a feature in days.</li>
+    <li>Review and approval have not changed: the same lawyers, the same risk headcount, the same weekly change board.</li>
+    <li>The bottleneck has moved from building to oversight. Adding AI to today's approval steps makes the queue longer, not shorter.</li>
+    <li>Product managers still spend much of their week turning tickets, designs and specs into decks, documents and emails for stakeholders. Agents can now do that on demand.</li>
+  </ul>
+  <h2>Four operating principles</h2>
+  <ol>
+    <li><strong>People decide; agents do the work.</strong> Every agent acts for a named person who is accountable for what it produces.</li>
+    <li><strong>Automate every check that can be automated, and run it on every change.</strong> People spend their attention on judgement, exceptions and sampling.</li>
+    <li><strong>Decouple teams rather than synchronise them.</strong> The goal is fewer dependencies between teams, not a shared timetable.</li>
+    <li><strong>Stakeholders self-serve.</strong> Risk, legal, brand, finance and product owners question the work directly through their own agents, asynchronously and at their own pace, without waiting for a briefing or a meeting slot. They can raise a question or a risk the moment they spot it, and it is logged and routed to the right owner. Product managers stop translating and spend that time on product decisions.</li>
+  </ol>
+</section>
+
+<section class="wide">
+  <div class="col">
+    <h2>Who is in it</h2>
+    <p>Product pods of two to three people own a service end to end, and each person works with their own agents. A platform team provides the shared tooling. Risk, legal and brand publish rules and standing conditions instead of reviewing documents. Business analysis, QA and release management move into the pods and the automated checks.</p>
+  </div>
+  <figure>
+    <div class="fig">
+      <svg viewBox="0 0 960 410" role="img" aria-labelledby="orgT orgD">
+        <title id="orgT">Org chart</title>
+        <desc id="orgD">Business functions (financial product owners, marketing and finance) form a separate structure with their own reporting lines, with a dotted line from the financial product owner to each pod's product lead. Within the delivery business line, an accountable executive oversees a platform team, a core banking team, product pods and Line 1 risk. Outside the business line, the control plane holds Line 2 risk, legal and compliance, brand, and security and privacy. Line 2 reports to the Chief Risk Officer. Internal audit sits apart from both. A decision layer connects the pods, Line 1, the control plane and the business functions.</desc>
+        <defs>
+          <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" class="stripe-bg"/><line x1="0" y1="0" x2="0" y2="6" class="stripe-fg"/>
+          </pattern>
+        </defs>
+
+        <rect x="200" y="10" width="260" height="56" rx="6" class="bh"/>
+        <text x="330" y="32" text-anchor="middle" class="t13 b">Accountable executive (FAR)</text>
+        <text x="330" y="52" text-anchor="middle" class="t12 m">delivers within board risk appetite</text>
+        <rect x="670" y="10" width="130" height="56" rx="6" class="box"/>
+        <text x="735" y="32" text-anchor="middle" class="t12 b">Chief Risk Officer</text>
+        <text x="735" y="50" text-anchor="middle" class="t11 m">Line 2 reports here</text>
+        <rect x="814" y="10" width="126" height="56" rx="6" class="dash"/>
+        <text x="877" y="30" text-anchor="middle" class="t12 b">Internal audit</text>
+        <text x="877" y="45" text-anchor="middle" class="t11 m">audits the controls</text>
+        <text x="877" y="58" text-anchor="middle" class="t11 m">and the ledger</text>
+        <rect x="10" y="10" width="176" height="56" rx="6" class="dash"/>
+        <text x="24" y="28" class="t12 b">Business functions</text>
+        <text x="24" y="44" class="t11">Financial product (P&amp;L)</text>
+        <text x="24" y="58" class="t11">Marketing, finance</text>
+
+        <path d="M330 66 V76 M735 66 V104" class="ln"/>
+
+        <rect x="10" y="76" width="630" height="260" rx="8" class="dash"/>
+        <text x="24" y="94" class="t11 m">Business line</text>
+
+        <rect x="24" y="104" width="190" height="128" rx="6" class="box"/>
+        <text x="38" y="128" class="t13 b">Platform team</text>
+        <text x="38" y="152" class="t12">Evidence ledger</text>
+        <text x="38" y="172" class="t12">Risk-tier router</text>
+        <text x="38" y="192" class="t12">Agent tooling, feature flags</text>
+        <text x="38" y="212" class="t12">Design system</text>
+        <rect x="24" y="244" width="190" height="80" rx="6" class="box"/>
+        <text x="38" y="268" class="t13 b">Core banking</text>
+        <text x="38" y="288" class="t12 m">specialist team,</text>
+        <text x="38" y="306" class="t12 m">not split into pods</text>
+
+        <rect x="236" y="110" width="242" height="214" rx="6" class="box" opacity=".55"/>
+        <rect x="228" y="104" width="242" height="214" rx="6" class="box"/>
+        <text x="242" y="128" class="t13 b">Product pods</text>
+        <text x="242" y="146" class="t12 m">one per service</text>
+        <rect x="242" y="158" width="68" height="64" rx="5" class="bh"/>
+        <rect x="315" y="158" width="68" height="64" rx="5" class="bh"/>
+        <rect x="388" y="158" width="68" height="64" rx="5" class="bh"/>
+        <text x="276" y="178" text-anchor="middle" class="t12 b">Product</text>
+        <text x="276" y="194" text-anchor="middle" class="t12 b">lead</text>
+        <text x="276" y="212" text-anchor="middle" class="t11 ta">+ agents</text>
+        <text x="349" y="178" text-anchor="middle" class="t12 b">Design</text>
+        <text x="349" y="194" text-anchor="middle" class="t12 b">engineer</text>
+        <text x="349" y="212" text-anchor="middle" class="t11 ta">+ agents</text>
+        <text x="422" y="178" text-anchor="middle" class="t12 b">Product</text>
+        <text x="422" y="194" text-anchor="middle" class="t12 b">engineer</text>
+        <text x="422" y="212" text-anchor="middle" class="t11 ta">+ agents</text>
+        <text x="242" y="250" class="t12 m">Code is approved by a second</text>
+        <text x="242" y="268" class="t12 m">engineer, never its author.</text>
+        <text x="242" y="292" class="t12 m">Pods run what they build.</text>
+
+        <rect x="492" y="104" width="134" height="220" rx="6" class="bc"/>
+        <text x="506" y="128" class="t13 b">Line 1 risk</text>
+        <text x="506" y="150" class="t12">Runs the risk</text>
+        <text x="506" y="168" class="t12">process; advises</text>
+        <text x="506" y="186" class="t12">the risk owner</text>
+        <text x="506" y="216" class="t12">Pre-assesses</text>
+        <text x="506" y="234" class="t12">changes against</text>
+        <text x="506" y="252" class="t12">risk appetite</text>
+
+        <rect x="670" y="104" width="270" height="220" rx="6" class="bc"/>
+        <text x="686" y="128" class="t13 b">Control plane</text>
+        <text x="686" y="146" class="t12 m">publishes controls and standing conditions</text>
+        <text x="686" y="176" class="t12">Line 2 risk (independent)</text>
+        <text x="686" y="198" class="t12">Legal and compliance</text>
+        <text x="686" y="220" class="t12">Brand</text>
+        <text x="686" y="242" class="t12">Security and privacy</text>
+        <text x="686" y="290" class="t11 m">Line 2 reports to the CRO; the others</text>
+        <text x="686" y="306" class="t11 m">report to their own function heads.</text>
+
+        <path d="M180 66 V71 H221 V190 H242" class="dot"/>
+        <path d="M349 318 V352 M559 324 V352 M805 324 V352" class="ln"/>
+        <rect x="10" y="352" width="930" height="44" rx="6" class="ba"/>
+        <text x="26" y="379" class="t13"><tspan class="b">Decision layer.</tspan> Stakeholder agents in Teams, email and Jira, for risk, legal, brand and business functions. Every decision is logged.</text>
+      </svg>
+    </div>
+    <figcaption>Solid blue: delivery roles. Striped: agent-run. Dashed amber: risk, legal and brand. Dashed grey: organisational boundaries. Dotted line: each pod's product lead delivers against the financial product owner's P&amp;L, without reporting to them.</figcaption>
+  </figure>
+  <div class="col">
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Role</th><th>Accountable for</th><th>Agents do</th></tr></thead>
+        <tbody>
+          <tr><td>Product lead</td><td>Priorities, trade-offs, resolving stakeholder conflicts. No longer translates the work for stakeholders.</td><td>Draft briefs, triage escalations</td></tr>
+          <tr><td>Product engineer</td><td>Whether it works and is safe to ship; can explain any line of code</td><td>Write and test code</td></tr>
+          <tr><td>Design engineer</td><td>The customer experience, built in code</td><td>Generate variants, check brand and accessibility</td></tr>
+          <tr><td>Line 1 risk</td><td>Running the risk process, first-line monitoring, advising the risk owner</td><td>Pre-assess changes against risk appetite</td></tr>
+          <tr><td>Line 2 risk</td><td>Turning risk appetite into controls; sampling and challenge</td><td>Blind review of samples on a different AI vendor</td></tr>
+          <tr><td>Financial product, marketing</td><td>P&amp;L and commercial outcomes; standing conditions on pricing, offers and campaigns</td><td>P&amp;L and campaign views of the work</td></tr>
+          <tr><td>Legal, brand</td><td>Standing conditions, and the decision when one is triggered</td><td>Plain-language summaries, flag issues</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="wide">
+  <div class="col">
+    <h2>How a change ships</h2>
+    <p>A router applies fixed rules to assign each change a risk tier. The rules look at what the change touches: data, money, customer-facing content, and whether it can be rolled back. An AI reviewer can raise a tier but never lower it.</p>
+    <div class="tbl">
+      <table>
+        <thead><tr><th>Tier</th><th>Example</th><th>Who approves</th></tr></thead>
+        <tbody>
+          <tr><td>T0</td><td>Help-text fix, internal tool</td><td>Automatic, with evidence logged</td></tr>
+          <tr><td>T1</td><td>Layout change with no new data or money flow</td><td>Peer engineer and automated checks. Deemed approved after 48 hours only if no standing condition is triggered.</td></tr>
+          <tr><td>T2</td><td>Moves money, changes a disclosure, uses data in a new way</td><td>Business risk owner, advised by Line 1 risk, plus any triggered stakeholders</td></tr>
+          <tr><td>T3</td><td>New credit product, CPS 230 critical operation, data migration</td><td>Accountable executive, advised by Line 1 risk, after Line 2 review</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>Worked example: round-up savings, an illustrative T2 change. It is drawn to scale in days below.</p>
+  </div>
+  <figure>
+    <div class="fig">
+      <svg viewBox="0 0 960 480" role="img" aria-labelledby="procT procD">
+        <title id="procT">Timeline for one T2 change</title>
+        <desc id="procD">Discovery, days 0 to 6: brief, coded prototype, review by triggered stakeholders and six customers, then a build decision. Delivery, days 6 to 20: conditions become tests, agents build while automated controls run, peer approval and merge with the flag off on day 12, the business risk owner approves a staff pilot on day 12, staff use it days 13 to 15, the risk owner approves a 1% release on day 15, rollout to 100% by day 20. An evidence ledger runs underneath.</desc>
+        <defs>
+          <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" class="stripe-bg"/><line x1="0" y1="0" x2="0" y2="6" class="stripe-fg"/>
+          </pattern>
+        </defs>
+        <!-- x = 140 + 40 * day -->
+        <line x1="140" y1="32" x2="140" y2="466" class="grid"/>
+        <line x1="340" y1="32" x2="340" y2="466" class="grid"/>
+        <line x1="540" y1="32" x2="540" y2="466" class="grid"/>
+        <line x1="740" y1="32" x2="740" y2="466" class="grid"/>
+        <line x1="940" y1="32" x2="940" y2="466" class="grid"/>
+        <text x="140" y="22" text-anchor="middle" class="t11 m">Day 0</text>
+        <text x="340" y="22" text-anchor="middle" class="t11 m">5</text>
+        <text x="540" y="22" text-anchor="middle" class="t11 m">10</text>
+        <text x="740" y="22" text-anchor="middle" class="t11 m">15</text>
+        <text x="940" y="22" text-anchor="end" class="t11 m">20</text>
+
+        <rect x="0" y="40" width="130" height="150" rx="6" class="lane"/>
+        <text x="12" y="66" class="t13 b">Discovery</text>
+        <text x="12" y="86" class="t12 m">Should we build it?</text>
+        <rect x="140" y="48" width="40" height="20" rx="3" class="bh"/>
+        <text x="188" y="62" class="t12">Brief; risk tier set</text>
+        <rect x="180" y="76" width="80" height="20" rx="3" class="ba"/>
+        <text x="268" y="90" class="t12">Coded prototype</text>
+        <rect x="260" y="104" width="80" height="20" rx="3" class="bc"/>
+        <text x="348" y="118" class="t12">Triggered stakeholders review</text>
+        <rect x="260" y="132" width="80" height="20" rx="3" class="bh"/>
+        <text x="348" y="146" class="t12">Six customers try it</text>
+        <path d="M380 160 l9 10 l-9 10 l-9 -10 z" class="bh"/>
+        <text x="396" y="174" class="t12">Decision: build or drop</text>
+
+        <rect x="0" y="200" width="130" height="226" rx="6" class="lane"/>
+        <text x="12" y="226" class="t13 b">Delivery</text>
+        <text x="12" y="246" class="t12 m">Build and release</text>
+        <rect x="380" y="208" width="40" height="20" rx="3" class="bh"/>
+        <text x="428" y="222" class="t12">Conditions become tests</text>
+        <rect x="380" y="236" width="240" height="20" rx="3" class="ba"/>
+        <text x="628" y="250" class="t12">Agents build until tests pass</text>
+        <rect x="380" y="264" width="240" height="20" rx="3" class="bc"/>
+        <text x="628" y="278" class="t12">Automated controls on every change</text>
+        <path d="M620 292 l9 10 l-9 10 l-9 -10 z" class="bh"/>
+        <text x="636" y="306" class="t12">Peer approval; merged, flag off</text>
+        <path d="M620 320 l9 10 l-9 10 l-9 -10 z" class="bc"/>
+        <text x="636" y="334" class="t12">Risk owner approves staff pilot</text>
+        <rect x="660" y="348" width="80" height="20" rx="3" class="bh"/>
+        <text x="748" y="362" class="t12">500 staff, real accounts</text>
+        <path d="M740 376 l9 10 l-9 10 l-9 -10 z" class="bc"/>
+        <text x="756" y="390" class="t12">Risk owner approves 1%</text>
+        <rect x="740" y="404" width="200" height="20" rx="3" class="bh"/>
+        <text x="732" y="418" text-anchor="end" class="t12">Rollout 1% to 100%</text>
+
+        <rect x="140" y="436" width="800" height="30" rx="4" class="box"/>
+        <text x="12" y="456" class="t12 m">Underneath</text>
+        <text x="154" y="456" class="t12">Evidence ledger: every change, check and approval, with the exact version approved</text>
+      </svg>
+    </div>
+    <figcaption>Bars are activities and diamonds are decisions. Solid blue: pod. Striped: agents. Dashed amber: risk, legal and brand. One 20-minute meeting, on day 4, settles a brand and marketing disagreement.</figcaption>
+  </figure>
+  <div class="col">
+    <p class="small">This takes about three weeks from idea to customers. That figure and today's baseline are both estimates, so measure the bank's own lead time before quoting either.</p>
+  </div>
+</section>
+
+<section class="col">
+  <h2>How stakeholders take part</h2>
+  <p><strong>Self-serve, not translated.</strong> Product leads no longer write decks, briefing documents or summary emails to explain the work. Stakeholders ask their own agent, which reads the same tickets, designs, code and test results the pod uses and answers in the stakeholder's terms: P&amp;L, risk, legal or brand. Every answer links to its source. Access is read-only and scoped to what each stakeholder is entitled to see. The product lead's time goes to decisions and escalations, not translation.</p>
+  <p>Each stakeholder registers standing conditions once, for example "any change to fee disclosures comes to me". After that they see only the work that triggers one of them. Every condition has an owner and a response deadline. Each quarter it is scored on how often it changed an outcome, and conditions that rarely did are retired. Without that scoring, the change board reappears inside Teams.</p>
+  <div class="request" role="figure" aria-label="Example decision request">
+    <div class="top">Decision request SAV-212 · due Thursday</div>
+    <dl>
+      <dt>Decision</dt><dd>Approve round-up savings for build</dd>
+      <dt>Why you</dt><dd>Your condition "transfer disclosures" was triggered</dd>
+      <dt>Version</dt><dd>Prototype v4, build <code>a91f3c</code></dd>
+      <dt>Tier</dt><dd>T2. No reply is not approval.</dd>
+      <dt>Options</dt><dd>Approve · approve with conditions · ask · raise a risk · object · request a meeting</dd>
+    </dl>
+  </div>
+  <ul>
+    <li><strong>An approval covers only the version seen.</strong> The AI summary helps the reviewer, but it is not evidence.</li>
+    <li><strong>Conditions become tests.</strong> If a later change breaks one, the decision reopens.</li>
+    <li><strong>The agent never decides.</strong> Conflicting positions go to the product lead as a single decision with the options set out.</li>
+  </ul>
+</section>
+
+<section class="col">
+  <h2>Where it goes wrong</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Risk</th><th>Countermeasure</th></tr></thead>
+      <tbody>
+        <tr><td>Consultation creep</td><td>Score conditions quarterly and retire the ones that rarely change an outcome</td></tr>
+        <tr><td>Rubber-stamping</td><td>Plant known faults and publish who catches them</td></tr>
+        <tr><td>Correlated AI errors</td><td>Use a different vendor for Line 2, review blind, and keep human sampling. This reduces the risk but does not remove it.</td></tr>
+        <tr><td>Prompt injection</td><td>Reviewer agents hold no approval rights and no secrets, deterministic controls back them up, and injection canaries are tested regularly</td></tr>
+        <tr><td>Coupling and funding</td><td>Pilot on a journey that is already separate from core systems, and agree product funding first</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">The model is designed to operate within existing CPS 230, CPS 234 and SOX change-management controls. Confirm this with internal audit before the pilot.</p>
+</section>
+
+<section class="col">
+  <h2>How to start</h2>
+  <ol>
+    <li><strong>Baseline, 2 weeks.</strong> For the last 20 features shipped, count the approvals, how long each waited, and whether any changed the outcome. If fewer than one in five did, the bank's own data makes the case. Also ask product managers to log a fortnight of hours spent preparing stakeholder material, since that is the time self-serve should recover.</li>
+    <li><strong>Pilot, 90 days.</strong> Pick one journey that is not a critical operation. Staff it with two pods, one Line 2 control engineer, one lawyer writing rules, and the brand system owner. Track:
+      <ul>
+        <li>idea-to-customer time</li>
+        <li>decisions per feature</li>
+        <li>wait per decision</li>
+        <li>product lead hours spent preparing stakeholder material (target: near zero)</li>
+        <li>stakeholder hit rate: how often a triggered stakeholder changes the outcome</li>
+        <li>planted-fault catch rate</li>
+        <li>change failure rate, since DORA links AI adoption to lower stability</li>
+      </ul></li>
+    <li><strong>Stop at day 60 if</strong> any of these is true:
+      <ul>
+        <li>fewer than 30% of triggered stakeholders change anything</li>
+        <li>features still need five or more decisions</li>
+        <li>pod members cannot explain agent-written code chosen at random</li>
+      </ul></li>
+  </ol>
+</section>
+
+<section class="col sources">
+  <strong>Sources</strong>
+  <ul>
+    <li><a href="https://dora.dev/capabilities/streamlining-change-approval/">DORA: streamlining change approval</a></li>
+    <li><a href="https://blog.google/technology/developers/dora-report-2025/">Google: DORA 2025 report</a></li>
+    <li><a href="https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai">APRA: letter to industry on AI, April 2026</a></li>
+    <li><a href="https://arxiv.org/abs/2506.07962v1">Kim et al.: correlated errors in large language models</a></li>
+    <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-comment-control-github-prompt-injection-20/">CSA: prompt injection in AI code-review actions</a></li>
+  </ul>
+</section>
+</main>
+
+</html>
