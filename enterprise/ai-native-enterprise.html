@@ -89,202 +89,42 @@ a{color:var(--human)}
 }
 :focus-visible{outline:2px solid var(--human);outline-offset:2px}
 </style>
+<style>h3{font-size:1.1rem;font-weight:600;margin:28px 0 0}</style>
 
 <header class="col">
-  <p class="meta">AI Team Blueprint · enterprise extension · working draft</p>
+  <p class="meta">Design document</p>
   <h1>AI-Native Enterprise Delivery</h1>
+  <p class="thesis">How a large regulated enterprise can organise people, AI agents and oversight to deliver change faster and more safely.</p>
 </header>
 
 <main>
 <section class="col">
+  <h2>Summary</h2>
   <dl class="scqa">
-    <dt>Situation</dt>
-    <dd>Large enterprises ship change through a familiar model: agile squads, specialist roles, stage gates and approval boards. Risk, legal and brand review documents that product managers prepare for them.</dd>
-    <dt>Complication</dt>
-    <dd>AI agents can now build a working version of a feature in days, but oversight has not changed. The same reviewers sit on the same weekly boards, and product managers still spend much of their week turning tickets and specs into decks and emails. Adding AI to today's gates makes the queue longer, and it adds new risks: correlated AI errors, prompt injection and rubber-stamping.</dd>
-    <dt>Question</dt>
-    <dd>How should an enterprise organise people, agents and oversight to lift team velocity and outcomes, and be safer than it is today?</dd>
-    <dt>Answer</dt>
-    <dd class="ans">Redesign oversight, not just coding. Small accountable pods work with agents. Risk, legal and brand publish rules that run on every change, and risk tiers decide how many people are involved. Agents apply those risk checks and controls to every change, every time, so automated checks cover every change, human judgement is sampled by risk, and the people in risk and control spend their time on judgement. Stakeholders get immediate plain-English answers from agents instead of briefings. The workflow changes from a relay of hand-offs and stage gates to two continuous tracks, discovery and delivery, paced by risk instead of the calendar. Every decision is logged. Prove the model with a 90-day measured run against the organisation's own baseline, after cheap tests of the riskiest assumptions.</dd>
+    <dt>Situation</dt><dd>Large enterprises deliver change through agile teams, specialist hand-offs, stage gates and approval boards. Risk, legal and brand functions review documents that product managers prepare for them.</dd>
+    <dt>Complication</dt><dd>AI agents can now produce working software in days, but oversight has not changed. Reviews still happen at the same boards, on the same calendars, and product managers still spend much of their time translating technical work for stakeholders. Adding AI to this process increases the volume of change waiting for review and introduces new risks, including correlated AI errors and prompt injection.</dd>
+    <dt>Question</dt><dd>How should the enterprise organise people, agents and oversight to raise the velocity of the whole delivery team while reducing risk?</dd>
+    <dt>Answer</dt><dd class="ans">Redesign oversight, not only engineering. Small accountable teams work with agents. Control functions publish rules that run automatically on every change. Each change's risk determines how many people review it. People approve what a change must do, and machines verify that it does it. Stakeholders query the work directly instead of waiting for briefings. Delivery moves from a sequence of hand-offs to two continuous tracks, paced by risk rather than by the calendar. The target is three times the current velocity for the whole delivery team, with larger gains on low-risk work.</dd>
   </dl>
-  <h2>The cost of standing still</h2>
-  <p>Keeping today's delivery model costs a large regulated enterprise tens of millions a year: value that arrives late, skilled people doing non-building work, and change failures that heavyweight approval does not prevent. Adding AI tools to the same process makes all three worse.</p>
-  <div class="tbl">
-    <table>
-      <thead><tr><th>Cost</th><th>Evidence</th></tr></thead>
-      <tbody>
-        <tr><td>Delay</td><td>Top-quartile software organisations grew revenue 4 to 5 times faster than bottom-quartile ones (McKinsey, correlation)</td></tr>
-        <tr><td>People</td><td>Half of developers and managers lose more than 10 hours a week to organisational friction; about 16% of developer time is coding (Atlassian 2025)</td></tr>
-        <tr><td>Risk</td><td>TSB 2018: about £330m plus a £48.65m fine. Knight Capital 2012: $460m in 45 minutes. Approval boards do not lower change failure rates (DORA)</td></tr>
-        <tr><td>AI without redesign</td><td>98% more pull requests merged, review time up 91%, no organisation-level gain (Faros 2025)</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="small">Illustration (estimate): for 50 teams of 8, about $28m to $135m a year in locked-up people time, delayed value and change failures. Sources and assumptions are in the design document.</p>
-
-  <h2>Seven pillars</h2>
-  <ol>
-    <li><strong>Accountable pods.</strong> People decide; agents do the work. Every agent acts for a named person.</li>
-    <li><strong>Oversight as code.</strong> Risk, legal and brand publish rules and standing conditions that run on every change.</li>
-    <li><strong>Risk sets the pace.</strong> Risk tiers decide how many people are involved, and teams are decoupled so nobody waits on another team's calendar.</li>
-    <li><strong>Verify intent, not lines.</strong> A person other than the builder approves the tests; machines verify the code.</li>
-    <li><strong>Stakeholders self-serve.</strong> Immediate, sourced answers in plain English, and decisions made asynchronously.</li>
-    <li><strong>Evidence by construction.</strong> Every change, check and decision is recorded as it happens.</li>
-    <li><strong>Measured, durable and adaptable.</strong> Whole-team velocity per risk tier; settings as parameters; vendors swappable.</li>
-  </ol>
-  <p><strong>Self-serve in practice.</strong> Risk, legal, brand, finance and product owners can ask an agent about a feature at any moment and get an immediate, sourced answer in plain English, drawn from the live tickets, designs, code and test results. Nobody waits for the product manager, a briefing pack or a meeting slot, and each stakeholder works at their own pace. They can raise a question or a risk the moment they spot it, and it is logged and routed to the right owner. Product managers stop translating and spend that time on product decisions.</p>
 </section>
-
-<section class="wide">
-  <div class="col">
-    <h2>Who is in it</h2>
-    <p>Product pods of two to three people own a service end to end, and each person works with their own agents. A platform team provides the shared tooling. Risk, legal and brand publish rules and standing conditions instead of reviewing documents. Business analysis, QA and release management move into the pods and the automated checks.</p>
-  </div>
-  <figure>
-    <div class="fig">
-      <svg viewBox="0 0 960 410" role="img" aria-labelledby="orgT orgD">
-        <title id="orgT">Org chart</title>
-        <desc id="orgD">Business functions (product owners, marketing and finance) form a separate structure with their own reporting lines, with a dotted line from the product owner to each pod's product lead. Within the delivery business line, an accountable executive oversees a platform team, a core platforms team, product pods and Line 1 risk. Outside the business line, the control plane holds Line 2 risk, legal and compliance, brand, and security and privacy. Line 2 reports to the Chief Risk Officer. Internal audit sits apart from both. A decision layer connects the pods, Line 1, the control plane and the business functions.</desc>
-        <defs>
-          <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="6" height="6" class="stripe-bg"/><line x1="0" y1="0" x2="0" y2="6" class="stripe-fg"/>
-          </pattern>
-        </defs>
-
-        <rect x="200" y="10" width="260" height="56" rx="6" class="bh"/>
-        <text x="330" y="32" text-anchor="middle" class="t13 b">Accountable executive</text>
-        <text x="330" y="52" text-anchor="middle" class="t12 m">delivers within board risk appetite</text>
-        <rect x="670" y="10" width="130" height="56" rx="6" class="box"/>
-        <text x="735" y="32" text-anchor="middle" class="t12 b">Chief Risk Officer</text>
-        <text x="735" y="50" text-anchor="middle" class="t11 m">Line 2 reports here</text>
-        <rect x="814" y="10" width="126" height="56" rx="6" class="dash"/>
-        <text x="877" y="30" text-anchor="middle" class="t12 b">Internal audit</text>
-        <text x="877" y="45" text-anchor="middle" class="t11 m">audits the controls</text>
-        <text x="877" y="58" text-anchor="middle" class="t11 m">and the ledger</text>
-        <rect x="10" y="10" width="176" height="56" rx="6" class="dash"/>
-        <text x="24" y="28" class="t12 b">Business functions</text>
-        <text x="24" y="44" class="t11">Product owners (P&amp;L)</text>
-        <text x="24" y="58" class="t11">Marketing, finance</text>
-
-        <path d="M330 66 V76 M735 66 V104" class="ln"/>
-
-        <rect x="10" y="76" width="630" height="260" rx="8" class="dash"/>
-        <text x="24" y="94" class="t11 m">Business line</text>
-
-        <rect x="24" y="104" width="190" height="128" rx="6" class="box"/>
-        <text x="38" y="128" class="t13 b">Platform team</text>
-        <text x="38" y="152" class="t12">Evidence ledger</text>
-        <text x="38" y="172" class="t12">Risk-tier router</text>
-        <text x="38" y="192" class="t12">Agent tooling, feature flags</text>
-        <text x="38" y="212" class="t12">Design system</text>
-        <rect x="24" y="244" width="190" height="80" rx="6" class="box"/>
-        <text x="38" y="268" class="t13 b">Core platforms</text>
-        <text x="38" y="288" class="t12 m">specialist team,</text>
-        <text x="38" y="306" class="t12 m">not split into pods</text>
-
-        <rect x="236" y="110" width="242" height="214" rx="6" class="box" opacity=".55"/>
-        <rect x="228" y="104" width="242" height="214" rx="6" class="box"/>
-        <text x="242" y="128" class="t13 b">Product pods</text>
-        <text x="242" y="146" class="t12 m">one per service</text>
-        <rect x="242" y="158" width="68" height="64" rx="5" class="bh"/>
-        <rect x="315" y="158" width="68" height="64" rx="5" class="bh"/>
-        <rect x="388" y="158" width="68" height="64" rx="5" class="bh"/>
-        <text x="276" y="178" text-anchor="middle" class="t12 b">Product</text>
-        <text x="276" y="194" text-anchor="middle" class="t12 b">lead</text>
-        <text x="276" y="212" text-anchor="middle" class="t11 ta">+ agents</text>
-        <text x="349" y="178" text-anchor="middle" class="t12 b">Design</text>
-        <text x="349" y="194" text-anchor="middle" class="t12 b">engineer</text>
-        <text x="349" y="212" text-anchor="middle" class="t11 ta">+ agents</text>
-        <text x="422" y="178" text-anchor="middle" class="t12 b">Product</text>
-        <text x="422" y="194" text-anchor="middle" class="t12 b">engineer</text>
-        <text x="422" y="212" text-anchor="middle" class="t11 ta">+ agents</text>
-        <text x="242" y="250" class="t12 m">Tests approved by someone</text>
-        <text x="242" y="268" class="t12 m">other than the builder.</text>
-        <text x="242" y="292" class="t12 m">Pods run what they build.</text>
-
-        <rect x="492" y="104" width="134" height="220" rx="6" class="bc"/>
-        <text x="506" y="128" class="t13 b">Line 1 risk</text>
-        <text x="506" y="150" class="t12">Runs the risk</text>
-        <text x="506" y="168" class="t12">process; advises</text>
-        <text x="506" y="186" class="t12">the risk owner</text>
-        <text x="506" y="216" class="t12">Pre-assesses</text>
-        <text x="506" y="234" class="t12">changes against</text>
-        <text x="506" y="252" class="t12">risk appetite</text>
-
-        <rect x="670" y="104" width="270" height="220" rx="6" class="bc"/>
-        <text x="686" y="128" class="t13 b">Control plane</text>
-        <text x="686" y="146" class="t12 m">publishes controls and standing conditions</text>
-        <text x="686" y="176" class="t12">Line 2 risk (independent)</text>
-        <text x="686" y="198" class="t12">Legal and compliance</text>
-        <text x="686" y="220" class="t12">Brand</text>
-        <text x="686" y="242" class="t12">Security and privacy</text>
-        <text x="686" y="290" class="t11 m">Line 2 reports to the CRO; the others</text>
-        <text x="686" y="306" class="t11 m">report to their own function heads.</text>
-
-        <path d="M180 66 V71 H221 V190 H242" class="dot"/>
-        <path d="M349 318 V352 M559 324 V352 M805 324 V352" class="ln"/>
-        <rect x="10" y="352" width="930" height="44" rx="6" class="ba"/>
-        <text x="26" y="379" class="t13"><tspan class="b">Decision layer.</tspan> Stakeholder agents in Teams, email and Jira, for risk, legal, brand and business functions. Every decision is logged.</text>
-      </svg>
-    </div>
-    <figcaption>Solid blue: delivery roles. Striped: agent-run. Dashed amber: risk, legal and brand. Dashed grey: organisational boundaries. Dotted line: each pod's product lead delivers against the product owner's P&amp;L, without reporting to them.</figcaption>
-  </figure>
-  <div class="col">
-    <div class="tbl">
-      <table>
-        <thead><tr><th>Role</th><th>Accountable for</th><th>Agents do</th></tr></thead>
-        <tbody>
-          <tr><td>Product lead</td><td>Priorities, trade-offs, resolving stakeholder conflicts. No longer translates the work for stakeholders.</td><td>Draft briefs, triage escalations</td></tr>
-          <tr><td>Product engineer</td><td>Whether it works and is safe to ship; can explain any sampled piece of agent-written code</td><td>Write and test code</td></tr>
-          <tr><td>Design engineer</td><td>The customer experience, built in code</td><td>Generate variants, check brand and accessibility</td></tr>
-          <tr><td>Line 1 risk</td><td>Running the risk process, first-line monitoring, advising the risk owner</td><td>Pre-assess changes against risk appetite</td></tr>
-          <tr><td>Line 2 risk</td><td>Turning risk appetite into controls; sampling and challenge</td><td>Blind review of samples on a different AI vendor</td></tr>
-          <tr><td>Product owners, marketing</td><td>P&amp;L and commercial outcomes; standing conditions on pricing, offers and campaigns</td><td>P&amp;L and campaign views of the work</td></tr>
-          <tr><td>Legal, brand</td><td>Standing conditions, and the decision when one is triggered</td><td>Plain-language summaries, flag issues</td></tr>
-        </tbody>
-      </table>
-    </div>
-  </div>
+<section class="col">
+  <h2>The cost of the current model</h2>
+  <p>The current model costs a large enterprise in three ways: value delivered late, skilled people occupied with non-delivery work, and change failures that approval boards do not prevent. Adding AI tools without changing the process increases all three.</p>
+  <div class="tbl"><table><thead><tr><th>Cost</th><th>Evidence</th></tr></thead><tbody><tr><td>Delay</td><td>Organisations in the top quartile for software capability grew revenue four to five times faster than those in the bottom quartile (<a href="https://www.mckinsey.com/capabilities/operations/our-insights/developer-velocity-how-software-excellence-fuels-business-performance">McKinsey</a>). The relationship is a correlation, not proof of cause.</td></tr><tr><td>Capacity</td><td>Half of developers and managers lose more than ten hours a week to organisational friction, and about 16% of developer time is spent writing code (<a href="https://www.atlassian.com/blog/developer/developer-experience-report-2025">Atlassian, 2025</a>).</td></tr><tr><td>Failure</td><td>TSB's failed 2018 platform migration cost it about £330m, including £125m in customer compensation, as the bank reported in February 2019 (<a href="https://www.itpro.com/business-strategy/it-infrastructure/369753/tsb-bank-fined-48-million-over-botched-it-upgrade">ITPro</a>), followed by a £48.65m regulatory fine in 2022 (<a href="https://www.fca.org.uk/news/press-releases/tsb-fined-ps4865m-operational-resilience-failings">FCA</a>). Knight Capital lost over $460m in 45 minutes from a faulty deployment (<a href="https://www.sec.gov/news/press-release/2013-222">SEC</a>). Over 90% of large enterprises estimate an hour of downtime costs more than $300,000 (<a href="https://itic-corp.com/?p=3152">ITIC, 2024</a>).</td></tr><tr><td>Approval boards</td><td>Formal external change approval shows no link to lower change failure rates and is associated with slower delivery (<a href="https://dora.dev/capabilities/streamlining-change-approval/">DORA</a>).</td></tr><tr><td>AI without redesign</td><td>Teams with high AI adoption merged 98% more pull requests, but review time rose 91% and organisation-level delivery did not improve (<a href="https://www.faros.ai/blog/ai-productivity-paradox-report-2025">Faros, 2025</a>). Experienced developers using AI were 19% slower while believing they were 20% faster (<a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR, 2025</a>).</td></tr></tbody></table></div>
+  <p>For an enterprise with 50 delivery teams of eight people, we estimate the annual cost at $28m to $135m. This comprises $9m to $15m of capacity lost to non-delivery work, $18m to $90m of value delayed by a four-month lead time, and $1m to $30m in expected change-failure costs. It excludes rare, severe failures of the TSB or Knight Capital kind. The largest variables are the value of a feature per month and the gap in lead time, and both should be measured first.</p>
 </section>
-
+<section class="col">
+  <h2>The target state</h2>
+  <div class="tbl"><table><thead><tr><th></th><th>Current model</th><th>AI-native model</th></tr></thead><tbody><tr><td>Teams</td><td>Squads of eight to ten with specialist hand-offs</td><td>Teams of two to three, each person working with agents</td></tr><tr><td>Oversight</td><td>People review documents and attend boards</td><td>Rules run on every change; people judge exceptions</td></tr><tr><td>Approval</td><td>Every change follows the same path</td><td>The level of review depends on the change's risk</td></tr><tr><td>Code review</td><td>A person reads every change</td><td>A person approves the tests in advance; machines verify the code</td></tr><tr><td>Stakeholder engagement</td><td>Briefings, emails and meetings</td><td>Direct, on-demand answers from agents, with decisions recorded</td></tr><tr><td>Audit evidence</td><td>Assembled manually before an audit</td><td>Generated automatically as work happens</td></tr></tbody></table></div>
+</section>
 <section class="col">
   <h2>How the workflow changes</h2>
-  <p>Today's workflow is a relay: each specialist finishes a document and passes it on, and a calendar decides when the next person looks. In the AI-native workflow two tracks run continuously. <strong>Discovery</strong> decides what is worth building by building a cheap real version and showing it to people. <strong>Delivery</strong> builds only what discovery approved, and releases it as fast as its risk tier allows.</p>
-  <div class="tbl">
-    <table>
-      <thead><tr><th>Step</th><th>Today</th><th>AI-native</th></tr></thead>
-      <tbody>
-        <tr><td>Idea to brief</td><td>Requirements document, refined over sprints</td><td>One-page brief; risk tier and triggered stakeholders known on day 0</td></tr>
-        <tr><td>Design</td><td>Static designs signed off before code</td><td>A coded prototype on the real design system, built in days</td></tr>
-        <tr><td>Stakeholder input</td><td>Documents and meetings at each gate</td><td>Review the working prototype through their agents; decide asynchronously</td></tr>
-        <tr><td>Specification</td><td>Spec handed from analyst to engineer</td><td>Criteria and conditions written as tests, approved by someone other than the builder</td></tr>
-        <tr><td>Build</td><td>Engineers code in sprints</td><td>Agents code until tests pass; engineers own intent and quality</td></tr>
-        <tr><td>Test and review</td><td>QA phase, then line-by-line review</td><td>Machines verify every change; human review scales with tier</td></tr>
-        <tr><td>Release</td><td>Batched, after a change board</td><td>Continuous merge behind a flag, then staff, 1% and everyone, approved by tier</td></tr>
-        <tr><td>After release</td><td>Rarely measured</td><td>Outcome read, then keep, kill or iterate</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p><strong>The rhythm changes too.</strong> Scrum ties planning, review and retrospectives to one two-week clock. Here a daily written digest replaces the stand-up, planning becomes continuous flow with limits on work in progress, a weekly outcome review replaces the sprint review and retrospective, and strategy, funding and risk appetite are set quarterly.</p>
+  <p>Today's workflow is a relay in which each specialist completes a document and passes it on. In the AI-native model, two tracks run continuously. Discovery establishes what is worth building by producing a working version and testing it with stakeholders and customers. Delivery builds only what discovery has approved and releases it as quickly as its risk allows.</p>
+  <div class="tbl"><table><thead><tr><th>Step</th><th>Current model</th><th>AI-native model</th></tr></thead><tbody><tr><td>Brief</td><td>A requirements document refined over several sprints</td><td>A one-page brief; risk level and affected stakeholders identified on day one</td></tr><tr><td>Design</td><td>Static designs approved before development</td><td>A working prototype on the production design system, built in days</td></tr><tr><td>Stakeholder input</td><td>Documents and meetings at each gate</td><td>Stakeholders review the working prototype and respond asynchronously</td></tr><tr><td>Specification</td><td>A specification passed from analyst to engineer</td><td>Requirements and stakeholder conditions written as automated tests, approved by someone other than the builder</td></tr><tr><td>Build</td><td>Engineers write code in sprints</td><td>Agents write code until the tests pass; engineers own intent and quality</td></tr><tr><td>Test and review</td><td>A QA phase, then manual code review</td><td>Automated verification of every change; human review in proportion to risk</td></tr><tr><td>Release</td><td>Batched releases after a change board</td><td>Continuous release behind feature flags, to staff, then a small share of customers, then all customers</td></tr><tr><td>After release</td><td>Rarely measured</td><td>Outcome measured; the feature is kept, changed or withdrawn</td></tr></tbody></table></div>
+  <p>Scrum's fixed two-week cycle is replaced by activities on their own cadence: a daily written status, continuous planning with limits on work in progress, a weekly outcome review, and quarterly decisions on strategy, funding and risk appetite.</p>
+  <p>An illustrative example: a change that automatically refunds customers for late deliveries moves money and alters customer terms. A team builds a working prototype in days. The four stakeholders whose conditions it triggers review it, and one short meeting resolves a disagreement between brand and marketing. Their conditions become automated tests, agents build to them, and the risk owner approves a single rollout plan. The change reaches all customers in about three weeks, against several months today. This timeline is an estimate.</p>
 </section>
-
 <section class="wide">
-  <div class="col">
-    <h2>How a change ships</h2>
-    <p>A router applies fixed rules to assign each change a risk tier. The rules look at what the change touches: data, money, customer-facing content, and whether it can be rolled back. An AI reviewer can raise a tier but never lower it.</p>
-    <div class="tbl">
-      <table>
-        <thead><tr><th>Tier</th><th>Example</th><th>Who approves</th></tr></thead>
-        <tbody>
-          <tr><td>T0</td><td>Help-text fix, internal tool</td><td>Automatic, with evidence logged</td></tr>
-          <tr><td>T1</td><td>Layout change with no new data or money flow</td><td>Test approval by a second person, automated checks and a 10% human code sample. Deemed approved after 48 hours only if no standing condition is triggered.</td></tr>
-          <tr><td>T2</td><td>Moves money, changes a disclosure, uses data in a new way</td><td>Business risk owner, advised by Line 1 risk, plus any triggered stakeholders</td></tr>
-          <tr><td>T3</td><td>New regulated product, critical operation, data migration</td><td>Accountable executive, advised by Line 1 risk, after Line 2 review</td></tr>
-        </tbody>
-      </table>
-    </div>
-    <p>Worked example: automatic refunds for late deliveries, an illustrative T2 change because it moves money and changes customer terms. It is drawn to scale in days below.</p>
-  </div>
   <figure>
     <div class="fig">
       <svg viewBox="0 0 960 480" role="img" aria-labelledby="procT procD">
@@ -346,39 +186,181 @@ a{color:var(--human)}
         <text x="154" y="456" class="t12">Evidence ledger: every change, check and approval, with the exact version approved</text>
       </svg>
     </div>
-    <figcaption>Bars are activities and diamonds are decisions. Solid blue: pod. Striped: agents. Dashed amber: risk, legal and brand. One 20-minute meeting, on day 4, settles a brand and marketing disagreement.</figcaption>
+    <figcaption>Bars are activities and diamonds are decisions. Solid blue: delivery team. Striped: agents. Dashed amber: risk, legal and brand. One 20-minute meeting, on day 4, settles a brand and marketing disagreement.</figcaption>
   </figure>
-  <div class="col">
-    <p class="small">This takes about three weeks from idea to customers. Any customer notice period starts when the terms are locked in discovery, so it runs alongside the build rather than after it. That figure and today's baseline are both estimates, so measure your own lead time before quoting either.</p>
-  </div>
 </section>
-
 <section class="col">
-  <h2>How stakeholders take part</h2>
-  <p><strong>Self-serve, not translated.</strong> A stakeholder can ask "what does this feature do, who does it affect, and what could go wrong?" at any point and get a full plain-English answer straight away. The agent reads the same tickets, designs, code and test results the pod uses and answers in the stakeholder's terms: P&amp;L, risk, legal or brand. Product leads no longer write decks, briefing documents or summary emails to explain the work. Every answer links to its source. Access is read-only and scoped to what each stakeholder is entitled to see. The product lead's time goes to decisions and escalations, not translation.</p>
-  <p>Each stakeholder registers standing conditions once, for example "any change to fee disclosures comes to me". After that they see only the work that triggers one of them. Every condition has an owner and a response deadline. Each quarter it is scored on how often it changed an outcome, and conditions that rarely did are retired. Without that scoring, the change board reappears inside Teams.</p>
-  <div class="request" role="figure" aria-label="Example decision request">
-    <div class="top">Decision request SAV-212 · due Thursday</div>
-    <dl>
-      <dt>Decision</dt><dd>Approve automatic late-delivery refunds for build</dd>
-      <dt>Why you</dt><dd>Your condition "changes to refund terms" was triggered</dd>
-      <dt>Version</dt><dd>Prototype v4, build <code>a91f3c</code></dd>
-      <dt>Tier</dt><dd>T2. No reply is not approval.</dd>
-      <dt>Options</dt><dd>Approve · approve with conditions · ask · raise a risk · object · request a meeting</dd>
-    </dl>
-  </div>
-  <ul>
-    <li><strong>An approval covers only the version seen.</strong> The AI summary helps the reviewer, but it is not evidence.</li>
-    <li><strong>Conditions become tests.</strong> If a later change breaks one, the decision reopens.</li>
-    <li><strong>The agent never decides.</strong> Conflicting positions go to the product lead as a single decision with the options set out.</li>
-  </ul>
+  <h2>Seven pillars</h2>
+  <h3>1. Accountable teams</h3>
+  <p>Teams of two to three people own a service from design to operation: a product lead, a design engineer and a product engineer, each working with agents. Every agent acts on behalf of a named person, who is accountable for its output. Business analysis, quality assurance and release management are absorbed into the team and its automated checks. Separation of duties is applied to people, not agents: one engineer running two agents counts as one party.</p>
+  <h3>2. Oversight as code</h3>
+  <p>Risk, legal, brand, security and privacy publish their requirements as rules that run on every change, rather than reviewing documents. Stakeholders register standing conditions once, for example "any change to fee disclosures requires my approval", and are notified only when a change triggers one. Each condition has an owner and a response time, and is reviewed quarterly against how often it changed an outcome, so that consultation does not grow unchecked.</p>
+  <h3>3. Risk-based pace</h3>
+  <p>Each change is assigned a risk tier by fixed rules based on what it affects: data, money, customer-facing content, and whether it can be reversed. An AI reviewer may raise a tier but never lower it.</p>
+  <div class="tbl"><table><thead><tr><th>Tier</th><th>Example</th><th>Release approval</th><th>Human code review</th></tr></thead><tbody><tr><td>T0</td><td>Help text, internal tools</td><td>Automatic, with evidence recorded</td><td>None</td></tr><tr><td>T1</td><td>Layout change with no new data or payments</td><td>A rollout policy approved once, then automatic</td><td>A random 10% sample, plus anything flagged</td></tr><tr><td>T2</td><td>Moves money, changes a disclosure, uses data in a new way</td><td>The business risk owner, once per change</td><td>The higher-risk parts of the change</td></tr><tr><td>T3</td><td>New regulated product, critical operation, data migration</td><td>The accountable executive, at each stage</td><td>Full review</td></tr></tbody></table></div>
+  <p>Most delay in high-risk work is waiting rather than review. Replacing sequential committees with a single forum, engaging regulators early and in parallel with development, and starting customer notice periods when terms are agreed can shorten that work substantially without reducing scrutiny.</p>
+  <h3>4. Verification of intent</h3>
+  <p>Manual code review does not scale when agents produce many times more code. Instead, before work begins, someone other than the builder approves the tests that define what the change must do. That approval is always explicit. The tests are then locked, and every change is checked against them by mutation testing, a reviewer agent from a second AI vendor and the automated controls. Planted faults measure how reliably the system catches problems. The main risk, that agents learn to satisfy tests without meeting their intent, is managed through independent test authorship and minimum test-strength thresholds. If a regulator requires line-by-line review, a fallback mode restores full human review.</p>
 </section>
-
 <section class="wide">
-  <div class="col">
-    <h2>How the system fits the organisation</h2>
-    <p>Each group works in the tools it already uses. Behind those tools sits one AI engine, reading the same systems of record the pods work in. Shared services decide who can see what, hold the rules, and log every step.</p>
-  </div>
+  <figure>
+    <div class="fig">
+      <svg viewBox="0 0 960 200" role="img" aria-labelledby="tstT tstD">
+        <title id="tstT">Testing and verification</title>
+        <desc id="tstD">Criteria, made of pod acceptance criteria plus triggered stakeholder conditions, feed a build loop where a builder writes failing checks then code. An independent tester walks the criteria; failures loop back, and after five passes the loop escalates to a decision request. Passing work goes to CI, which reruns every check, locks bound tests and signs the result into the evidence ledger. Planted faults measure the tester, and Line 2 samples the ledger blind on a second vendor.</desc>
+        <defs>
+          <pattern id="stripe4" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" class="stripe-bg"/><line x1="0" y1="0" x2="0" y2="6" class="stripe-fg"/>
+          </pattern>
+          <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+        </defs>
+
+        <rect x="376" y="4" width="184" height="26" rx="4" class="dash"/>
+        <text x="468" y="21" text-anchor="middle" class="t11">Planted faults measure the tester</text>
+        <path d="M468 30 V44" class="dot"/>
+        <rect x="744" y="4" width="192" height="26" rx="4" class="dash"/>
+        <text x="840" y="21" text-anchor="middle" class="t11">Second line samples blind</text>
+        <path d="M852 30 V44" class="dot"/>
+
+        <rect x="0" y="44" width="168" height="76" rx="5" class="bh"/>
+        <text x="12" y="66" class="t12 b">Criteria</text>
+        <text x="12" y="86" class="t11">pod acceptance criteria</text>
+        <text x="12" y="102" class="t11">+ stakeholder conditions</text>
+        <rect x="192" y="44" width="168" height="76" rx="5" style="fill:url(#stripe4);stroke:var(--agent);stroke-width:1.2"/>
+        <text x="204" y="66" class="t12 b">Build loop</text>
+        <text x="204" y="86" class="t11">builder writes failing</text>
+        <text x="204" y="102" class="t11">checks, then code</text>
+        <rect x="384" y="44" width="168" height="76" rx="5" style="fill:url(#stripe4);stroke:var(--agent);stroke-width:1.2"/>
+        <text x="396" y="66" class="t12 b">Independent tester</text>
+        <text x="396" y="86" class="t11">walks criteria and</text>
+        <text x="396" y="102" class="t11">edge cases</text>
+        <rect x="576" y="44" width="168" height="76" rx="5" class="bc"/>
+        <text x="588" y="66" class="t12 b">CI reruns and signs</text>
+        <text x="588" y="86" class="t11">controls, bound tests</text>
+        <text x="588" y="102" class="t11">locked, fails closed</text>
+        <rect x="768" y="44" width="168" height="76" rx="5" class="box"/>
+        <text x="780" y="66" class="t12 b">Evidence ledger</text>
+        <text x="780" y="86" class="t11">signed CI attestation;</text>
+        <text x="780" y="102" class="t11">approvals tied to tests</text>
+
+        <path d="M168 82 H188 M360 82 H380 M552 82 H572 M744 82 H764" class="ln" marker-end="url(#arr4)"/>
+        <path d="M468 120 V146 H276 V124" class="ln" marker-end="url(#arr4)"/>
+        <text x="372" y="162" text-anchor="middle" class="t11 m">fails: fix and retry, up to 5 passes</text>
+        <path d="M500 120 V180 H560" class="ln" marker-end="url(#arr4)"/>
+        <text x="566" y="184" class="t11 m">still failing after 5: decision request to the product lead</text>
+      </svg>
+    </div>
+    <figcaption>The loop's own receipts are claims. Only CI's signed rerun counts as evidence. Conditions that need judgement, such as brand tone, go to a person as a decision request instead of becoming a test.</figcaption>
+  </figure>
+</section>
+<section class="col">
+  <h3>5. Stakeholder self-service</h3>
+  <p>Stakeholders can ask an agent about any change at any time and receive an immediate answer in plain language, with every statement linked to its source. The agent draws on the same tickets, designs, code and test results the team uses, and shows each person only what they are entitled to see. When a standing condition is triggered, the stakeholder receives a decision request and can approve, approve with conditions, raise a risk, object or request a meeting, at a time that suits them. Product managers no longer prepare briefing material and can concentrate on product decisions.</p>
+  <h3>6. Evidence by design</h3>
+  <p>Every change, check and decision is recorded as it happens: who or what made the change, which controls ran and with what result, and who approved which version. An approval applies only to the version reviewed, and reopens automatically if a later change breaks one of its conditions. Internal audit can test the system once and rely on it, rather than sampling individual changes, and a faulty control can be re-run over past changes to identify everything it wrongly passed.</p>
+  <h3>7. Measurement and adaptability</h3>
+  <p>Velocity is measured as approved features in production and supported, per person across the whole delivery team, including platform, control, product, design and support staff. Results are reported by risk tier. Operating settings such as team size, risk tiers, review depth and sample rates are held as configuration and reviewed quarterly. All AI model calls pass through a single gateway, so vendors can be changed, and model upgrades are introduced one team at a time.</p>
+</section>
+<section class="col">
+  <h2>Operating model</h2>
+  <p><strong>Organisation.</strong></p>
+  <ul><li>Delivery teams build and run services.</li><li>A platform team provides shared tooling as a product: the evidence ledger, risk routing, agent tooling, design system and feature flags.</li><li>First-line risk advises the business risk owner, who makes risk decisions.</li><li>The control functions publish rules and conditions: second-line risk, which reports independently to the chief risk officer, legal and compliance, brand, and security and privacy.</li><li>Business functions, including product owners, marketing and finance, keep their own reporting lines. Each team's product lead delivers against a product owner's P&amp;L.</li><li>Internal audit assures the system rather than individual changes.</li></ul>
+</section>
+<section class="wide">
+  <figure>
+    <div class="fig">
+      <svg viewBox="0 0 960 410" role="img" aria-labelledby="orgT orgD">
+        <title id="orgT">Org chart</title>
+        <desc id="orgD">Business functions (product owners, marketing and finance) form a separate structure with their own reporting lines, with a dotted line from the product owner to each pod's product lead. Within the delivery business line, an accountable executive oversees a platform team, a core platforms team, product pods and Line 1 risk. Outside the business line, the control plane holds Line 2 risk, legal and compliance, brand, and security and privacy. Line 2 reports to the Chief Risk Officer. Internal audit sits apart from both. A decision layer connects the pods, Line 1, the control plane and the business functions.</desc>
+        <defs>
+          <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" class="stripe-bg"/><line x1="0" y1="0" x2="0" y2="6" class="stripe-fg"/>
+          </pattern>
+        </defs>
+
+        <rect x="200" y="10" width="260" height="56" rx="6" class="bh"/>
+        <text x="330" y="32" text-anchor="middle" class="t13 b">Accountable executive</text>
+        <text x="330" y="52" text-anchor="middle" class="t12 m">delivers within board risk appetite</text>
+        <rect x="670" y="10" width="130" height="56" rx="6" class="box"/>
+        <text x="735" y="32" text-anchor="middle" class="t12 b">Chief Risk Officer</text>
+        <text x="735" y="50" text-anchor="middle" class="t11 m">Second line reports here</text>
+        <rect x="814" y="10" width="126" height="56" rx="6" class="dash"/>
+        <text x="877" y="30" text-anchor="middle" class="t12 b">Internal audit</text>
+        <text x="877" y="45" text-anchor="middle" class="t11 m">audits the controls</text>
+        <text x="877" y="58" text-anchor="middle" class="t11 m">and the ledger</text>
+        <rect x="10" y="10" width="176" height="56" rx="6" class="dash"/>
+        <text x="24" y="28" class="t12 b">Business functions</text>
+        <text x="24" y="44" class="t11">Product owners (P&amp;L)</text>
+        <text x="24" y="58" class="t11">Marketing, finance</text>
+
+        <path d="M330 66 V76 M735 66 V104" class="ln"/>
+
+        <rect x="10" y="76" width="630" height="260" rx="8" class="dash"/>
+        <text x="24" y="94" class="t11 m">Business line</text>
+
+        <rect x="24" y="104" width="190" height="128" rx="6" class="box"/>
+        <text x="38" y="128" class="t13 b">Platform team</text>
+        <text x="38" y="152" class="t12">Evidence ledger</text>
+        <text x="38" y="172" class="t12">Risk-tier router</text>
+        <text x="38" y="192" class="t12">Agent tooling, feature flags</text>
+        <text x="38" y="212" class="t12">Design system</text>
+        <rect x="24" y="244" width="190" height="80" rx="6" class="box"/>
+        <text x="38" y="268" class="t13 b">Core platforms</text>
+        <text x="38" y="288" class="t12 m">specialist team,</text>
+        <text x="38" y="306" class="t12 m">not split into pods</text>
+
+        <rect x="236" y="110" width="242" height="214" rx="6" class="box" opacity=".55"/>
+        <rect x="228" y="104" width="242" height="214" rx="6" class="box"/>
+        <text x="242" y="128" class="t13 b">Delivery teams</text>
+        <text x="242" y="146" class="t12 m">one per service</text>
+        <rect x="242" y="158" width="68" height="64" rx="5" class="bh"/>
+        <rect x="315" y="158" width="68" height="64" rx="5" class="bh"/>
+        <rect x="388" y="158" width="68" height="64" rx="5" class="bh"/>
+        <text x="276" y="178" text-anchor="middle" class="t12 b">Product</text>
+        <text x="276" y="194" text-anchor="middle" class="t12 b">lead</text>
+        <text x="276" y="212" text-anchor="middle" class="t11 ta">+ agents</text>
+        <text x="349" y="178" text-anchor="middle" class="t12 b">Design</text>
+        <text x="349" y="194" text-anchor="middle" class="t12 b">engineer</text>
+        <text x="349" y="212" text-anchor="middle" class="t11 ta">+ agents</text>
+        <text x="422" y="178" text-anchor="middle" class="t12 b">Product</text>
+        <text x="422" y="194" text-anchor="middle" class="t12 b">engineer</text>
+        <text x="422" y="212" text-anchor="middle" class="t11 ta">+ agents</text>
+        <text x="242" y="250" class="t12 m">Tests approved by someone</text>
+        <text x="242" y="268" class="t12 m">other than the builder.</text>
+        <text x="242" y="292" class="t12 m">Pods run what they build.</text>
+
+        <rect x="492" y="104" width="134" height="220" rx="6" class="bc"/>
+        <text x="506" y="128" class="t13 b">First-line risk</text>
+        <text x="506" y="150" class="t12">Runs the risk</text>
+        <text x="506" y="168" class="t12">process; advises</text>
+        <text x="506" y="186" class="t12">the risk owner</text>
+        <text x="506" y="216" class="t12">Pre-assesses</text>
+        <text x="506" y="234" class="t12">changes against</text>
+        <text x="506" y="252" class="t12">risk appetite</text>
+
+        <rect x="670" y="104" width="270" height="220" rx="6" class="bc"/>
+        <text x="686" y="128" class="t13 b">Control plane</text>
+        <text x="686" y="146" class="t12 m">publishes controls and standing conditions</text>
+        <text x="686" y="176" class="t12">Second-line risk (independent)</text>
+        <text x="686" y="198" class="t12">Legal and compliance</text>
+        <text x="686" y="220" class="t12">Brand</text>
+        <text x="686" y="242" class="t12">Security and privacy</text>
+        <text x="686" y="290" class="t11 m">Second line reports to the CRO; others</text>
+        <text x="686" y="306" class="t11 m">report to their own function heads.</text>
+
+        <path d="M180 66 V71 H221 V190 H242" class="dot"/>
+        <path d="M349 318 V352 M559 324 V352 M805 324 V352" class="ln"/>
+        <rect x="10" y="352" width="930" height="44" rx="6" class="ba"/>
+        <text x="26" y="379" class="t13"><tspan class="b">Decision layer.</tspan> Stakeholder agents in Teams, email and Jira, for risk, legal, brand and business functions. Every decision is logged.</text>
+      </svg>
+    </div>
+    <figcaption>Solid blue: delivery roles. Striped: agent-run. Dashed amber: risk, legal and brand. Dashed grey: organisational boundaries. Dotted line: each pod's product lead delivers against the product owner's P&amp;L, without reporting to them.</figcaption>
+  </figure>
+</section>
+<section class="col">
+  <p><strong>Technology.</strong> People continue to use their existing tools: development tools and Jira for delivery teams, and Teams, email and Jira for stakeholders. Behind them sits a single AI layer comprising an orchestrator, model-based agents from two vendors, and rule-based components for risk routing and controls, supported by shared policy, identity and evidence services. AI explains and drafts; people decide; rules enforce. No control depends on a model being available. The system design gives the detail.</p>
+</section>
+<section class="wide">
   <figure>
     <div class="fig">
       <svg viewBox="0 0 960 420" role="img" aria-labelledby="sysT sysD">
@@ -392,9 +374,9 @@ a{color:var(--human)}
 
         <text x="20" y="14" class="t11 m">People</text>
         <rect x="20" y="20" width="144" height="42" rx="5" class="bh"/>
-        <text x="92" y="46" text-anchor="middle" class="t12 b">Product pods</text>
+        <text x="92" y="46" text-anchor="middle" class="t12 b">Delivery teams</text>
         <rect x="174" y="20" width="144" height="42" rx="5" class="bc"/>
-        <text x="246" y="46" text-anchor="middle" class="t12 b">Line 1 risk</text>
+        <text x="246" y="46" text-anchor="middle" class="t12 b">First-line risk</text>
         <rect x="328" y="20" width="144" height="42" rx="5" class="bc"/>
         <text x="400" y="46" text-anchor="middle" class="t12 b">Control plane</text>
         <rect x="482" y="20" width="144" height="42" rx="5" class="box"/>
@@ -433,7 +415,7 @@ a{color:var(--human)}
         <text x="200" y="308" class="t11">with sources</text>
         <rect x="332" y="250" width="136" height="80" rx="5" style="fill:url(#stripe3);stroke:var(--agent);stroke-width:1.2"/>
         <text x="344" y="272" class="t12 b">Reviewer agents</text>
-        <text x="344" y="292" class="t11">Line 2, second vendor,</text>
+        <text x="344" y="292" class="t11">second vendor,</text>
         <text x="344" y="308" class="t11">read-only</text>
 
         <text x="498" y="240" class="t11 m">Fixed rules, no AI</text>
@@ -479,151 +461,22 @@ a{color:var(--human)}
     </div>
     <figcaption>Striped: model-based AI. Dashed amber: fixed rules owned by risk. Models generate and explain; fixed rules set tiers and run controls. No agent can approve anything.</figcaption>
   </figure>
-  <div class="col">
-    <ul>
-      <li><strong>AI explains, people decide, rules enforce.</strong> No agent can approve a change or lower its risk tier. Tiers, controls and release gates are fixed rules in ordinary software, and none of them depends on a model call.</li>
-      <li><strong>Answers respect existing access.</strong> The agent reads through each person's own permissions in Jira, GitHub and design tools, and quotes a source for every claim. If it cannot find a source, it says so.</li>
-      <li><strong>Approvals are bound to what was seen.</strong> Each decision is signed evidence tied to the part of the change it covers, and it reopens automatically if that part changes.</li>
-      <li><strong>Independent second line.</strong> Line 2 reviews samples with a different AI vendor and its own controls.</li>
-      <li><strong>Mostly integration.</strong> Identity, CI, feature flags and scanners already exist. The new build is the permission layer, the decision workflow and the evidence store: about 28 to 34 engineer-weeks for a pilot (estimate), plus vendor risk assessments, which may take longer.</li>
-      <li><strong>Hardest part first.</strong> The hardest part is connecting each person's access across tools, not the AI. A two-week test checks it before anything else is built, and a fallback is ready if it fails.</li>
-    </ul>
-  </div>
 </section>
-
-<section class="wide">
-  <div class="col">
-    <h2>How testing fits</h2>
-    <p>The pod's build loop does the work, and CI decides. Every stakeholder condition that can be checked becomes a test, and each approval is tied to those tests.</p>
-  </div>
-  <figure>
-    <div class="fig">
-      <svg viewBox="0 0 960 200" role="img" aria-labelledby="tstT tstD">
-        <title id="tstT">Testing and verification</title>
-        <desc id="tstD">Criteria, made of pod acceptance criteria plus triggered stakeholder conditions, feed a build loop where a builder writes failing checks then code. An independent tester walks the criteria; failures loop back, and after five passes the loop escalates to a decision request. Passing work goes to CI, which reruns every check, locks bound tests and signs the result into the evidence ledger. Planted faults measure the tester, and Line 2 samples the ledger blind on a second vendor.</desc>
-        <defs>
-          <pattern id="stripe4" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-            <rect width="6" height="6" class="stripe-bg"/><line x1="0" y1="0" x2="0" y2="6" class="stripe-fg"/>
-          </pattern>
-          <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
-        </defs>
-
-        <rect x="376" y="4" width="184" height="26" rx="4" class="dash"/>
-        <text x="468" y="21" text-anchor="middle" class="t11">Planted faults measure the tester</text>
-        <path d="M468 30 V44" class="dot"/>
-        <rect x="744" y="4" width="192" height="26" rx="4" class="dash"/>
-        <text x="840" y="21" text-anchor="middle" class="t11">Line 2 samples blind, vendor B</text>
-        <path d="M852 30 V44" class="dot"/>
-
-        <rect x="0" y="44" width="168" height="76" rx="5" class="bh"/>
-        <text x="12" y="66" class="t12 b">Criteria</text>
-        <text x="12" y="86" class="t11">pod acceptance criteria</text>
-        <text x="12" y="102" class="t11">+ stakeholder conditions</text>
-        <rect x="192" y="44" width="168" height="76" rx="5" style="fill:url(#stripe4);stroke:var(--agent);stroke-width:1.2"/>
-        <text x="204" y="66" class="t12 b">Build loop</text>
-        <text x="204" y="86" class="t11">builder writes failing</text>
-        <text x="204" y="102" class="t11">checks, then code</text>
-        <rect x="384" y="44" width="168" height="76" rx="5" style="fill:url(#stripe4);stroke:var(--agent);stroke-width:1.2"/>
-        <text x="396" y="66" class="t12 b">Independent tester</text>
-        <text x="396" y="86" class="t11">walks criteria and</text>
-        <text x="396" y="102" class="t11">edge cases</text>
-        <rect x="576" y="44" width="168" height="76" rx="5" class="bc"/>
-        <text x="588" y="66" class="t12 b">CI reruns and signs</text>
-        <text x="588" y="86" class="t11">controls, bound tests</text>
-        <text x="588" y="102" class="t11">locked, fails closed</text>
-        <rect x="768" y="44" width="168" height="76" rx="5" class="box"/>
-        <text x="780" y="66" class="t12 b">Evidence ledger</text>
-        <text x="780" y="86" class="t11">signed CI attestation;</text>
-        <text x="780" y="102" class="t11">approvals tied to tests</text>
-
-        <path d="M168 82 H188 M360 82 H380 M552 82 H572 M744 82 H764" class="ln" marker-end="url(#arr4)"/>
-        <path d="M468 120 V146 H276 V124" class="ln" marker-end="url(#arr4)"/>
-        <text x="372" y="162" text-anchor="middle" class="t11 m">fails: fix and retry, up to 5 passes</text>
-        <path d="M500 120 V180 H560" class="ln" marker-end="url(#arr4)"/>
-        <text x="566" y="184" class="t11 m">still failing after 5: decision request to the product lead</text>
-      </svg>
-    </div>
-    <figcaption>The loop's own receipts are claims. Only CI's signed rerun counts as evidence. Conditions that need judgement, such as brand tone, go to a person as a decision request instead of becoming a test.</figcaption>
-  </figure>
-</section>
-
 <section class="col">
-  <h2>The velocity target</h2>
-  <p>The headline is <strong>3x for the whole delivery team</strong>, measured as approved features live and supported per whole-team FTE per month. Live and supported means released to 100%, with frontline staff enabled and support ready. The FTE count includes the allocated share of platform, control plane, product owners, design and support, so work cannot hide outside the pod. 10x is claimed only for the T0 and T1 slice and for experiments run.</p>
-  <p>The blended figure depends on the tier mix. With every tier on target, a light mix (15/35/40/10 across T0 to T3) gives about 3.7x, and a regulated mix (5/25/50/20) gives about 2.6x. Every result is reported per tier, next to the actual mix, with absolute weeks saved.</p>
-  <div class="tbl">
-    <table>
-      <thead><tr><th>Tier</th><th>Day-90 target</th><th>Exposure approval</th><th>Human code review</th></tr></thead>
-      <tbody>
-        <tr><td>T0</td><td>10x</td><td>Rollout policy approved once, then automatic</td><td>None</td></tr>
-        <tr><td>T1</td><td>3 to 5x</td><td>Rollout policy approved once, then automatic</td><td>10% sample plus anything flagged</td></tr>
-        <tr><td>T2</td><td>1.5 to 2x</td><td>One approval per change, on a rollout plan with stop conditions</td><td>Risky paths only</td></tr>
-        <tr><td>T3</td><td>1.3 to 2x, with more assurance</td><td>Each step, as today</td><td>Full</td></tr>
-        <tr><td>Blended</td><td>3x</td><td></td><td></td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p><strong>Review the tests, not the code.</strong> Someone other than the builder approves the acceptance and condition tests before build starts. Locked tests, mutation testing, a reviewer agent on a second vendor and the controls engine then verify the code. Human code review is kept only where risk justifies it. Independence holds per person: one engineer running two agents is one party, and test approval is never granted by silence.</p>
-  <p><strong>Speeding up T3.</strong> Replace a chain of committees with one joint forum, engage the regulator early and in parallel with the build, and start customer notice clocks when terms are locked in discovery. These could plausibly take a 9-month T3 change to 4 to 5 months (speculation; confirm legal points with counsel).</p>
-  <p><strong>Stop or reshape the pilot</strong> if any of these happen:</p>
-  <ul>
-    <li>whole-team throughput is below 1.5x at day 45, or below 2x blended at day 90</li>
-    <li>fewer than half of the features shipped get an outcome read</li>
-    <li>work in progress rises above 1.5x baseline, or any function's hours per feature rise</li>
-    <li>approvers wait more than 2 days at p85</li>
-    <li>there is any severity-1 customer harm</li>
-  </ul>
-  <p class="small">These targets are estimates. If 50 to 60% of the work is T2, T3 or brownfield, expect 1.5 to 2.5x blended. The whole programme runs about 26 weeks: up to 6 weeks of tests, about 11 weeks of build, then the 90-day measured run.</p>
+  <h2>Expected impact</h2>
+  <div class="tbl"><table><thead><tr><th>Tier</th><th>Expected reduction in lead time (estimate)</th></tr></thead><tbody><tr><td>T0</td><td>5 to 20 times</td></tr><tr><td>T1</td><td>2 to 4 times</td></tr><tr><td>T2</td><td>1.3 to 2 times</td></tr><tr><td>T3</td><td>1.3 to 2 times, with 2 to 3 times less effort and stronger assurance</td></tr><tr><td>Whole delivery team</td><td>About 3 times, depending on the mix of work</td></tr></tbody></table></div>
+  <p>The overall gain depends on the share of low-risk work. A portfolio weighted towards low-risk change could reach about 3.7 times; one dominated by regulated change, about 2.6 times. Gains of ten times are realistic only for low-risk work and for the rate of experimentation.</p>
+  <p>The model is also designed to be safer than the current one. Automated checks cover every change rather than a sample, human judgement is applied in proportion to risk, and evidence is complete and tamper-evident. It is intended to operate within existing change-management obligations, such as SOX, and sector rules such as APRA CPS 230 and CPS 234 in financial services, subject to confirmation by internal audit.</p>
 </section>
-
 <section class="col">
-  <h2>Where it goes wrong</h2>
-  <div class="tbl">
-    <table>
-      <thead><tr><th>Risk</th><th>Countermeasure</th></tr></thead>
-      <tbody>
-        <tr><td>Consultation creep</td><td>Score conditions quarterly and retire the ones that rarely change an outcome</td></tr>
-        <tr><td>Rubber-stamping</td><td>Plant known faults and publish who catches them</td></tr>
-        <tr><td>Correlated AI errors</td><td>Use a different vendor for Line 2, review blind, and keep human sampling. This reduces the risk but does not remove it.</td></tr>
-        <tr><td>Prompt injection</td><td>Reviewer agents hold no approval rights and no secrets, deterministic controls back them up, and injection canaries are tested regularly</td></tr>
-        <tr><td>Coupling and funding</td><td>Pilot on a journey that is already separate from core systems, and agree product funding first</td></tr>
-        <tr><td>Wider team clogs</td><td>Tier support and training like approvals, let agents draft support material from approved tests, and run a second cohort on shared control-plane staff</td></tr>
-        <tr><td>Wrong control found late</td><td>Controls can be replayed over ledger history to find every change they wrongly passed</td></tr>
-        <tr><td>Reviewer agent down</td><td>A timeout routes the change to human sampling instead of blocking it</td></tr>
-        <tr><td>Invented packages</td><td>New dependencies must be on an allowlist</td></tr>
-        <tr><td>Model upgrades</td><td>Roll out one pod at a time and compare planted-fault catch rates</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="small">The model is designed to operate within existing change-management controls, for example SOX, and sector rules such as APRA CPS 230 and CPS 234 in financial services. Confirm this with internal audit before the pilot.</p>
+  <h2>Conditions for success</h2>
+  <div class="tbl"><table><thead><tr><th>Condition</th><th>Consequence if not met</th></tr></thead><tbody><tr><td>Internal audit accepts approval of tests in place of code review, and pre-approved rollout policies</td><td>Low-risk work returns to manual code approval, and the overall gain falls to about 1.5 to 2 times</td></tr><tr><td>The portfolio contains enough low-risk work</td><td>A threefold gain is not achievable without misclassifying risk</td></tr><tr><td>Automated verification catches at least what manual review catches today</td><td>Defects emerge at volume and rework offsets the gain</td></tr><tr><td>Product owners, support and frontline teams can absorb the pace of change</td><td>Delivery accelerates while the wider organisation becomes the constraint</td></tr><tr><td>Delivery can be separated from core systems and funded on a continuing basis</td><td>Gains are limited to new, standalone services</td></tr></tbody></table></div>
+  <p>Each condition can be tested at low cost before significant investment. The programme plan sets out how.</p>
 </section>
-
-<section class="col">
-  <h2>What has to be true</h2>
-  <div class="tbl">
-    <table>
-      <thead><tr><th>Assumption</th><th>If it is wrong</th></tr></thead>
-      <tbody>
-        <tr><td>Internal audit accepts test-first review and a rollout policy approved once</td><td>Low-risk work reverts to human code approval, and the team gain falls to about 1.5 to 2x</td></tr>
-        <tr><td>There is enough low-risk work in the portfolio</td><td>3x is out of reach, or reached only by mis-tiering</td></tr>
-        <tr><td>Machine verification catches what human review catches today</td><td>Failures surface at volume and rework erases the gain</td></tr>
-        <tr><td>The wider team can absorb the pace</td><td>Pods speed up while the organisation clogs</td></tr>
-        <tr><td>Delivery can be decoupled from core systems and funded persistently</td><td>Gains stay on an island of greenfield work</td></tr>
-      </tbody>
-    </table>
-  </div>
-  <p class="small">Each assumption can be tested cheaply before anything is built. The programme plan in the repo sets out how.</p>
-</section>
-
 <section class="col sources">
-  <strong>Sources</strong>
-  <ul>
-    <li><a href="https://dora.dev/capabilities/streamlining-change-approval/">DORA: streamlining change approval</a></li>
-    <li><a href="https://blog.google/technology/developers/dora-report-2025/">Google: DORA 2025 report</a></li>
-    <li><a href="https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai">APRA: letter to industry on AI, April 2026</a> (a financial-services regulator example)</li>
-    <li><a href="https://arxiv.org/abs/2506.07962v1">Kim et al.: correlated errors in large language models</a></li>
-    <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-comment-control-github-prompt-injection-20/">CSA: prompt injection in AI code-review actions</a></li>
-  </ul>
+  <h2>Sources</h2>
+  <ul><li><a href="https://www.mckinsey.com/capabilities/operations/our-insights/developer-velocity-how-software-excellence-fuels-business-performance">McKinsey: Developer Velocity</a></li><li><a href="https://www.atlassian.com/blog/developer/developer-experience-report-2025">Atlassian: State of Developer Experience 2025</a></li><li><a href="https://www.fca.org.uk/news/press-releases/tsb-fined-ps4865m-operational-resilience-failings">FCA: TSB fine</a></li><li><a href="https://www.itpro.com/business-strategy/it-infrastructure/369753/tsb-bank-fined-48-million-over-botched-it-upgrade">ITPro: TSB costs and fine</a></li><li><a href="https://www.sec.gov/news/press-release/2013-222">SEC: Knight Capital</a></li><li><a href="https://itic-corp.com/?p=3152">ITIC: 2024 hourly cost of downtime</a></li><li><a href="https://dora.dev/capabilities/streamlining-change-approval/">DORA: streamlining change approval</a></li><li><a href="https://www.faros.ai/blog/ai-productivity-paradox-report-2025">Faros: AI productivity paradox, 2025</a></li><li><a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/">METR: AI and experienced developer productivity, 2025</a></li><li><a href="https://blog.google/technology/developers/dora-report-2025/">Google: DORA 2025 report</a></li><li><a href="https://arxiv.org/abs/2506.07962v1">Kim et al.: correlated errors in large language models</a></li></ul>
+  <p>Figures described as estimates are illustrative and should be replaced with the organisation's own baseline.</p>
 </section>
 </main>
 

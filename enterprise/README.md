@@ -22,7 +22,7 @@ The current model costs a large enterprise in three ways: value delivered late, 
 |---|---|
 | Delay | Organisations in the top quartile for software capability grew revenue four to five times faster than those in the bottom quartile ([McKinsey](https://www.mckinsey.com/capabilities/operations/our-insights/developer-velocity-how-software-excellence-fuels-business-performance)). The relationship is a correlation, not proof of cause. |
 | Capacity | Half of developers and managers lose more than ten hours a week to organisational friction, and about 16% of developer time is spent writing code ([Atlassian, 2025](https://www.atlassian.com/blog/developer/developer-experience-report-2025)). |
-| Failure | TSB's 2018 migration cost about £330m and a £48.65m regulatory fine ([FCA](https://www.fca.org.uk/news/press-releases/tsb-fined-ps4865m-operational-resilience-failings)). Knight Capital lost over $460m in 45 minutes from a faulty deployment ([SEC](https://www.sec.gov/news/press-release/2013-222)). Over 90% of large enterprises estimate an hour of downtime costs more than $300,000 ([ITIC, 2024](https://itic-corp.com/?p=3152)). |
+| Failure | TSB's failed 2018 platform migration cost it about £330m, including £125m in customer compensation, as the bank reported in February 2019 ([ITPro](https://www.itpro.com/business-strategy/it-infrastructure/369753/tsb-bank-fined-48-million-over-botched-it-upgrade)), followed by a £48.65m regulatory fine in 2022 ([FCA](https://www.fca.org.uk/news/press-releases/tsb-fined-ps4865m-operational-resilience-failings)). Knight Capital lost over $460m in 45 minutes from a faulty deployment ([SEC](https://www.sec.gov/news/press-release/2013-222)). Over 90% of large enterprises estimate an hour of downtime costs more than $300,000 ([ITIC, 2024](https://itic-corp.com/?p=3152)). |
 | Approval boards | Formal external change approval shows no link to lower change failure rates and is associated with slower delivery ([DORA](https://dora.dev/capabilities/streamlining-change-approval/)). |
 | AI without redesign | Teams with high AI adoption merged 98% more pull requests, but review time rose 91% and organisation-level delivery did not improve ([Faros, 2025](https://www.faros.ai/blog/ai-productivity-paradox-report-2025)). Experienced developers using AI were 19% slower while believing they were 20% faster ([METR, 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)). |
 
@@ -140,6 +140,7 @@ Each condition can be tested at low cost before significant investment. The [pro
 - [McKinsey: Developer Velocity](https://www.mckinsey.com/capabilities/operations/our-insights/developer-velocity-how-software-excellence-fuels-business-performance)
 - [Atlassian: State of Developer Experience 2025](https://www.atlassian.com/blog/developer/developer-experience-report-2025)
 - [FCA: TSB fine](https://www.fca.org.uk/news/press-releases/tsb-fined-ps4865m-operational-resilience-failings)
+- [ITPro: TSB costs and fine](https://www.itpro.com/business-strategy/it-infrastructure/369753/tsb-bank-fined-48-million-over-botched-it-upgrade)
 - [SEC: Knight Capital](https://www.sec.gov/news/press-release/2013-222)
 - [ITIC: 2024 hourly cost of downtime](https://itic-corp.com/?p=3152)
 - [DORA: streamlining change approval](https://dora.dev/capabilities/streamlining-change-approval/)
