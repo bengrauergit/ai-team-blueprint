@@ -8,8 +8,8 @@ Open [`ai-native-enterprise.html`](ai-native-enterprise.html) in a browser to se
 
 - **Situation.** Large enterprises ship change through a familiar model: agile squads, specialist roles, stage gates and approval boards. Risk, legal and brand review documents that product managers prepare for them.
 - **Complication.** AI agents can now build a working version of a feature in days, but oversight has not changed. The same reviewers sit on the same weekly boards, and product managers still spend much of their week turning tickets and specs into decks and emails. Adding AI to today's gates makes the queue longer, and it adds new risks: correlated AI errors, prompt injection and rubber-stamping.
-- **Question.** How should an enterprise organise people, agents and oversight so that it ships faster and is at least as safe?
-- **Answer.** Redesign oversight, not just coding. Small accountable pods work with agents. Risk, legal and brand publish rules that run on every change, and risk tiers decide how many people are involved. Stakeholders get immediate plain-English answers from agents instead of briefings. Every decision is logged. Prove the model with a 90-day pilot measured against the organisation's own baseline.
+- **Question.** How should an enterprise organise people, agents and oversight to lift team velocity and outcomes, and be safer than it is today?
+- **Answer.** Redesign oversight, not just coding. Small accountable pods work with agents. Risk, legal and brand publish rules that run on every change, and risk tiers decide how many people are involved. Agents apply those risk checks and controls to every change, every time, so coverage goes from sampled to complete and the people in risk and control spend their time on judgement. Stakeholders get immediate plain-English answers from agents instead of briefings. Every decision is logged. Prove the model with a 90-day pilot measured against the organisation's own baseline.
 
 ## Four operating principles
 
