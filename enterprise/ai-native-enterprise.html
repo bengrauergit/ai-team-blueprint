@@ -2,7 +2,7 @@
 <html lang="en">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>AI-Native Bank Delivery</title>
+<title>AI-Native Enterprise Delivery</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400&display=swap">
@@ -74,6 +74,11 @@ td:first-child{font-weight:600;white-space:nowrap}
 .request dl{display:grid;grid-template-columns:96px 1fr;gap:5px 14px;margin:10px 0 0}
 .request dt{color:var(--muted)}
 .request dd{margin:0}
+.scqa{display:grid;grid-template-columns:130px 1fr;gap:0;margin-top:24px;border-top:1px solid var(--line)}
+.scqa dt,.scqa dd{margin:0;padding:12px 0;border-bottom:1px solid var(--line)}
+.scqa dt{font-weight:600;color:var(--muted);font-size:.9rem;padding-top:14px}
+.scqa dd.ans{font-weight:500}
+@media (max-width:600px){.scqa{grid-template-columns:1fr}.scqa dt{border-bottom:0;padding-bottom:0}}
 .sources{margin-top:48px;font-size:.82rem;color:var(--muted)}
 .sources ul{padding-left:18px}
 a{color:var(--human)}
@@ -87,25 +92,27 @@ a{color:var(--human)}
 
 <header class="col">
   <p class="meta">AI Team Blueprint · enterprise extension · working draft</p>
-  <h1>AI-Native Bank Delivery</h1>
-  <p class="thesis">AI has made building software fast, but approvals have not changed. A bank's delivery speed now depends on redesigning how risk, legal and brand oversee change, not on faster coding.</p>
+  <h1>AI-Native Enterprise Delivery</h1>
 </header>
 
 <main>
 <section class="col">
-  <h2>What changed</h2>
-  <ul>
-    <li>AI agents can now produce a first working version of a feature in days.</li>
-    <li>Review and approval have not changed: the same lawyers, the same risk headcount, the same weekly change board.</li>
-    <li>The bottleneck has moved from building to oversight. Adding AI to today's approval steps makes the queue longer, not shorter.</li>
-    <li>Product managers still spend much of their week turning tickets, designs and specs into decks, documents and emails for stakeholders. An agent can now answer any stakeholder's question about a feature immediately, in plain English.</li>
-  </ul>
+  <dl class="scqa">
+    <dt>Situation</dt>
+    <dd>Large enterprises ship change through a familiar model: agile squads, specialist roles, stage gates and approval boards. Risk, legal and brand review documents that product managers prepare for them.</dd>
+    <dt>Complication</dt>
+    <dd>AI agents can now build a working version of a feature in days, but oversight has not changed. The same reviewers sit on the same weekly boards, and product managers still spend much of their week turning tickets and specs into decks and emails. Adding AI to today's gates makes the queue longer, and it adds new risks: correlated AI errors, prompt injection and rubber-stamping.</dd>
+    <dt>Question</dt>
+    <dd>How should an enterprise organise people, agents and oversight so that it ships faster and is at least as safe?</dd>
+    <dt>Answer</dt>
+    <dd class="ans">Redesign oversight, not just coding. Small accountable pods work with agents. Risk, legal and brand publish rules that run on every change, and risk tiers decide how many people are involved. Stakeholders get immediate plain-English answers from agents instead of briefings. Every decision is logged. Prove the model with a 90-day pilot measured against the organisation's own baseline.</dd>
+  </dl>
   <h2>Four operating principles</h2>
   <ol>
     <li><strong>People decide; agents do the work.</strong> Every agent acts for a named person who is accountable for what it produces.</li>
     <li><strong>Automate every check that can be automated, and run it on every change.</strong> People spend their attention on judgement, exceptions and sampling.</li>
     <li><strong>Decouple teams rather than synchronise them.</strong> The goal is fewer dependencies between teams, not a shared timetable.</li>
-    <li><strong>Stakeholders self-serve.</strong> Risk, legal, brand, finance and product owners can ask an agent about a feature at any moment and get an immediate, complete answer in plain English, drawn from the live tickets, designs, code and test results. Nobody waits for the product manager, a briefing pack or a meeting slot, and each stakeholder works at their own pace. They can raise a question or a risk the moment they spot it, and it is logged and routed to the right owner. Product managers stop translating and spend that time on product decisions.</li>
+    <li><strong>Stakeholders self-serve.</strong> Risk, legal, brand, finance and product owners can ask an agent about a feature at any moment and get an immediate, sourced answer in plain English, drawn from the live tickets, designs, code and test results. Nobody waits for the product manager, a briefing pack or a meeting slot, and each stakeholder works at their own pace. They can raise a question or a risk the moment they spot it, and it is logged and routed to the right owner. Product managers stop translating and spend that time on product decisions.</li>
   </ol>
 </section>
 
@@ -118,7 +125,7 @@ a{color:var(--human)}
     <div class="fig">
       <svg viewBox="0 0 960 410" role="img" aria-labelledby="orgT orgD">
         <title id="orgT">Org chart</title>
-        <desc id="orgD">Business functions (financial product owners, marketing and finance) form a separate structure with their own reporting lines, with a dotted line from the financial product owner to each pod's product lead. Within the delivery business line, an accountable executive oversees a platform team, a core banking team, product pods and Line 1 risk. Outside the business line, the control plane holds Line 2 risk, legal and compliance, brand, and security and privacy. Line 2 reports to the Chief Risk Officer. Internal audit sits apart from both. A decision layer connects the pods, Line 1, the control plane and the business functions.</desc>
+        <desc id="orgD">Business functions (product owners, marketing and finance) form a separate structure with their own reporting lines, with a dotted line from the product owner to each pod's product lead. Within the delivery business line, an accountable executive oversees a platform team, a core platforms team, product pods and Line 1 risk. Outside the business line, the control plane holds Line 2 risk, legal and compliance, brand, and security and privacy. Line 2 reports to the Chief Risk Officer. Internal audit sits apart from both. A decision layer connects the pods, Line 1, the control plane and the business functions.</desc>
         <defs>
           <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="6" height="6" class="stripe-bg"/><line x1="0" y1="0" x2="0" y2="6" class="stripe-fg"/>
@@ -126,7 +133,7 @@ a{color:var(--human)}
         </defs>
 
         <rect x="200" y="10" width="260" height="56" rx="6" class="bh"/>
-        <text x="330" y="32" text-anchor="middle" class="t13 b">Accountable executive (FAR)</text>
+        <text x="330" y="32" text-anchor="middle" class="t13 b">Accountable executive</text>
         <text x="330" y="52" text-anchor="middle" class="t12 m">delivers within board risk appetite</text>
         <rect x="670" y="10" width="130" height="56" rx="6" class="box"/>
         <text x="735" y="32" text-anchor="middle" class="t12 b">Chief Risk Officer</text>
@@ -137,7 +144,7 @@ a{color:var(--human)}
         <text x="877" y="58" text-anchor="middle" class="t11 m">and the ledger</text>
         <rect x="10" y="10" width="176" height="56" rx="6" class="dash"/>
         <text x="24" y="28" class="t12 b">Business functions</text>
-        <text x="24" y="44" class="t11">Financial product (P&amp;L)</text>
+        <text x="24" y="44" class="t11">Product owners (P&amp;L)</text>
         <text x="24" y="58" class="t11">Marketing, finance</text>
 
         <path d="M330 66 V76 M735 66 V104" class="ln"/>
@@ -152,7 +159,7 @@ a{color:var(--human)}
         <text x="38" y="192" class="t12">Agent tooling, feature flags</text>
         <text x="38" y="212" class="t12">Design system</text>
         <rect x="24" y="244" width="190" height="80" rx="6" class="box"/>
-        <text x="38" y="268" class="t13 b">Core banking</text>
+        <text x="38" y="268" class="t13 b">Core platforms</text>
         <text x="38" y="288" class="t12 m">specialist team,</text>
         <text x="38" y="306" class="t12 m">not split into pods</text>
 
@@ -201,7 +208,7 @@ a{color:var(--human)}
         <text x="26" y="379" class="t13"><tspan class="b">Decision layer.</tspan> Stakeholder agents in Teams, email and Jira, for risk, legal, brand and business functions. Every decision is logged.</text>
       </svg>
     </div>
-    <figcaption>Solid blue: delivery roles. Striped: agent-run. Dashed amber: risk, legal and brand. Dashed grey: organisational boundaries. Dotted line: each pod's product lead delivers against the financial product owner's P&amp;L, without reporting to them.</figcaption>
+    <figcaption>Solid blue: delivery roles. Striped: agent-run. Dashed amber: risk, legal and brand. Dashed grey: organisational boundaries. Dotted line: each pod's product lead delivers against the product owner's P&amp;L, without reporting to them.</figcaption>
   </figure>
   <div class="col">
     <div class="tbl">
@@ -213,7 +220,7 @@ a{color:var(--human)}
           <tr><td>Design engineer</td><td>The customer experience, built in code</td><td>Generate variants, check brand and accessibility</td></tr>
           <tr><td>Line 1 risk</td><td>Running the risk process, first-line monitoring, advising the risk owner</td><td>Pre-assess changes against risk appetite</td></tr>
           <tr><td>Line 2 risk</td><td>Turning risk appetite into controls; sampling and challenge</td><td>Blind review of samples on a different AI vendor</td></tr>
-          <tr><td>Financial product, marketing</td><td>P&amp;L and commercial outcomes; standing conditions on pricing, offers and campaigns</td><td>P&amp;L and campaign views of the work</td></tr>
+          <tr><td>Product owners, marketing</td><td>P&amp;L and commercial outcomes; standing conditions on pricing, offers and campaigns</td><td>P&amp;L and campaign views of the work</td></tr>
           <tr><td>Legal, brand</td><td>Standing conditions, and the decision when one is triggered</td><td>Plain-language summaries, flag issues</td></tr>
         </tbody>
       </table>
@@ -232,11 +239,11 @@ a{color:var(--human)}
           <tr><td>T0</td><td>Help-text fix, internal tool</td><td>Automatic, with evidence logged</td></tr>
           <tr><td>T1</td><td>Layout change with no new data or money flow</td><td>Peer engineer and automated checks. Deemed approved after 48 hours only if no standing condition is triggered.</td></tr>
           <tr><td>T2</td><td>Moves money, changes a disclosure, uses data in a new way</td><td>Business risk owner, advised by Line 1 risk, plus any triggered stakeholders</td></tr>
-          <tr><td>T3</td><td>New credit product, CPS 230 critical operation, data migration</td><td>Accountable executive, advised by Line 1 risk, after Line 2 review</td></tr>
+          <tr><td>T3</td><td>New regulated product, critical operation, data migration</td><td>Accountable executive, advised by Line 1 risk, after Line 2 review</td></tr>
         </tbody>
       </table>
     </div>
-    <p>Worked example: round-up savings, an illustrative T2 change. It is drawn to scale in days below.</p>
+    <p>Worked example: automatic refunds for late deliveries, an illustrative T2 change because it moves money and changes customer terms. It is drawn to scale in days below.</p>
   </div>
   <figure>
     <div class="fig">
@@ -302,7 +309,7 @@ a{color:var(--human)}
     <figcaption>Bars are activities and diamonds are decisions. Solid blue: pod. Striped: agents. Dashed amber: risk, legal and brand. One 20-minute meeting, on day 4, settles a brand and marketing disagreement.</figcaption>
   </figure>
   <div class="col">
-    <p class="small">This takes about three weeks from idea to customers. That figure and today's baseline are both estimates, so measure the bank's own lead time before quoting either.</p>
+    <p class="small">This takes about three weeks from idea to customers. That figure and today's baseline are both estimates, so measure your own lead time before quoting either.</p>
   </div>
 </section>
 
@@ -313,8 +320,8 @@ a{color:var(--human)}
   <div class="request" role="figure" aria-label="Example decision request">
     <div class="top">Decision request SAV-212 · due Thursday</div>
     <dl>
-      <dt>Decision</dt><dd>Approve round-up savings for build</dd>
-      <dt>Why you</dt><dd>Your condition "transfer disclosures" was triggered</dd>
+      <dt>Decision</dt><dd>Approve automatic late-delivery refunds for build</dd>
+      <dt>Why you</dt><dd>Your condition "changes to refund terms" was triggered</dd>
       <dt>Version</dt><dd>Prototype v4, build <code>a91f3c</code></dd>
       <dt>Tier</dt><dd>T2. No reply is not approval.</dd>
       <dt>Options</dt><dd>Approve · approve with conditions · ask · raise a risk · object · request a meeting</dd>
@@ -325,6 +332,123 @@ a{color:var(--human)}
     <li><strong>Conditions become tests.</strong> If a later change breaks one, the decision reopens.</li>
     <li><strong>The agent never decides.</strong> Conflicting positions go to the product lead as a single decision with the options set out.</li>
   </ul>
+</section>
+
+<section class="wide">
+  <div class="col">
+    <h2>How the system fits the organisation</h2>
+    <p>Each group works in the tools it already uses. Behind those tools sits one AI engine, reading the same systems of record the pods work in. Shared services decide who can see what, hold the rules, and log every step.</p>
+  </div>
+  <figure>
+    <div class="fig">
+      <svg viewBox="0 0 960 420" role="img" aria-labelledby="sysT sysD">
+        <title id="sysT">System architecture</title>
+        <desc id="sysD">Four layers. People: product pods, Line 1 risk, the control plane, business functions and internal audit. Interfaces: pods use IDE, Figma and Jira; stakeholders use Teams, email and a Jira sidebar; audit uses a read-only console. The AI engine has an orchestrator, model-based agents from two vendors (build and test agents, lens agents, reviewer agents) and fixed-rule components (risk-tier router and controls engine). Systems of record: code and CI, Jira and Confluence, Figma and the design system, test results, feature flags. Shared services on the right: policy store, identity and access, evidence ledger.</desc>
+        <defs>
+          <pattern id="stripe3" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" class="stripe-bg"/><line x1="0" y1="0" x2="0" y2="6" class="stripe-fg"/>
+          </pattern>
+        </defs>
+
+        <text x="20" y="14" class="t11 m">People</text>
+        <rect x="20" y="20" width="144" height="42" rx="5" class="bh"/>
+        <text x="92" y="46" text-anchor="middle" class="t12 b">Product pods</text>
+        <rect x="174" y="20" width="144" height="42" rx="5" class="bc"/>
+        <text x="246" y="46" text-anchor="middle" class="t12 b">Line 1 risk</text>
+        <rect x="328" y="20" width="144" height="42" rx="5" class="bc"/>
+        <text x="400" y="46" text-anchor="middle" class="t12 b">Control plane</text>
+        <rect x="482" y="20" width="144" height="42" rx="5" class="box"/>
+        <text x="554" y="46" text-anchor="middle" class="t12 b">Business functions</text>
+        <rect x="636" y="20" width="144" height="42" rx="5" class="dash"/>
+        <text x="708" y="46" text-anchor="middle" class="t12 b">Internal audit</text>
+
+        <path d="M92 62 V96 M246 62 V96 M400 62 V96 M554 62 V96 M708 62 V96" class="ln"/>
+
+        <text x="20" y="90" class="t11 m">Interfaces</text>
+        <rect x="20" y="96" width="144" height="42" rx="5" class="box"/>
+        <text x="92" y="114" text-anchor="middle" class="t12 b">IDE, Figma, Jira</text>
+        <text x="92" y="130" text-anchor="middle" class="t11 m">build and review</text>
+        <rect x="174" y="96" width="452" height="42" rx="5" class="box"/>
+        <text x="400" y="114" text-anchor="middle" class="t12 b">Teams, email, Jira sidebar</text>
+        <text x="400" y="130" text-anchor="middle" class="t11 m">ask in plain English, approve, raise a risk, request a meeting</text>
+        <rect x="636" y="96" width="144" height="42" rx="5" class="box"/>
+        <text x="708" y="114" text-anchor="middle" class="t12 b">Audit console</text>
+        <text x="708" y="130" text-anchor="middle" class="t11 m">read-only</text>
+
+        <path d="M92 138 V184 M400 138 V184 M708 138 V184" class="ln"/>
+
+        <text x="20" y="166" class="t11 m">AI engine</text>
+        <rect x="20" y="172" width="760" height="170" rx="6" class="box"/>
+        <rect x="34" y="184" width="732" height="30" rx="4" style="fill:url(#stripe3);stroke:var(--agent);stroke-width:1.2"/>
+        <text x="48" y="204" class="t12"><tspan class="b">Orchestrator.</tspan> Checks who is asking and what they may see, routes to the right agent, logs every step.</text>
+
+        <text x="44" y="240" class="t11 m">Model-based agents, two vendors</text>
+        <rect x="44" y="250" width="136" height="80" rx="5" style="fill:url(#stripe3);stroke:var(--agent);stroke-width:1.2"/>
+        <text x="56" y="272" class="t12 b">Build and test</text>
+        <text x="56" y="292" class="t11">write code and tests</text>
+        <text x="56" y="308" class="t11">for the pods</text>
+        <rect x="188" y="250" width="136" height="80" rx="5" style="fill:url(#stripe3);stroke:var(--agent);stroke-width:1.2"/>
+        <text x="200" y="272" class="t12 b">Lens agents</text>
+        <text x="200" y="292" class="t11">answer stakeholders</text>
+        <text x="200" y="308" class="t11">with sources</text>
+        <rect x="332" y="250" width="136" height="80" rx="5" style="fill:url(#stripe3);stroke:var(--agent);stroke-width:1.2"/>
+        <text x="344" y="272" class="t12 b">Reviewer agents</text>
+        <text x="344" y="292" class="t11">Line 2, second vendor,</text>
+        <text x="344" y="308" class="t11">read-only</text>
+
+        <text x="498" y="240" class="t11 m">Fixed rules, no AI</text>
+        <rect x="498" y="250" width="126" height="80" rx="5" class="bc"/>
+        <text x="510" y="272" class="t12 b">Risk-tier router</text>
+        <text x="510" y="292" class="t11">sets T0 to T3</text>
+        <rect x="634" y="250" width="132" height="80" rx="5" class="bc"/>
+        <text x="646" y="272" class="t12 b">Controls engine</text>
+        <text x="646" y="292" class="t11">Line 2 checks on</text>
+        <text x="646" y="308" class="t11">every change</text>
+
+        <path d="M400 342 V368" class="ln"/>
+        <text x="410" y="359" class="t11 m">agents read what the asker may see; code changes only by pull request</text>
+
+        <text x="20" y="362" class="t11 m">Systems of record</text>
+        <rect x="20" y="368" width="144" height="42" rx="5" class="box"/>
+        <text x="92" y="394" text-anchor="middle" class="t12">Code and CI</text>
+        <rect x="174" y="368" width="144" height="42" rx="5" class="box"/>
+        <text x="246" y="394" text-anchor="middle" class="t12">Jira, Confluence</text>
+        <rect x="328" y="368" width="144" height="42" rx="5" class="box"/>
+        <text x="400" y="394" text-anchor="middle" class="t12">Figma, design system</text>
+        <rect x="482" y="368" width="144" height="42" rx="5" class="box"/>
+        <text x="554" y="394" text-anchor="middle" class="t12">Test results</text>
+        <rect x="636" y="368" width="144" height="42" rx="5" class="box"/>
+        <text x="708" y="394" text-anchor="middle" class="t12">Feature flags</text>
+
+        <text x="800" y="166" class="t11 m">Shared services</text>
+        <rect x="800" y="172" width="140" height="80" rx="5" class="box"/>
+        <text x="812" y="194" class="t12 b">Policy store</text>
+        <text x="812" y="212" class="t11">risk appetite,</text>
+        <text x="812" y="227" class="t11">standing conditions,</text>
+        <text x="812" y="242" class="t11">decision rights</text>
+        <rect x="800" y="262" width="140" height="70" rx="5" class="box"/>
+        <text x="812" y="284" class="t12 b">Identity, access</text>
+        <text x="812" y="302" class="t11">who may see</text>
+        <text x="812" y="317" class="t11">and approve what</text>
+        <rect x="800" y="342" width="140" height="68" rx="5" class="box"/>
+        <text x="812" y="364" class="t12 b">Evidence ledger</text>
+        <text x="812" y="382" class="t11">every question, answer,</text>
+        <text x="812" y="397" class="t11">approval and change</text>
+        <path d="M780 212 H800 M780 297 H800 M780 389 H800" class="ln"/>
+      </svg>
+    </div>
+    <figcaption>Striped: model-based AI. Dashed amber: fixed rules owned by risk. Models generate and explain; fixed rules set tiers and run controls. No agent can approve anything.</figcaption>
+  </figure>
+  <div class="col">
+    <ul>
+      <li><strong>AI explains, people decide, rules enforce.</strong> No agent can approve a change or lower its risk tier. Tiers, controls and release gates are fixed rules in ordinary software, and none of them depends on a model call.</li>
+      <li><strong>Answers respect existing access.</strong> The agent reads through each person's own permissions in Jira, GitHub and design tools, and quotes a source for every claim. If it cannot find a source, it says so.</li>
+      <li><strong>Approvals are bound to what was seen.</strong> Each decision is signed evidence tied to the part of the change it covers, and it reopens automatically if that part changes.</li>
+      <li><strong>Independent second line.</strong> Line 2 reviews samples with a different AI vendor and its own controls.</li>
+      <li><strong>Mostly integration.</strong> Identity, CI, feature flags and scanners already exist. The new build is the permission layer, the decision workflow and the evidence store: about 25 to 32 engineer-weeks for a pilot (estimate), plus vendor risk assessments, which may take longer.</li>
+      <li><strong>Hardest part first.</strong> The hardest part is connecting each person's access across tools, not the AI. A two-week test checks it before anything else is built, and a fallback is ready if it fails.</li>
+    </ul>
+  </div>
 </section>
 
 <section class="col">
@@ -341,13 +465,13 @@ a{color:var(--human)}
       </tbody>
     </table>
   </div>
-  <p class="small">The model is designed to operate within existing CPS 230, CPS 234 and SOX change-management controls. Confirm this with internal audit before the pilot.</p>
+  <p class="small">The model is designed to operate within existing change-management controls, for example SOX, and sector rules such as APRA CPS 230 and CPS 234 in financial services. Confirm this with internal audit before the pilot.</p>
 </section>
 
 <section class="col">
   <h2>How to start</h2>
   <ol>
-    <li><strong>Baseline, 2 weeks.</strong> For the last 20 features shipped, count the approvals, how long each waited, and whether any changed the outcome. If fewer than one in five did, the bank's own data makes the case. Also ask product managers to log a fortnight of hours spent preparing stakeholder material, since that is the time self-serve should recover.</li>
+    <li><strong>Baseline, 2 weeks.</strong> For the last 20 features shipped, count the approvals, how long each waited, and whether any changed the outcome. If fewer than one in five did, the organisation's own data makes the case. Also ask product managers to log a fortnight of hours spent preparing stakeholder material, since that is the time self-serve should recover.</li>
     <li><strong>Pilot, 90 days.</strong> Pick one journey that is not a critical operation. Staff it with two pods, one Line 2 control engineer, one lawyer writing rules, and the brand system owner. Track:
       <ul>
         <li>idea-to-customer time</li>
@@ -372,7 +496,7 @@ a{color:var(--human)}
   <ul>
     <li><a href="https://dora.dev/capabilities/streamlining-change-approval/">DORA: streamlining change approval</a></li>
     <li><a href="https://blog.google/technology/developers/dora-report-2025/">Google: DORA 2025 report</a></li>
-    <li><a href="https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai">APRA: letter to industry on AI, April 2026</a></li>
+    <li><a href="https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai">APRA: letter to industry on AI, April 2026</a> (a financial-services regulator example)</li>
     <li><a href="https://arxiv.org/abs/2506.07962v1">Kim et al.: correlated errors in large language models</a></li>
     <li><a href="https://labs.cloudsecurityalliance.org/research/csa-research-note-comment-control-github-prompt-injection-20/">CSA: prompt injection in AI code-review actions</a></li>
   </ul>
