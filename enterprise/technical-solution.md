@@ -214,7 +214,41 @@ flowchart LR
 
 **Third-party risk.** Assessments of both LLM vendors, the gateway, the token broker and the MCP data flows start in week 0 and may outlast the build.
 
-## 5. Minimum viable build (90-day pilot)
+## 5. Testing and verification
+
+The repo's build loop ([`workflows/build-loop.js`](../workflows/build-loop.js)) is the pod's delivery engine. A builder writes failing checks first, then the code, and an independent tester walks the criteria, with at most 5 passes before escalating. CI ([`ci/ci.yml`](../ci/ci.yml)) is the enforcement layer.
+
+```mermaid
+flowchart LR
+  C["Criteria: pod acceptance criteria plus triggered stakeholder conditions"] --> B["Build loop: builder writes failing checks, then code"]
+  B --> T["Independent tester: criteria and edge cases"]
+  T -- fails, pass under 5 --> B
+  T -- 5 passes without success --> D[Decision request to product lead]
+  T -- passes --> CI["CI reruns all checks and signs: controls, bound tests locked, fails closed"]
+  CI --> L[Evidence ledger: signed CI attestation]
+  P[Planted faults on a schedule] -. measure .-> T
+  R[Line 2 blind sample, vendor B] -. audits .-> L
+```
+
+| Existing piece | Role in this design |
+|---|---|
+| `criteria` argument | The spec-as-tests list: pod acceptance criteria merged with every triggered stakeholder condition |
+| Builder's failing-first checks | Become the **bound tests** that approvals attach to |
+| Independent tester and `receipts` | Line 1 verification. Receipts are claims until CI reproduces them |
+| 5-pass cap with `escalate` | An escalation becomes a decision request, not a stalled loop |
+| `hooks/pre-commit-check.sh` | Fast local gate, a convenience rather than a control |
+| `ci/ci.yml` honesty policies | The controls engine: no deleted assertions or narrowed test globs, extended to "a bound test changed" |
+| `hooks/subagent-log.sh` | Source data for the planted-fault catch rate and pilot metrics |
+
+Rules that make it hold in an enterprise:
+
+1. **CI is the source of truth.** The loop runs under the developer's credentials, so its receipts are claims. CI reruns the checks and signs the result, and only that attestation enters the ledger.
+2. **Independence is layered.** The tester is a fast Line 1 check, often on the same vendor as the builder. Line 2's blind sample on vendor B audits it.
+3. **Bound tests are locked.** If an agent edits or deletes a test that an approval depends on, the approval reopens.
+4. **The tester is measured.** Planted faults run on a schedule, and the catch rate is reported. A tester pass without a measured catch rate is not evidence.
+5. **Not every condition is a test.** The router tags each condition as test-checkable or human-judgement. Brand tone or customer fairness goes to a decision request, so it never stalls the loop.
+
+## 6. Minimum viable build (90-day pilot)
 
 **Weeks 0 to 2, three spikes, each with a fallback:**
 
@@ -254,7 +288,7 @@ gantt
 
 **Fake or do manually:** policy store UI, audit console (saved queries), Line 2 review (weekly manual sample), condition scoring (spreadsheet), Jira sidebar.
 
-## 6. Non-functional requirements (estimates)
+## 7. Non-functional requirements (estimates)
 
 | Requirement | Target |
 |---|---|
@@ -266,7 +300,7 @@ gantt
 | Cost per query | About USD 0.05 to 2. Multi-turn retrieval resends context each turn: one short turn on Sonnet 5 ($2/$10 per million input/output) is about $0.05; six turns over 60k tokens is about $0.80 on Sonnet 5, $2 on Opus 5 ($5/$25). Haiku 4.5 ($1/$5) suits routing. Caching cuts repeated input cost. |
 | Retention | Ledger per records policy, often 7 years for change records under SOX (confirm locally); Q&A store per its own policy; vendor retention zero where available |
 
-## 7. Open questions and risks
+## 8. Open questions and risks
 
 - **Identity spike failure** means re-implementing permissions in the orchestrator: the riskiest code in the system.
 - **Catalogue accuracy.** The router is only as good as Line 2's tags; shadow mode measures this before it gates.
