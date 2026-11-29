@@ -5,7 +5,7 @@ Part of the [enterprise extension](README.md).
 **Situation.** AI agents can now build a working feature in days, and stakeholders want to ask about the work directly instead of waiting for decks.
 **Complication.** Approvals have not changed. A careless AI layer would leak restricted material, blur who approved what, and lengthen the queue.
 **Question.** What must be built so stakeholders self-serve safely, approvals bind to what was reviewed, and separation of duties holds when agents write code?
-**Answer.** Mostly integration: an orchestrator with a token broker, lens agents with quote-matched citations, deterministic Line 2 router and controls, and an evidence ledger. No gate depends on a model call. A 90-day pilot needs about 25 to 32 engineer-weeks after three spikes.
+**Answer.** Mostly integration: an orchestrator, deterministic Line 2 router and controls, tiered rollout automation, and an evidence ledger, with lens agents and a token broker added once the pilot shows they are needed. No gate depends on a model call. The pilot build is about 28 to 34 engineer-weeks, including the durability controls, inside a programme of about 26 weeks ([README](README.md#pilot-sequence)).
 
 **Status of facts.** Vendor auth, limit, deprecation and pricing details come from web research during the red-team review; confirm them against vendor documentation before a business case. Other product facts are **from memory**. Effort, latency and cost are **estimates**.
 
@@ -27,9 +27,9 @@ flowchart TB
     ORC["Orchestrator: who is asking, routing, logging"]
     TB["Token broker: per-user OAuth tokens"]
     GW["LLM gateway: vendor A and vendor B"]
-    BA["Build and test agents (model)"]
+    BA["Builder and test-author agents (model)"]
     LA["Lens agents (model)"]
-    RA["Line 2 reviewer agents (model, vendor B, read-only)"]
+    RA["Reviewer agent (model, vendor B, read-only, every change)"]
     RT["Risk-tier router (fixed rules)"]
     CE["Controls engine (fixed rules)"]
   end
@@ -39,7 +39,7 @@ flowchart TB
     FF["Feature flags"]
   end
   subgraph Shared["Shared services"]
-    POL["Policy store: tiers, conditions, decision rights, model versions"]
+    POL["Policy store: tiers, conditions, decision rights, model versions, settings"]
     IDP["Identity provider"]
     LED["Evidence ledger, WORM"]
     QA["Q&A store, separate"]
@@ -59,10 +59,11 @@ flowchart TB
   CE -- attestations --> LED
   ORC -- decisions --> LED
   ORC -- questions, answers --> QA
+  CI --> RA
   CI --> FF
 ```
 
-Solid lines carry requests or data; dotted lines are lookups. Only the fixed-rule components and people can block or pass a change.
+Solid lines carry requests or data; dotted lines are lookups. Only the fixed-rule components and people can block or pass a change. The reviewer agent can only add scrutiny.
 
 | Layer | Component | What it does | Type | Build or buy |
 |---|---|---|---|---|
@@ -71,14 +72,14 @@ Solid lines carry requests or data; dotted lines are lookups. Only the fixed-rul
 | AI engine | Orchestrator | Authenticates, routes, checks permissions, logs | Deterministic code hosting model calls | LangGraph, Claude Agent SDK or Microsoft Agent Framework (from memory); Temporal for long-running decisions |
 | AI engine | Token broker | Holds per-user OAuth refresh tokens; issues short-lived access tokens | Deterministic | Build on Vault or a cloud secrets manager |
 | AI engine | LLM gateway | Two vendors, one endpoint; keys, quotas, residency | Deterministic | LiteLLM, Portkey, Kong AI Gateway, Azure API Management (from memory) |
-| AI engine | Build and test agents | Write code and tests in the IDE | Model-based, vendor A | Buy: Claude Code, GitHub Copilot, Cursor |
+| AI engine | Builder and test-author agents | The builder writes code in the IDE; a separate test-author agent drafts tests for a human other than the builder | Model-based, vendor A | Buy: Claude Code, GitHub Copilot, Cursor |
 | AI engine | Lens agents | Plain-English answers with quoted sources | Model-based, vendor A | Build |
-| AI engine | Line 2 reviewer agents | Blind review of sampled changes | Model-based, vendor B, read-only | Build, small |
-| AI engine | Risk-tier router | Sets T0 to T3 | Deterministic, Line 2 owned | Build: Rego (OPA) or Cedar rules over a path and service catalogue |
-| AI engine | Controls engine | Line 2 controls and condition matching | Deterministic | OPA/Conftest, Semgrep or CodeQL, scanners; build the matcher |
+| AI engine | Reviewer agent | Automated check on every change; can raise a tier or add a human sample, never pass or block. Line 2's blind review is separate and sampled, also on vendor B. | Model-based, vendor B, read-only | Build, small |
+| AI engine | Risk-tier router | Sets T0 to T3 from catalogue paths (tags live in the repo) and semantic triggers: price or fee configuration, disclosure placement, shared libraries. Schema and data writes are T2 minimum. | Deterministic, Line 2 owned | Build: Rego (OPA) or Cedar rules |
+| AI engine | Controls engine | Line 2 controls, condition matching, new-dependency allowlist, untagged-path rejection | Deterministic | OPA/Conftest, Semgrep or CodeQL, scanners; build the matcher |
 | Records | MCP servers | Tool access to Jira, Confluence, GitHub, Figma | Deterministic | Atlassian Rovo MCP, GitHub remote MCP, Figma remote MCP (constraints in section 3) |
 | Records | Feature flags | Dark merge, staged exposure, kill switch | Deterministic | Reuse existing; else LaunchDarkly, Unleash or Flagsmith behind OpenFeature (from memory) |
-| Shared | Policy store | Conditions, decision rights, tier rules, pinned model and prompt versions | Deterministic | Git repo of Rego/Cedar and YAML, CODEOWNERS per function |
+| Shared | Policy store | Conditions, decision rights, tier rules, pinned model and prompt versions, and settings (pod shape, tiers, review depth, sample rates) reviewed quarterly | Deterministic | Git repo of Rego/Cedar and YAML, CODEOWNERS per function |
 | Shared | Identity and access | Human and workload identities, entitlements | Deterministic | Existing IdP (Entra ID, Okta) |
 | Shared | Evidence ledger | Decisions and change evidence, tamper-evident | Deterministic | in-toto attestations with SLSA provenance, signed by enterprise KMS or a private Rekor instance (not the public log), stored in WORM storage such as S3 Object Lock or Azure immutable blob. Amazon QLDB is retired (end of support 31 July 2025). |
 | Shared | Q&A store | Questions and answers, separate from the ledger | Deterministic | Existing records platform with own retention and access control |
@@ -146,7 +147,7 @@ sequenceDiagram
 1. A pull request edits the auto-renewal terms. Condition `LGL-014` ("any change to renewal or cancellation terms comes to Legal") matches its scoped paths.
 2. The orchestrator computes a **scoped content hash**: the hash of the files in the condition's path scope, plus the IDs and versions of the bound tests. Commit SHAs are recorded, not bound: rebase and squash change them.
 3. The lens agent adds a plain-language summary, marked as a guide, not evidence. If the model is down, the request goes out without the summary.
-4. The lawyer receives an Adaptive Card: approve, approve with conditions, ask, raise a risk, object, request a meeting. At T2 and above, step-up authentication is required before the action is accepted.
+4. The lawyer receives an Adaptive Card: approve, approve with conditions, ask, raise a risk, object, request a meeting. A triggered condition puts the change at T2 or above, so silence never counts as approval here, and step-up authentication is required before the action is accepted.
 5. The lawyer approves with a condition: "the renewal date and cancellation route appear before the confirm button".
 6. The click is authenticated attribution, not a user signature. The orchestrator signs an in-toto attestation of it: scoped hash, approver, authentication strength, condition, time.
 7. The added condition becomes a bound test.
@@ -159,23 +160,27 @@ flowchart LR
   A["IDE agent writes change, commit trailer names engineer"] --> B["Router sets tier from catalogue, unknown paths go higher"]
   B --> C{"Controls pass? (fail closed)"}
   C -- no --> X[Blocked]
-  C -- yes --> D{"Approver is not the engineer or an agent?"}
+  C -- yes --> D{"Merge approval valid for tier? Not the engineer or an agent"}
   D -- no --> X
   D -- yes --> E{"T2 or T3: decision attestations valid?"}
   E -- no --> X
   E -- yes --> F[Merge with flag off, provenance to ledger]
-  F --> G[Staff]
-  G -- risk owner approves --> H[1% of customers]
-  H -- risk owner approves --> I[Everyone]
+  F --> G{Tier}
+  G -- "T0, T1: policy approved once" --> H[Auto-promote by stage, pause on breach]
+  G -- "T2: rollout plan approved per change" --> J[Auto-promote unless a stop condition trips]
+  G -- "T3: each step approved" --> K[Manual promotion]
 ```
 
 1. An engineer's IDE agent writes the change under the engineer's credentials. Commits carry an `Agent-Assisted-By:` trailer naming the engineer and agent.
-2. The router looks up the changed paths in the catalogue and sets the tier. Unknown paths default to a higher tier. A reviewer agent may raise a tier, never lower it.
-3. Controls run and fail closed.
-4. A required custom status check reads the trailer or attestation and rejects an approval by the attributed engineer or any agent identity.
+2. The router sets the tier from catalogue paths and semantic triggers. Untagged new paths are rejected; unknown paths default to a higher tier. A triggered standing condition re-tiers a T1 change to T2. The reviewer agent may raise a tier, never lower it.
+3. Controls run and fail closed. The reviewer agent runs as an automated check; if it times out, the change goes to the human sample instead of blocking or passing.
+4. Merge approval depends on tier, and a required custom status check reads the trailer or attestation and rejects approval by the attributed engineer or any agent identity:
+   - **T0, T1:** the signed CI attestation, plus explicit approval of the tests by a human other than the builder. At T1, a random 10% sample, independent of the reviewer agent, plus anything it flags, gets human code review.
+   - **T2:** a human reviews the actual diff of the risky scoped paths. A summary is only a guide.
+   - **T3:** full human review.
 5. T2 and T3 also require valid decision attestations from flow (b).
 6. Merge with the flag off; SLSA provenance goes to the ledger.
-7. Each exposure step (staff, 1%, everyone) is a flag change approved by the business risk owner with step-up authentication; rollback is automatic on error-budget breach.
+7. Exposure follows the tier. T0 and T1 promote automatically under a rollout policy the business risk owner approved once per journey, gated on minimum sample per stage, pausing on a breach or missing metric. T2 promotes automatically on a rollout plan with stop conditions, approved once per change. T3 needs an approval at each step, with step-up authentication.
 
 ## 3. Permissions model
 
@@ -194,9 +199,10 @@ flowchart LR
 **Agent and human identities.**
 
 - Server-side agents run as workload identities, excluded from CODEOWNERS and approver groups.
+- Independence is per person, not per session. One engineer running a builder and a test-author agent is one party, so test approval must come from a different human.
 - IDE agents are not workload identities; they act with the developer's credentials. Attribution comes from the commit trailer, and safety from server-side controls.
 - GitHub's native rules do not stop an engineer approving a pull request their agent opened. The custom check in flow (c) does, and a canary proves it by attempting that approval on a schedule.
-- Line 2 reviewers use a separate vendor-B key with read-only tokens.
+- The reviewer agent and Line 2's blind sample use separate vendor-B keys with read-only tokens.
 
 ## 4. Security
 
@@ -210,30 +216,35 @@ flowchart LR
 
 **Residency.** Pin both vendors in-region; require minimal retention, no training on inputs, and a sub-processor list.
 
-**Change control for the AI itself.** Model and prompt versions are pinned in the policy store. Any upgrade runs an evaluation suite, including injection canaries, and ships as a tiered change. Plan for vendor model deprecations as scheduled work.
+**Change control for the AI itself.** Model and prompt versions are pinned in the policy store. Any upgrade runs an evaluation suite, including injection canaries and the planted-fault replay, ships as a tiered change, and rolls out one pod at a time. Plan for vendor model deprecations as scheduled work.
+
+**Dependencies.** Models invent package names, so CI rejects any new dependency not on an allowlist.
 
 **Third-party risk.** Assessments of both LLM vendors, the gateway, the token broker and the MCP data flows start in week 0 and may outlast the build.
 
 ## 5. Testing and verification
 
-The repo's build loop ([`workflows/build-loop.js`](../workflows/build-loop.js)) is the pod's delivery engine. A builder writes failing checks first, then the code, and an independent tester walks the criteria, with at most 5 passes before escalating. CI ([`ci/ci.yml`](../ci/ci.yml)) is the enforcement layer.
+The repo's build loop ([`workflows/build-loop.js`](../workflows/build-loop.js)) is the pod's delivery engine: failing checks first, then code, then an independent tester, with at most 5 passes before escalating. In the enterprise version, the tests come from a separate test-author agent working for a human other than the builder, and that human approves them before build. CI ([`ci/ci.yml`](../ci/ci.yml)) is the enforcement layer.
 
 ```mermaid
 flowchart LR
-  C["Criteria: pod acceptance criteria plus triggered stakeholder conditions"] --> B["Build loop: builder writes failing checks, then code"]
+  C["Criteria: pod acceptance criteria plus triggered stakeholder conditions"] --> TA["Test-author agent drafts tests for a human other than the builder"]
+  TA --> AP["That human approves the tests explicitly; tests locked"]
+  AP --> B["Build loop: builder writes code against the locked tests"]
   B --> T["Independent tester: criteria and edge cases"]
   T -- fails, pass under 5 --> B
   T -- 5 passes without success --> D[Decision request to product lead]
   T -- passes --> CI["CI reruns all checks and signs: controls, bound tests locked, fails closed"]
   CI --> L[Evidence ledger: signed CI attestation]
   P[Planted faults on a schedule] -. measure .-> T
+  RV[Reviewer agent, vendor B, every change] -. adds scrutiny .-> CI
   R[Line 2 blind sample, vendor B] -. audits .-> L
 ```
 
 | Existing piece | Role in this design |
 |---|---|
 | `criteria` argument | The spec-as-tests list: pod acceptance criteria merged with every triggered stakeholder condition |
-| Builder's failing-first checks | Become the **bound tests** that approvals attach to |
+| Failing-first checks | Drafted by the test-author agent and approved by a human other than the builder; they become the **bound tests** that approvals attach to |
 | Independent tester and `receipts` | Line 1 verification. Receipts are claims until CI reproduces them |
 | 5-pass cap with `escalate` | An escalation becomes a decision request, not a stalled loop |
 | `hooks/pre-commit-check.sh` | Fast local gate, a convenience rather than a control |
@@ -243,52 +254,75 @@ flowchart LR
 Rules that make it hold in an enterprise:
 
 1. **CI is the source of truth.** The loop runs under the developer's credentials, so its receipts are claims. CI reruns the checks and signs the result, and only that attestation enters the ledger.
-2. **Independence is layered.** The tester is a fast Line 1 check, often on the same vendor as the builder. Line 2's blind sample on vendor B audits it.
+2. **Independence is layered.** Test approval by a different person is the independent oracle. The tester is a fast Line 1 check, often on the same vendor as the builder. The vendor-B reviewer agent checks every change, and Line 2's blind sample on vendor B audits the whole stack.
 3. **Bound tests are locked.** If an agent edits or deletes a test that an approval depends on, the approval reopens.
 4. **The tester is measured.** Planted faults run on a schedule, and the catch rate is reported. A tester pass without a measured catch rate is not evidence.
 5. **Not every condition is a test.** The router tags each condition as test-checkable or human-judgement. Brand tone or customer fairness goes to a decision request, so it never stalls the loop.
+6. **Mutation testing runs incrementally**, on changed lines and the final locked run only, with a time cap. Flaky tests are quarantined with an owner, because they distort mutation scores and agents rerun until green.
 
-## 6. Minimum viable build (90-day pilot)
+### Durability controls
 
-> **Superseded for planning purposes** by the revised build in the README's [velocity section](README.md#velocity-hypothesis-and-pilot) (27 to 33 engineer-weeks; the full lens agent and token broker are deferred, and rollout automation, telemetry and outcome checks move in). The original plan is kept below for reference.
+About 8 to 10 engineer-weeks, already inside the 28 to 34 build.
 
-**Weeks 0 to 2, three spikes, each with a fallback:**
+| Control | What it does |
+|---|---|
+| Replayable controls | The ledger records policy version, scoped hashes and commit pointers, so a corrected control can be re-run over history to find every affected change |
+| Reviewer fallback | A reviewer timeout routes the change to the human sample; it never blocks or passes |
+| Dependency allowlist | CI rejects new packages not on the list |
+| Staged model upgrades | One pod at a time, after evals and the daily planted-fault replay |
+| Settings as parameters | Pod shape, tiers, review depth and sample rates live in the policy store, reviewed quarterly |
+| Regulatory fallback mode | One setting restores full human code review at every tier if a regulator mandates it |
+| Merge queue and break-glass | A two-person emergency path for when CI is down, attested afterwards |
+| Per-pod gateway budgets | Spend alerts and caps per pod and role |
+
+## 6. Minimum viable build (pilot)
+
+The programme runs about 26 weeks: tests before build (weeks 0 to 6), about 11 weeks of build (weeks 2 to 13), then a 90-day measured run. The sequence, kill criteria and preconditions are in the [README](README.md#pilot-sequence); the build table is repeated here so the figures match.
 
 ```mermaid
 gantt
   dateFormat  YYYY-MM-DD
   axisFormat  W%W
-  title 90-day pilot (illustrative)
-  section Spikes
-  Identity, seats, labels       :s1, 2027-01-04, 14d
+  title Pilot programme (illustrative)
+  section Tests before build
+  Audit walkthrough, study, shadow routing, approver test :t1, 2027-01-04, 14d
+  Escaped-defect replay                  :t2, after t1, 28d
   section Build
-  Lens agent and token broker   :b1, after s1, 56d
-  Router and catalogue (shadow) :b2, after s1, 28d
-  Decision requests             :b3, after s1, 42d
-  Evidence ledger               :b4, after s1, 28d
-  Gateway, identities, SoD check:b5, after s1, 35d
-  Canaries                      :b6, after b5, 21d
+  Ledger, gateway, identities            :b1, after t1, 56d
+  Router and catalogue (shadow)          :b2, after t1, 28d
+  Decision requests                      :b3, after t1, 42d
+  Rollout policy automation              :b4, after t1, 35d
+  Test-first review items                :b5, after t2, 49d
+  section Measured run
+  90-day run                             :r1, after b5, 91d
   section In parallel
-  Third-party risk assessments  :r1, 2027-01-04, 90d
+  Third-party risk assessments           :p1, 2027-01-04, 90d
 ```
+
+| Item | Engineer-weeks |
+|---|---|
+| Study, spikes and shadow routing | 2 to 3 |
+| Router: catalogue tags in the repo, semantic triggers, dependency allowlist, 4 weeks in shadow mode | 3 to 3.5 |
+| Decision requests, including test approval, step-up auth and 48-hour escalation | 5 to 6 |
+| Ledger: in-toto, KMS signing, WORM, replayable controls | 4 to 4.5 |
+| Gateway and identities: separation-of-duties and locked-test checks, per-pod budgets, reviewer fallback, staged model upgrades | 2.5 to 3.5 |
+| Rollout policy automation (8 or more if the analysis must be built) | 4 to 5 |
+| Telemetry: weekly raw export and decision-load report | 2 |
+| Outcome declaration check; read-outs scheduled by hand | 1 |
+| WIP limits and flag expiry check | 1 |
+| Incremental mutation testing and flaky-test quarantine | 1.5 to 2 |
+| Daily planted-fault replay per model version, merge queue and break-glass path | 2 to 2.5 |
+| **Total** | **28 to 34**, including about 8 to 10 of durability controls; excluding third-party risk assessments |
+
+**Deferred:** the full lens agent and token broker (8 to 10 engineer-weeks), Figma, the private Rekor instance and the Jira sidebar. A thin lens (3 to 4) is built only if the study shows stakeholder translation is on the critical path. When the full lens is built, run these spikes first:
 
 | Spike | Pass condition | Fallback |
 |---|---|---|
 | Identity | Per-user OAuth through the broker works for each MCP server in the tenant | Scoped service identity plus orchestrator checks |
-| Seats | Pilot stakeholders have, or can get, accounts in each tool | Decision requests only for those without |
+| Seats | Stakeholders have, or can get, accounts in each tool | Decision requests only for those without |
 | Labels | Usable labels exist on pilot content | Space and project allowlist per group |
 
-| Build item | Estimate |
-|---|---|
-| Lens agent in Teams with token broker and quote-matched citations; Figma deferred until the allowlist spike passes | 8 to 10 weeks |
-| Router plus catalogue, in shadow mode for the first 4 weeks | 3 to 4 weeks |
-| Decision requests with step-up authentication and scoped-hash attestations | 5 to 6 weeks |
-| Ledger: in-toto, KMS or private Rekor, WORM storage, separate Q&A store | 3 to 4 weeks |
-| Gateway, workload identities, separation-of-duties check, flag approvals | 4 to 5 weeks |
-| Canaries | 2 to 3 weeks |
-| **Total** | **25 to 32 engineer-weeks**, excluding third-party risk assessments |
-
-**Fake or do manually:** policy store UI, audit console (saved queries), Line 2 review (weekly manual sample), condition scoring (spreadsheet), Jira sidebar.
+**Fake or do manually:** policy store UI, audit console (saved queries), Line 2 blind review (a fixed statistical sample, worked by hand), condition scoring (spreadsheet).
 
 ## 7. Non-functional requirements (estimates)
 
@@ -297,15 +331,17 @@ gantt
 | Stakeholder answer latency | First text within 3 s; p50 under 10 s; p95 under 25 s |
 | Decision request delivery | Under 1 minute from trigger, with or without the summary |
 | Lens availability | 99.5% in business hours; not on any gate's path |
-| Router, controls, decision checks | CI availability; fail closed; no model dependency |
+| Router, controls, decision checks | CI availability; fail closed; no model dependency. The reviewer agent times out to the human sample. |
+| Mutation testing | 10 to 40 minutes per pull request, incremental |
 | Ledger | No acknowledged write lost; daily integrity check |
 | Cost per query | About USD 0.05 to 2. Multi-turn retrieval resends context each turn: one short turn on Sonnet 5 ($2/$10 per million input/output) is about $0.05; six turns over 60k tokens is about $0.80 on Sonnet 5, $2 on Opus 5 ($5/$25). Haiku 4.5 ($1/$5) suits routing. Caching cuts repeated input cost. |
 | Retention | Ledger per records policy, often 7 years for change records under SOX (confirm locally); Q&A store per its own policy; vendor retention zero where available |
 
 ## 8. Open questions and risks
 
-- **Identity spike failure** means re-implementing permissions in the orchestrator: the riskiest code in the system.
-- **Catalogue accuracy.** The router is only as good as Line 2's tags; shadow mode measures this before it gates.
+- **Identity spike failure**, when the full lens is built, means re-implementing permissions in the orchestrator: the riskiest code in the system.
+- **Catalogue accuracy.** The router is only as good as its tags and semantic triggers; shadow routing of 50 past changes, with zero under-tiering into T2 or above, tests this before it gates.
+- **Regulatory acceptance of test-first review.** If a regulator mandates human code review, the fallback mode restores it and the velocity case weakens.
 - **Correlated errors.** Two vendors reduce shared blind spots; they do not remove them.
 - **Regulatory fit.** Whether the design satisfies SOX change management, or sector rules such as APRA CPS 230/234, is for internal audit to confirm before the pilot.
 - **Third-party risk timelines** may set the real start date.

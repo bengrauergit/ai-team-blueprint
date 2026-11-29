@@ -105,7 +105,7 @@ a{color:var(--human)}
     <dt>Question</dt>
     <dd>How should an enterprise organise people, agents and oversight to lift team velocity and outcomes, and be safer than it is today?</dd>
     <dt>Answer</dt>
-    <dd class="ans">Redesign oversight, not just coding. Small accountable pods work with agents. Risk, legal and brand publish rules that run on every change, and risk tiers decide how many people are involved. Agents apply those risk checks and controls to every change, every time, so coverage goes from sampled to complete and the people in risk and control spend their time on judgement. Stakeholders get immediate plain-English answers from agents instead of briefings. Every decision is logged. Prove the model with a 90-day pilot measured against the organisation's own baseline.</dd>
+    <dd class="ans">Redesign oversight, not just coding. Small accountable pods work with agents. Risk, legal and brand publish rules that run on every change, and risk tiers decide how many people are involved. Agents apply those risk checks and controls to every change, every time, so automated checks cover every change, human judgement is sampled by risk, and the people in risk and control spend their time on judgement. Stakeholders get immediate plain-English answers from agents instead of briefings. Every decision is logged. Prove the model with a 90-day measured run against the organisation's own baseline, after cheap tests of the riskiest assumptions.</dd>
   </dl>
   <h2>Four operating principles</h2>
   <ol>
@@ -309,7 +309,7 @@ a{color:var(--human)}
     <figcaption>Bars are activities and diamonds are decisions. Solid blue: pod. Striped: agents. Dashed amber: risk, legal and brand. One 20-minute meeting, on day 4, settles a brand and marketing disagreement.</figcaption>
   </figure>
   <div class="col">
-    <p class="small">This takes about three weeks from idea to customers. That figure and today's baseline are both estimates, so measure your own lead time before quoting either.</p>
+    <p class="small">This takes about three weeks from idea to customers. Any customer notice period starts when the terms are locked in discovery, so it runs alongside the build rather than after it. That figure and today's baseline are both estimates, so measure your own lead time before quoting either.</p>
   </div>
 </section>
 
@@ -445,7 +445,7 @@ a{color:var(--human)}
       <li><strong>Answers respect existing access.</strong> The agent reads through each person's own permissions in Jira, GitHub and design tools, and quotes a source for every claim. If it cannot find a source, it says so.</li>
       <li><strong>Approvals are bound to what was seen.</strong> Each decision is signed evidence tied to the part of the change it covers, and it reopens automatically if that part changes.</li>
       <li><strong>Independent second line.</strong> Line 2 reviews samples with a different AI vendor and its own controls.</li>
-      <li><strong>Mostly integration.</strong> Identity, CI, feature flags and scanners already exist. The new build is the permission layer, the decision workflow and the evidence store: about 25 to 32 engineer-weeks for a pilot (estimate), plus vendor risk assessments, which may take longer.</li>
+      <li><strong>Mostly integration.</strong> Identity, CI, feature flags and scanners already exist. The new build is the permission layer, the decision workflow and the evidence store: about 28 to 34 engineer-weeks for a pilot (estimate), plus vendor risk assessments, which may take longer.</li>
       <li><strong>Hardest part first.</strong> The hardest part is connecting each person's access across tools, not the AI. A two-week test checks it before anything else is built, and a fallback is ready if it fails.</li>
     </ul>
   </div>
@@ -509,7 +509,8 @@ a{color:var(--human)}
 
 <section class="col">
   <h2>The velocity target</h2>
-  <p>Velocity means <strong>approved features shipped per pod per month</strong>. A feature is a customer-visible capability with its own acceptance criteria and an outcome metric, released to 100% of its audience. Approved changes shipped is the engineering health measure underneath it. The blended figure uses the baseline tier mix, so slicing one feature into many small ones does not raise it.</p>
+  <p>The headline is <strong>3x for the whole delivery team</strong>, measured as approved features live and supported per whole-team FTE per month. Live and supported means released to 100%, with frontline staff enabled and support ready. The FTE count includes the allocated share of platform, control plane, product owners, design and support, so work cannot hide outside the pod. 10x is claimed only for the T0 and T1 slice and for experiments run.</p>
+  <p>The blended figure depends on the tier mix. With every tier on target, a light mix (15/35/40/10 across T0 to T3) gives about 3.7x, and a regulated mix (5/25/50/20) gives about 2.6x. Every result is reported per tier, next to the actual mix, with absolute weeks saved.</p>
   <div class="tbl">
     <table>
       <thead><tr><th>Tier</th><th>Day-90 target</th><th>Exposure approval</th><th>Human code review</th></tr></thead>
@@ -517,21 +518,22 @@ a{color:var(--human)}
         <tr><td>T0</td><td>10x</td><td>Rollout policy approved once, then automatic</td><td>None</td></tr>
         <tr><td>T1</td><td>3 to 5x</td><td>Rollout policy approved once, then automatic</td><td>10% sample plus anything flagged</td></tr>
         <tr><td>T2</td><td>1.5 to 2x</td><td>One approval per change, on a rollout plan with stop conditions</td><td>Risky paths only</td></tr>
-        <tr><td>T3</td><td>No regression</td><td>Each step, as today</td><td>Full</td></tr>
+        <tr><td>T3</td><td>1.3 to 2x, with more assurance</td><td>Each step, as today</td><td>Full</td></tr>
         <tr><td>Blended</td><td>3x</td><td></td><td></td></tr>
       </tbody>
     </table>
   </div>
-  <p><strong>Review the tests, not the code.</strong> Someone other than the builder approves the acceptance and condition tests before build starts. Locked tests, mutation testing, a reviewer agent on a second vendor and the controls engine then verify the code. Human code review is kept only where risk justifies it.</p>
+  <p><strong>Review the tests, not the code.</strong> Someone other than the builder approves the acceptance and condition tests before build starts. Locked tests, mutation testing, a reviewer agent on a second vendor and the controls engine then verify the code. Human code review is kept only where risk justifies it. Independence holds per person: one engineer running two agents is one party, and test approval is never granted by silence.</p>
+  <p><strong>Speeding up T3.</strong> Replace a chain of committees with one joint forum, engage the regulator early and in parallel with the build, and start customer notice clocks when terms are locked in discovery. These could plausibly take a 9-month T3 change to 4 to 5 months (speculation; confirm legal points with counsel).</p>
   <p><strong>Stop or reshape the pilot</strong> if any of these happen:</p>
   <ul>
-    <li>throughput is below 1.5x at day 45, or below 2x blended at day 90</li>
+    <li>whole-team throughput is below 1.5x at day 45, or below 2x blended at day 90</li>
     <li>fewer than half of the features shipped get an outcome read</li>
-    <li>work in progress rises above 1.5x baseline</li>
+    <li>work in progress rises above 1.5x baseline, or any function's hours per feature rise</li>
     <li>approvers wait more than 2 days at p85</li>
     <li>there is any severity-1 customer harm</li>
   </ul>
-  <p class="small">These targets are estimates. If 50 to 60% of the work is T2, T3 or brownfield, expect 1.5 to 2.5x blended. The two-week value-stream study and the approver load test come before any build.</p>
+  <p class="small">These targets are estimates. If 50 to 60% of the work is T2, T3 or brownfield, expect 1.5 to 2.5x blended. The whole programme runs about 26 weeks: up to 6 weeks of tests, about 11 weeks of build, then the 90-day measured run.</p>
 </section>
 
 <section class="col">
@@ -545,6 +547,11 @@ a{color:var(--human)}
         <tr><td>Correlated AI errors</td><td>Use a different vendor for Line 2, review blind, and keep human sampling. This reduces the risk but does not remove it.</td></tr>
         <tr><td>Prompt injection</td><td>Reviewer agents hold no approval rights and no secrets, deterministic controls back them up, and injection canaries are tested regularly</td></tr>
         <tr><td>Coupling and funding</td><td>Pilot on a journey that is already separate from core systems, and agree product funding first</td></tr>
+        <tr><td>Wider team clogs</td><td>Tier support and training like approvals, let agents draft support material from approved tests, and run a second cohort on shared control-plane staff</td></tr>
+        <tr><td>Wrong control found late</td><td>Controls can be replayed over ledger history to find every change they wrongly passed</td></tr>
+        <tr><td>Reviewer agent down</td><td>A timeout routes the change to human sampling instead of blocking it</td></tr>
+        <tr><td>Invented packages</td><td>New dependencies must be on an allowlist</td></tr>
+        <tr><td>Model upgrades</td><td>Roll out one pod at a time and compare planted-fault catch rates</td></tr>
       </tbody>
     </table>
   </div>
@@ -554,23 +561,10 @@ a{color:var(--human)}
 <section class="col">
   <h2>How to start</h2>
   <ol>
-    <li><strong>Baseline, 2 weeks.</strong> For the last 20 features shipped, count the approvals, how long each waited, and whether any changed the outcome. If fewer than one in five did, the organisation's own data makes the case. Also ask product managers to log a fortnight of hours spent preparing stakeholder material, since that is the time self-serve should recover.</li>
-    <li><strong>Pilot, 90 days.</strong> Pick one journey that is not a critical operation. Staff it with two pods, one Line 2 control engineer, one lawyer writing rules, and the brand system owner. Track:
-      <ul>
-        <li>idea-to-customer time</li>
-        <li>decisions per feature</li>
-        <li>wait per decision</li>
-        <li>product lead hours spent preparing stakeholder material (target: near zero)</li>
-        <li>stakeholder hit rate: how often a triggered stakeholder changes the outcome</li>
-        <li>planted-fault catch rate</li>
-        <li>change failure rate, since DORA links AI adoption to lower stability</li>
-      </ul></li>
-    <li><strong>Stop at day 60 if</strong> any of these is true:
-      <ul>
-        <li>fewer than 30% of triggered stakeholders change anything</li>
-        <li>features still need five or more decisions</li>
-        <li>pod members cannot explain agent-written code chosen at random</li>
-      </ul></li>
+    <li><strong>Week 0: audit walkthrough.</strong> With internal audit, re-run 5 past changes on paper under test-first review and the tiered rollout policy. No build. If audit says no, T0 and T1 revert to human code approval and the target drops to about 1.5 to 2x.</li>
+    <li><strong>Weeks 0 to 2: baseline.</strong> Tier the full two quarters of work by hand and shadow-route 50 changes, allowing no under-tiering into T2. Log every function's hours per feature, the T3 approval chain, and the time product leads spend preparing stakeholder material. Run the approver test at 3x load with planted faults.</li>
+    <li><strong>Weeks 2 to 6: defect replay.</strong> Run the last 20 escaped defects through the test-first stack and compare its catches with what human review caught at the time.</li>
+    <li><strong>Then build, then measure.</strong> About 11 weeks of build, then the 90-day run. The stop criteria in the velocity section above are the only ones.</li>
   </ol>
 </section>
 
