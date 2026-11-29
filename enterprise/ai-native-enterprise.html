@@ -179,8 +179,8 @@ a{color:var(--human)}
         <text x="422" y="178" text-anchor="middle" class="t12 b">Product</text>
         <text x="422" y="194" text-anchor="middle" class="t12 b">engineer</text>
         <text x="422" y="212" text-anchor="middle" class="t11 ta">+ agents</text>
-        <text x="242" y="250" class="t12 m">Code is approved by a second</text>
-        <text x="242" y="268" class="t12 m">engineer, never its author.</text>
+        <text x="242" y="250" class="t12 m">Tests approved by someone</text>
+        <text x="242" y="268" class="t12 m">other than the builder.</text>
         <text x="242" y="292" class="t12 m">Pods run what they build.</text>
 
         <rect x="492" y="104" width="134" height="220" rx="6" class="bc"/>
@@ -216,7 +216,7 @@ a{color:var(--human)}
         <thead><tr><th>Role</th><th>Accountable for</th><th>Agents do</th></tr></thead>
         <tbody>
           <tr><td>Product lead</td><td>Priorities, trade-offs, resolving stakeholder conflicts. No longer translates the work for stakeholders.</td><td>Draft briefs, triage escalations</td></tr>
-          <tr><td>Product engineer</td><td>Whether it works and is safe to ship; can explain any line of code</td><td>Write and test code</td></tr>
+          <tr><td>Product engineer</td><td>Whether it works and is safe to ship; can explain any sampled piece of agent-written code</td><td>Write and test code</td></tr>
           <tr><td>Design engineer</td><td>The customer experience, built in code</td><td>Generate variants, check brand and accessibility</td></tr>
           <tr><td>Line 1 risk</td><td>Running the risk process, first-line monitoring, advising the risk owner</td><td>Pre-assess changes against risk appetite</td></tr>
           <tr><td>Line 2 risk</td><td>Turning risk appetite into controls; sampling and challenge</td><td>Blind review of samples on a different AI vendor</td></tr>
@@ -237,7 +237,7 @@ a{color:var(--human)}
         <thead><tr><th>Tier</th><th>Example</th><th>Who approves</th></tr></thead>
         <tbody>
           <tr><td>T0</td><td>Help-text fix, internal tool</td><td>Automatic, with evidence logged</td></tr>
-          <tr><td>T1</td><td>Layout change with no new data or money flow</td><td>Peer engineer and automated checks. Deemed approved after 48 hours only if no standing condition is triggered.</td></tr>
+          <tr><td>T1</td><td>Layout change with no new data or money flow</td><td>Test approval by a second person, automated checks and a 10% human code sample. Deemed approved after 48 hours only if no standing condition is triggered.</td></tr>
           <tr><td>T2</td><td>Moves money, changes a disclosure, uses data in a new way</td><td>Business risk owner, advised by Line 1 risk, plus any triggered stakeholders</td></tr>
           <tr><td>T3</td><td>New regulated product, critical operation, data migration</td><td>Accountable executive, advised by Line 1 risk, after Line 2 review</td></tr>
         </tbody>
@@ -249,7 +249,7 @@ a{color:var(--human)}
     <div class="fig">
       <svg viewBox="0 0 960 480" role="img" aria-labelledby="procT procD">
         <title id="procT">Timeline for one T2 change</title>
-        <desc id="procD">Discovery, days 0 to 6: brief, coded prototype, review by triggered stakeholders and six customers, then a build decision. Delivery, days 6 to 20: conditions become tests, agents build while automated controls run, peer approval and merge with the flag off on day 12, the business risk owner approves a staff pilot on day 12, staff use it days 13 to 15, the risk owner approves a 1% release on day 15, rollout to 100% by day 20. An evidence ledger runs underneath.</desc>
+        <desc id="procD">Discovery, days 0 to 6: brief, coded prototype, review by triggered stakeholders and six customers, then a build decision. Delivery, days 6 to 20: conditions become tests, agents build while automated controls run, tests pass and CI signs, merge with the flag off on day 12, the business risk owner approves the rollout plan on day 12, staff use it days 13 to 15, the rollout promotes automatically to 1% on day 15 because guardrails held, rollout to 100% by day 20. An evidence ledger runs underneath.</desc>
         <defs>
           <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="6" height="6" class="stripe-bg"/><line x1="0" y1="0" x2="0" y2="6" class="stripe-fg"/>
@@ -291,13 +291,13 @@ a{color:var(--human)}
         <rect x="380" y="264" width="240" height="20" rx="3" class="bc"/>
         <text x="628" y="278" class="t12">Automated controls on every change</text>
         <path d="M620 292 l9 10 l-9 10 l-9 -10 z" class="bh"/>
-        <text x="636" y="306" class="t12">Peer approval; merged, flag off</text>
+        <text x="636" y="306" class="t12">CI signs; merged, flag off</text>
         <path d="M620 320 l9 10 l-9 10 l-9 -10 z" class="bc"/>
-        <text x="636" y="334" class="t12">Risk owner approves staff pilot</text>
+        <text x="636" y="334" class="t12">Risk owner approves rollout plan</text>
         <rect x="660" y="348" width="80" height="20" rx="3" class="bh"/>
         <text x="748" y="362" class="t12">500 staff, real accounts</text>
         <path d="M740 376 l9 10 l-9 10 l-9 -10 z" class="bc"/>
-        <text x="756" y="390" class="t12">Risk owner approves 1%</text>
+        <text x="756" y="390" class="t12">Auto-promote to 1%</text>
         <rect x="740" y="404" width="200" height="20" rx="3" class="bh"/>
         <text x="732" y="418" text-anchor="end" class="t12">Rollout 1% to 100%</text>
 
@@ -505,6 +505,33 @@ a{color:var(--human)}
     </div>
     <figcaption>The loop's own receipts are claims. Only CI's signed rerun counts as evidence. Conditions that need judgement, such as brand tone, go to a person as a decision request instead of becoming a test.</figcaption>
   </figure>
+</section>
+
+<section class="col">
+  <h2>The velocity target</h2>
+  <p>Velocity means <strong>approved features shipped per pod per month</strong>. A feature is a customer-visible capability with its own acceptance criteria and an outcome metric, released to 100% of its audience. Approved changes shipped is the engineering health measure underneath it. The blended figure uses the baseline tier mix, so slicing one feature into many small ones does not raise it.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Tier</th><th>Day-90 target</th><th>Exposure approval</th><th>Human code review</th></tr></thead>
+      <tbody>
+        <tr><td>T0</td><td>10x</td><td>Rollout policy approved once, then automatic</td><td>None</td></tr>
+        <tr><td>T1</td><td>3 to 5x</td><td>Rollout policy approved once, then automatic</td><td>10% sample plus anything flagged</td></tr>
+        <tr><td>T2</td><td>1.5 to 2x</td><td>One approval per change, on a rollout plan with stop conditions</td><td>Risky paths only</td></tr>
+        <tr><td>T3</td><td>No regression</td><td>Each step, as today</td><td>Full</td></tr>
+        <tr><td>Blended</td><td>3x</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Review the tests, not the code.</strong> Someone other than the builder approves the acceptance and condition tests before build starts. Locked tests, mutation testing, a reviewer agent on a second vendor and the controls engine then verify the code. Human code review is kept only where risk justifies it.</p>
+  <p><strong>Stop or reshape the pilot</strong> if any of these happen:</p>
+  <ul>
+    <li>throughput is below 1.5x at day 45, or below 2x blended at day 90</li>
+    <li>fewer than half of the features shipped get an outcome read</li>
+    <li>work in progress rises above 1.5x baseline</li>
+    <li>approvers wait more than 2 days at p85</li>
+    <li>there is any severity-1 customer harm</li>
+  </ul>
+  <p class="small">These targets are estimates. If 50 to 60% of the work is T2, T3 or brownfield, expect 1.5 to 2.5x blended. The two-week value-stream study and the approver load test come before any build.</p>
 </section>
 
 <section class="col">

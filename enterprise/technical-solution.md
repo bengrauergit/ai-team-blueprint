@@ -250,6 +250,8 @@ Rules that make it hold in an enterprise:
 
 ## 6. Minimum viable build (90-day pilot)
 
+> **Superseded for planning purposes** by the revised build in the README's [velocity section](README.md#velocity-hypothesis-and-pilot) (27 to 33 engineer-weeks; the full lens agent and token broker are deferred, and rollout automation, telemetry and outcome checks move in). The original plan is kept below for reference.
+
 **Weeks 0 to 2, three spikes, each with a fallback:**
 
 ```mermaid
