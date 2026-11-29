@@ -1,0 +1,147 @@
+# AI-Native Enterprise Delivery: Technical Solution (draft)
+
+Part of the [enterprise extension](README.md).
+
+**Situation.** AI agents can now build a working feature in days, and stakeholders want to ask about the work directly instead of waiting for decks.
+**Complication.** Approvals have not changed. A careless AI layer would leak restricted material, blur who approved what, and lengthen the queue.
+**Question.** What must be built so stakeholders self-serve safely, approvals bind to what was reviewed, and separation of duties holds when agents write code?
+**Answer.** Mostly integration: an orchestrator with a token broker, lens agents with quote-matched citations, deterministic Line 2 router and controls, and an evidence ledger. No gate depends on a model call. A 90-day pilot needs about 25 to 32 engineer-weeks after three spikes.
+
+**Status of facts.** Vendor auth, limit, deprecation and pricing details come from web research during the red-team review; confirm them against vendor documentation before a business case. Other product facts are **from memory**. Effort, latency and cost are **estimates**.
+
+## 1. Components
+
+| Layer | Component | What it does | Type | Build or buy |
+|---|---|---|---|---|
+| Interfaces | Stakeholder bot | Questions, decision requests, risks | Deterministic shell | Buy: Microsoft 365 Agents SDK with Adaptive Cards, or Slack Bolt. (Bot Framework SDK support ended 31 Dec 2025; TeamsFx is deprecated.) |
+| Interfaces | Audit console | Read-only ledger search | Deterministic | Saved queries on a BI tool |
+| AI engine | Orchestrator | Authenticates, routes, checks permissions, logs | Deterministic code hosting model calls | LangGraph, Claude Agent SDK or Microsoft Agent Framework (from memory); Temporal for long-running decisions |
+| AI engine | Token broker | Holds per-user OAuth refresh tokens; issues short-lived access tokens | Deterministic | Build on Vault or a cloud secrets manager |
+| AI engine | LLM gateway | Two vendors, one endpoint; keys, quotas, residency | Deterministic | LiteLLM, Portkey, Kong AI Gateway, Azure API Management (from memory) |
+| AI engine | Build and test agents | Write code and tests in the IDE | Model-based, vendor A | Buy: Claude Code, GitHub Copilot, Cursor |
+| AI engine | Lens agents | Plain-English answers with quoted sources | Model-based, vendor A | Build |
+| AI engine | Line 2 reviewer agents | Blind review of sampled changes | Model-based, vendor B, read-only | Build, small |
+| AI engine | Risk-tier router | Sets T0 to T3 | Deterministic, Line 2 owned | Build: Rego (OPA) or Cedar rules over a path and service catalogue |
+| AI engine | Controls engine | Line 2 controls and condition matching | Deterministic | OPA/Conftest, Semgrep or CodeQL, scanners; build the matcher |
+| Records | MCP servers | Tool access to Jira, Confluence, GitHub, Figma | Deterministic | Atlassian Rovo MCP, GitHub remote MCP, Figma remote MCP (constraints in section 3) |
+| Records | Feature flags | Dark merge, staged exposure, kill switch | Deterministic | Reuse existing; else LaunchDarkly, Unleash or Flagsmith behind OpenFeature (from memory) |
+| Shared | Policy store | Conditions, decision rights, tier rules, pinned model and prompt versions | Deterministic | Git repo of Rego/Cedar and YAML, CODEOWNERS per function |
+| Shared | Identity and access | Human and workload identities, entitlements | Deterministic | Existing IdP (Entra ID, Okta) |
+| Shared | Evidence ledger | Decisions and change evidence, tamper-evident | Deterministic | in-toto attestations with SLSA provenance, signed by enterprise KMS or a private Rekor instance (not the public log), stored in WORM storage such as S3 Object Lock or Azure immutable blob. Amazon QLDB is retired (end of support 31 July 2025). |
+| Shared | Q&A store | Questions and answers, separate from the ledger | Deterministic | Existing records platform with own retention and access control |
+
+## 2. Key flows
+
+Example: a change to the **auto-renewal terms** shown before a customer confirms a subscription.
+
+### (a) Stakeholder asks a question
+
+1. A marketing lead asks in Teams: "What changes in the auto-renewal terms, and who sees it?"
+2. The orchestrator identifies the user and checks their group's allowlist (section 3) for the feature's sources.
+3. The token broker returns the user's own short-lived token for each SaaS they consented to. Sources without an account or consent are skipped, and the answer says so.
+4. Fetches go through MCP under the user's token, so each source enforces its own permissions. In the fallback, a scoped service identity fetches and the orchestrator checks ACLs itself.
+5. The lens agent answers in marketing's terms, each claim carrying a verbatim quote from a retrieved item.
+6. A deterministic matcher checks each quote against the retrieved text; unmatched claims become "not found in sources". Answers never claim completeness.
+7. The Q&A store keeps question, answer and source versions. The ledger keeps only their hashes.
+
+### (b) Standing condition fires
+
+1. A pull request edits the auto-renewal terms. Condition `LGL-014` ("any change to renewal or cancellation terms comes to Legal") matches its scoped paths.
+2. The orchestrator computes a **scoped content hash**: the hash of the files in the condition's path scope, plus the IDs and versions of the bound tests. Commit SHAs are recorded, not bound: rebase and squash change them.
+3. The lens agent adds a plain-language summary, marked as a guide, not evidence. If the model is down, the request goes out without the summary.
+4. The lawyer receives an Adaptive Card: approve, approve with conditions, ask, raise a risk, object, request a meeting. At T2 and above, step-up authentication is required before the action is accepted.
+5. The lawyer approves with a condition: "the renewal date and cancellation route appear before the confirm button".
+6. The click is authenticated attribution, not a user signature. The orchestrator signs an in-toto attestation of it: scoped hash, approver, authentication strength, condition, time.
+7. The added condition becomes a bound test.
+8. At merge and on every later change, CI recomputes the scoped hash. The decision reopens only if scoped content changes or a bound test changes or fails.
+
+### (c) Code change to staged exposure
+
+1. An engineer's IDE agent writes the change under the engineer's credentials. Commits carry an `Agent-Assisted-By:` trailer naming the engineer and agent.
+2. The router looks up the changed paths in the catalogue and sets the tier. Unknown paths default to a higher tier. A reviewer agent may raise a tier, never lower it.
+3. Controls run and fail closed.
+4. A required custom status check reads the trailer or attestation and rejects an approval by the attributed engineer or any agent identity.
+5. T2 and T3 also require valid decision attestations from flow (b).
+6. Merge with the flag off; SLSA provenance goes to the ledger.
+7. Each exposure step (staff, 1%, everyone) is a flag change approved by the business risk owner with step-up authentication; rollback is automatic on error-budget breach.
+
+## 3. Permissions model
+
+**Delegated access is per-user OAuth consent, not token exchange.** The MCP specification forbids token passthrough, and no vendor documents RFC 8693 or on-behalf-of exchange into these servers. Each stakeholder consents once per SaaS; the token broker holds refresh tokens. Vendor constraints reported by the red-team:
+
+- **Atlassian Rovo MCP:** OAuth 2.1 consent per cloud ID, or an admin-enabled API token. Some tools are OAuth-only, some API-token-only.
+- **GitHub remote MCP:** OAuth or a personal access token; not available on GitHub Enterprise Server.
+- **Figma remote MCP:** OAuth with a client allowlist (unapproved clients get 403), and a cap of 600 calls per day per user on Enterprise. Figma is deferred until the allowlist spike passes.
+
+**Fallback:** a service identity per source, scoped to pilot projects, with orchestrator-side checks mirroring source ACLs.
+
+**Seats.** Delegated access needs every stakeholder to have an account, often a paid seat, in each tool. Fallback: people without accounts get decision requests only, no free-form Q&A.
+
+**Labels.** Classification labels are probably near-zero on Atlassian, GitHub and Figma content, so a label ceiling cannot be relied on. Fallback: an **allowlist of spaces and projects per stakeholder group**, owned by Legal and Line 2. Legal-only spaces are not on marketing's list; marketing sees that a legal decision exists, not its content.
+
+**Agent and human identities.**
+
+- Server-side agents run as workload identities, excluded from CODEOWNERS and approver groups.
+- IDE agents are not workload identities; they act with the developer's credentials. Attribution comes from the commit trailer, and safety from server-side controls.
+- GitHub's native rules do not stop an engineer approving a pull request their agent opened. The custom check in flow (c) does, and a canary proves it by attempting that approval on a schedule.
+- Line 2 reviewers use a separate vendor-B key with read-only tokens.
+
+## 4. Security
+
+**Prompt injection.** Diffs and tickets are untrusted. Agents that read them hold no approval rights, no secrets and no writes beyond a pull request or comment. Untrusted text is marked as data, outputs are schema-validated, and tool calls and egress are allowlisted. No gate depends on a model, so a manipulated reviewer cannot pass a control. Injection canaries run on a schedule and before any model upgrade.
+
+**Secrets.** Vendor keys and user refresh tokens live in the gateway and token broker, backed by Vault or a cloud KMS. CI uses short-lived OIDC tokens. Secret scanning covers diffs.
+
+**Logs.** Gateway prompt and answer logs need data classification, DLP and access control.
+
+**Privilege and erasure.** Decisions and change evidence go to WORM storage. Q&A content, possibly privileged or personal, stays in the separate Q&A store where it can be tagged, restricted and deleted; the ledger holds only hashes.
+
+**Residency.** Pin both vendors in-region; require minimal retention, no training on inputs, and a sub-processor list.
+
+**Change control for the AI itself.** Model and prompt versions are pinned in the policy store. Any upgrade runs an evaluation suite, including injection canaries, and ships as a tiered change. Plan for vendor model deprecations as scheduled work.
+
+**Third-party risk.** Assessments of both LLM vendors, the gateway, the token broker and the MCP data flows start in week 0 and may outlast the build.
+
+## 5. Minimum viable build (90-day pilot)
+
+**Weeks 0 to 2, three spikes, each with a fallback:**
+
+| Spike | Pass condition | Fallback |
+|---|---|---|
+| Identity | Per-user OAuth through the broker works for each MCP server in the tenant | Scoped service identity plus orchestrator checks |
+| Seats | Pilot stakeholders have, or can get, accounts in each tool | Decision requests only for those without |
+| Labels | Usable labels exist on pilot content | Space and project allowlist per group |
+
+| Build item | Estimate |
+|---|---|
+| Lens agent in Teams with token broker and quote-matched citations; Figma deferred until the allowlist spike passes | 8 to 10 weeks |
+| Router plus catalogue, in shadow mode for the first 4 weeks | 3 to 4 weeks |
+| Decision requests with step-up authentication and scoped-hash attestations | 5 to 6 weeks |
+| Ledger: in-toto, KMS or private Rekor, WORM storage, separate Q&A store | 3 to 4 weeks |
+| Gateway, workload identities, separation-of-duties check, flag approvals | 4 to 5 weeks |
+| Canaries | 2 to 3 weeks |
+| **Total** | **25 to 32 engineer-weeks**, excluding third-party risk assessments |
+
+**Fake or do manually:** policy store UI, audit console (saved queries), Line 2 review (weekly manual sample), condition scoring (spreadsheet), Jira sidebar.
+
+## 6. Non-functional requirements (estimates)
+
+| Requirement | Target |
+|---|---|
+| Stakeholder answer latency | First text within 3 s; p50 under 10 s; p95 under 25 s |
+| Decision request delivery | Under 1 minute from trigger, with or without the summary |
+| Lens availability | 99.5% in business hours; not on any gate's path |
+| Router, controls, decision checks | CI availability; fail closed; no model dependency |
+| Ledger | No acknowledged write lost; daily integrity check |
+| Cost per query | About USD 0.05 to 2. Multi-turn retrieval resends context each turn: one short turn on Sonnet 5 ($2/$10 per million input/output) is about $0.05; six turns over 60k tokens is about $0.80 on Sonnet 5, $2 on Opus 5 ($5/$25). Haiku 4.5 ($1/$5) suits routing. Caching cuts repeated input cost. |
+| Retention | Ledger per records policy, often 7 years for change records under SOX (confirm locally); Q&A store per its own policy; vendor retention zero where available |
+
+## 7. Open questions and risks
+
+- **Identity spike failure** means re-implementing permissions in the orchestrator: the riskiest code in the system.
+- **Catalogue accuracy.** The router is only as good as Line 2's tags; shadow mode measures this before it gates.
+- **Correlated errors.** Two vendors reduce shared blind spots; they do not remove them.
+- **Regulatory fit.** Whether the design satisfies SOX change management, or sector rules such as APRA CPS 230/234, is for internal audit to confirm before the pilot.
+- **Third-party risk timelines** may set the real start date.
+- **Source quality** limits answer quality.
+- **IDE agent cost** is outside the per-query estimate.

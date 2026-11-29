@@ -54,9 +54,10 @@ This blueprint was developed while building and shipping a production web app so
 │   ├── install.sh            # One-command install into your project
 │   └── project-template/     # The blueprint, laid out the Codex-native way
 ├── codex-plugin/             # The blueprint packaged as a Codex plugin
-├── enterprise/               # Extending the model to a large regulated enterprise (banks)
-│   ├── README.md             # Org design, risk tiers, stakeholder self-serve, pilot plan
-│   └── ai-native-bank.html   # Same content with org chart and timeline diagrams
+├── enterprise/               # Extending the model to a large regulated enterprise
+│   ├── README.md             # SCQA, org design, risk tiers, stakeholder self-serve, pilot plan
+│   ├── technical-solution.md # System design: components, flows, permissions, security, MVP
+│   └── ai-native-enterprise.html # Same content with org, timeline and system diagrams
 └── docs/
     ├── setup-guide.md        # Step-by-step setup for Claude Code
     └── codex-setup-guide.md  # Step-by-step setup for Codex
