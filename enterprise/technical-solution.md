@@ -11,6 +11,59 @@ Part of the [enterprise extension](README.md).
 
 ## 1. Components
 
+```mermaid
+flowchart TB
+  subgraph People
+    P[Product pods]
+    S["Stakeholders: risk, legal, brand, product owners"]
+    A[Internal audit]
+  end
+  subgraph Interfaces
+    IDE["IDE, Figma, Jira"]
+    BOT["Teams or Slack bot: questions, decision cards"]
+    CON["Audit console, read-only"]
+  end
+  subgraph Engine["AI engine"]
+    ORC["Orchestrator: who is asking, routing, logging"]
+    TB["Token broker: per-user OAuth tokens"]
+    GW["LLM gateway: vendor A and vendor B"]
+    BA["Build and test agents (model)"]
+    LA["Lens agents (model)"]
+    RA["Line 2 reviewer agents (model, vendor B, read-only)"]
+    RT["Risk-tier router (fixed rules)"]
+    CE["Controls engine (fixed rules)"]
+  end
+  subgraph Records["Systems of record"]
+    MCP["MCP servers: Jira, Confluence, GitHub, Figma"]
+    CI["Code and CI"]
+    FF["Feature flags"]
+  end
+  subgraph Shared["Shared services"]
+    POL["Policy store: tiers, conditions, decision rights, model versions"]
+    IDP["Identity provider"]
+    LED["Evidence ledger, WORM"]
+    QA["Q&A store, separate"]
+  end
+  P --> IDE --> BA
+  S --> BOT --> ORC
+  A --> CON --> LED
+  ORC --> TB --> MCP
+  ORC --> LA --> GW
+  BA --> GW
+  RA --> GW
+  BA -- pull requests --> CI
+  CI --> RT --> CE
+  RT -. reads .-> POL
+  CE -. reads .-> POL
+  ORC -. checks .-> IDP
+  CE -- attestations --> LED
+  ORC -- decisions --> LED
+  ORC -- questions, answers --> QA
+  CI --> FF
+```
+
+Solid lines carry requests or data; dotted lines are lookups. Only the fixed-rule components and people can block or pass a change.
+
 | Layer | Component | What it does | Type | Build or buy |
 |---|---|---|---|---|
 | Interfaces | Stakeholder bot | Questions, decision requests, risks | Deterministic shell | Buy: Microsoft 365 Agents SDK with Adaptive Cards, or Slack Bolt. (Bot Framework SDK support ended 31 Dec 2025; TeamsFx is deprecated.) |
@@ -36,6 +89,29 @@ Example: a change to the **auto-renewal terms** shown before a customer confirms
 
 ### (a) Stakeholder asks a question
 
+```mermaid
+sequenceDiagram
+  actor M as Marketing lead
+  participant B as Teams bot
+  participant O as Orchestrator
+  participant T as Token broker
+  participant S as MCP sources
+  participant L as Lens agent
+  participant Q as Q&A store
+  M->>B: What changes in the auto-renewal terms?
+  B->>O: Question plus user identity
+  O->>O: Check group allowlist
+  O->>T: User's tokens per tool
+  T-->>O: Short-lived tokens (skip tools without consent)
+  O->>S: Fetch tickets, pages, tests as the user
+  S-->>O: Items the user may see
+  O->>L: Items plus question
+  L-->>O: Answer with verbatim quotes
+  O->>O: Match quotes, mark unmatched as not found
+  O->>Q: Store question, answer, source versions
+  O-->>M: Plain-English answer with sources
+```
+
 1. A marketing lead asks in Teams: "What changes in the auto-renewal terms, and who sees it?"
 2. The orchestrator identifies the user and checks their group's allowlist (section 3) for the feature's sources.
 3. The token broker returns the user's own short-lived token for each SaaS they consented to. Sources without an account or consent are skipped, and the answer says so.
@@ -45,6 +121,27 @@ Example: a change to the **auto-renewal terms** shown before a customer confirms
 7. The Q&A store keeps question, answer and source versions. The ledger keeps only their hashes.
 
 ### (b) Standing condition fires
+
+```mermaid
+sequenceDiagram
+  participant PR as Pull request
+  participant C as Controls engine
+  participant O as Orchestrator
+  participant L as Lens agent
+  actor Lw as Lawyer
+  participant E as Evidence ledger
+  PR->>C: Change touches renewal terms
+  C->>O: Condition LGL-014 fired
+  O->>O: Scoped content hash plus bound test IDs
+  O->>L: Summarise (optional, skipped if model down)
+  O->>Lw: Decision card in Teams
+  Lw->>O: Approve with condition (step-up auth at T2+)
+  O->>E: Signed attestation of the decision
+  O->>PR: New condition added as a bound test
+  PR->>C: Later change
+  C->>O: Recompute scoped hash
+  O-->>Lw: Reopen only if scoped content or bound test changed
+```
 
 1. A pull request edits the auto-renewal terms. Condition `LGL-014` ("any change to renewal or cancellation terms comes to Legal") matches its scoped paths.
 2. The orchestrator computes a **scoped content hash**: the hash of the files in the condition's path scope, plus the IDs and versions of the bound tests. Commit SHAs are recorded, not bound: rebase and squash change them.
@@ -56,6 +153,21 @@ Example: a change to the **auto-renewal terms** shown before a customer confirms
 8. At merge and on every later change, CI recomputes the scoped hash. The decision reopens only if scoped content changes or a bound test changes or fails.
 
 ### (c) Code change to staged exposure
+
+```mermaid
+flowchart LR
+  A["IDE agent writes change, commit trailer names engineer"] --> B["Router sets tier from catalogue, unknown paths go higher"]
+  B --> C{"Controls pass? (fail closed)"}
+  C -- no --> X[Blocked]
+  C -- yes --> D{"Approver is not the engineer or an agent?"}
+  D -- no --> X
+  D -- yes --> E{"T2 or T3: decision attestations valid?"}
+  E -- no --> X
+  E -- yes --> F[Merge with flag off, provenance to ledger]
+  F --> G[Staff]
+  G -- risk owner approves --> H[1% of customers]
+  H -- risk owner approves --> I[Everyone]
+```
 
 1. An engineer's IDE agent writes the change under the engineer's credentials. Commits carry an `Agent-Assisted-By:` trailer naming the engineer and agent.
 2. The router looks up the changed paths in the catalogue and sets the tier. Unknown paths default to a higher tier. A reviewer agent may raise a tier, never lower it.
@@ -105,6 +217,24 @@ Example: a change to the **auto-renewal terms** shown before a customer confirms
 ## 5. Minimum viable build (90-day pilot)
 
 **Weeks 0 to 2, three spikes, each with a fallback:**
+
+```mermaid
+gantt
+  dateFormat  YYYY-MM-DD
+  axisFormat  W%W
+  title 90-day pilot (illustrative)
+  section Spikes
+  Identity, seats, labels       :s1, 2027-01-04, 14d
+  section Build
+  Lens agent and token broker   :b1, after s1, 56d
+  Router and catalogue (shadow) :b2, after s1, 28d
+  Decision requests             :b3, after s1, 42d
+  Evidence ledger               :b4, after s1, 28d
+  Gateway, identities, SoD check:b5, after s1, 35d
+  Canaries                      :b6, after b5, 21d
+  section In parallel
+  Third-party risk assessments  :r1, 2027-01-04, 90d
+```
 
 | Spike | Pass condition | Fallback |
 |---|---|---|
