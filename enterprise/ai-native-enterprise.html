@@ -105,15 +105,34 @@ a{color:var(--human)}
     <dt>Question</dt>
     <dd>How should an enterprise organise people, agents and oversight to lift team velocity and outcomes, and be safer than it is today?</dd>
     <dt>Answer</dt>
-    <dd class="ans">Redesign oversight, not just coding. Small accountable pods work with agents. Risk, legal and brand publish rules that run on every change, and risk tiers decide how many people are involved. Agents apply those risk checks and controls to every change, every time, so automated checks cover every change, human judgement is sampled by risk, and the people in risk and control spend their time on judgement. Stakeholders get immediate plain-English answers from agents instead of briefings. Every decision is logged. Prove the model with a 90-day measured run against the organisation's own baseline, after cheap tests of the riskiest assumptions.</dd>
+    <dd class="ans">Redesign oversight, not just coding. Small accountable pods work with agents. Risk, legal and brand publish rules that run on every change, and risk tiers decide how many people are involved. Agents apply those risk checks and controls to every change, every time, so automated checks cover every change, human judgement is sampled by risk, and the people in risk and control spend their time on judgement. Stakeholders get immediate plain-English answers from agents instead of briefings. The workflow changes from a relay of hand-offs and stage gates to two continuous tracks, discovery and delivery, paced by risk instead of the calendar. Every decision is logged. Prove the model with a 90-day measured run against the organisation's own baseline, after cheap tests of the riskiest assumptions.</dd>
   </dl>
-  <h2>Four operating principles</h2>
+  <h2>The cost of standing still</h2>
+  <p>Keeping today's delivery model costs a large regulated enterprise tens of millions a year: value that arrives late, skilled people doing non-building work, and change failures that heavyweight approval does not prevent. Adding AI tools to the same process makes all three worse.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Cost</th><th>Evidence</th></tr></thead>
+      <tbody>
+        <tr><td>Delay</td><td>Top-quartile software organisations grew revenue 4 to 5 times faster than bottom-quartile ones (McKinsey, correlation)</td></tr>
+        <tr><td>People</td><td>Half of developers and managers lose more than 10 hours a week to organisational friction; about 16% of developer time is coding (Atlassian 2025)</td></tr>
+        <tr><td>Risk</td><td>TSB 2018: about £330m plus a £48.65m fine. Knight Capital 2012: $460m in 45 minutes. Approval boards do not lower change failure rates (DORA)</td></tr>
+        <tr><td>AI without redesign</td><td>98% more pull requests merged, review time up 91%, no organisation-level gain (Faros 2025)</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Illustration (estimate): for 50 teams of 8, about $28m to $135m a year in locked-up people time, delayed value and change failures. Sources and assumptions are in the design document.</p>
+
+  <h2>Seven pillars</h2>
   <ol>
-    <li><strong>People decide; agents do the work.</strong> Every agent acts for a named person who is accountable for what it produces.</li>
-    <li><strong>Automate every check that can be automated, and run it on every change.</strong> People spend their attention on judgement, exceptions and sampling.</li>
-    <li><strong>Decouple teams rather than synchronise them.</strong> The goal is fewer dependencies between teams, not a shared timetable.</li>
-    <li><strong>Stakeholders self-serve.</strong> Risk, legal, brand, finance and product owners can ask an agent about a feature at any moment and get an immediate, sourced answer in plain English, drawn from the live tickets, designs, code and test results. Nobody waits for the product manager, a briefing pack or a meeting slot, and each stakeholder works at their own pace. They can raise a question or a risk the moment they spot it, and it is logged and routed to the right owner. Product managers stop translating and spend that time on product decisions.</li>
+    <li><strong>Accountable pods.</strong> People decide; agents do the work. Every agent acts for a named person.</li>
+    <li><strong>Oversight as code.</strong> Risk, legal and brand publish rules and standing conditions that run on every change.</li>
+    <li><strong>Risk sets the pace.</strong> Risk tiers decide how many people are involved, and teams are decoupled so nobody waits on another team's calendar.</li>
+    <li><strong>Verify intent, not lines.</strong> A person other than the builder approves the tests; machines verify the code.</li>
+    <li><strong>Stakeholders self-serve.</strong> Immediate, sourced answers in plain English, and decisions made asynchronously.</li>
+    <li><strong>Evidence by construction.</strong> Every change, check and decision is recorded as it happens.</li>
+    <li><strong>Measured, durable and adaptable.</strong> Whole-team velocity per risk tier; settings as parameters; vendors swappable.</li>
   </ol>
+  <p><strong>Self-serve in practice.</strong> Risk, legal, brand, finance and product owners can ask an agent about a feature at any moment and get an immediate, sourced answer in plain English, drawn from the live tickets, designs, code and test results. Nobody waits for the product manager, a briefing pack or a meeting slot, and each stakeholder works at their own pace. They can raise a question or a risk the moment they spot it, and it is logged and routed to the right owner. Product managers stop translating and spend that time on product decisions.</p>
 </section>
 
 <section class="wide">
@@ -226,6 +245,27 @@ a{color:var(--human)}
       </table>
     </div>
   </div>
+</section>
+
+<section class="col">
+  <h2>How the workflow changes</h2>
+  <p>Today's workflow is a relay: each specialist finishes a document and passes it on, and a calendar decides when the next person looks. In the AI-native workflow two tracks run continuously. <strong>Discovery</strong> decides what is worth building by building a cheap real version and showing it to people. <strong>Delivery</strong> builds only what discovery approved, and releases it as fast as its risk tier allows.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Step</th><th>Today</th><th>AI-native</th></tr></thead>
+      <tbody>
+        <tr><td>Idea to brief</td><td>Requirements document, refined over sprints</td><td>One-page brief; risk tier and triggered stakeholders known on day 0</td></tr>
+        <tr><td>Design</td><td>Static designs signed off before code</td><td>A coded prototype on the real design system, built in days</td></tr>
+        <tr><td>Stakeholder input</td><td>Documents and meetings at each gate</td><td>Review the working prototype through their agents; decide asynchronously</td></tr>
+        <tr><td>Specification</td><td>Spec handed from analyst to engineer</td><td>Criteria and conditions written as tests, approved by someone other than the builder</td></tr>
+        <tr><td>Build</td><td>Engineers code in sprints</td><td>Agents code until tests pass; engineers own intent and quality</td></tr>
+        <tr><td>Test and review</td><td>QA phase, then line-by-line review</td><td>Machines verify every change; human review scales with tier</td></tr>
+        <tr><td>Release</td><td>Batched, after a change board</td><td>Continuous merge behind a flag, then staff, 1% and everyone, approved by tier</td></tr>
+        <tr><td>After release</td><td>Rarely measured</td><td>Outcome read, then keep, kill or iterate</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>The rhythm changes too.</strong> Scrum ties planning, review and retrospectives to one two-week clock. Here a daily written digest replaces the stand-up, planning becomes continuous flow with limits on work in progress, a weekly outcome review replaces the sprint review and retrospective, and strategy, funding and risk appetite are set quarterly.</p>
 </section>
 
 <section class="wide">
@@ -559,13 +599,20 @@ a{color:var(--human)}
 </section>
 
 <section class="col">
-  <h2>How to start</h2>
-  <ol>
-    <li><strong>Week 0: audit walkthrough.</strong> With internal audit, re-run 5 past changes on paper under test-first review and the tiered rollout policy. No build. If audit says no, T0 and T1 revert to human code approval and the target drops to about 1.5 to 2x.</li>
-    <li><strong>Weeks 0 to 2: baseline.</strong> Tier the full two quarters of work by hand and shadow-route 50 changes, allowing no under-tiering into T2. Log every function's hours per feature, the T3 approval chain, and the time product leads spend preparing stakeholder material. Run the approver test at 3x load with planted faults.</li>
-    <li><strong>Weeks 2 to 6: defect replay.</strong> Run the last 20 escaped defects through the test-first stack and compare its catches with what human review caught at the time.</li>
-    <li><strong>Then build, then measure.</strong> About 11 weeks of build, then the 90-day run. The stop criteria in the velocity section above are the only ones.</li>
-  </ol>
+  <h2>What has to be true</h2>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Assumption</th><th>If it is wrong</th></tr></thead>
+      <tbody>
+        <tr><td>Internal audit accepts test-first review and a rollout policy approved once</td><td>Low-risk work reverts to human code approval, and the team gain falls to about 1.5 to 2x</td></tr>
+        <tr><td>There is enough low-risk work in the portfolio</td><td>3x is out of reach, or reached only by mis-tiering</td></tr>
+        <tr><td>Machine verification catches what human review catches today</td><td>Failures surface at volume and rework erases the gain</td></tr>
+        <tr><td>The wider team can absorb the pace</td><td>Pods speed up while the organisation clogs</td></tr>
+        <tr><td>Delivery can be decoupled from core systems and funded persistently</td><td>Gains stay on an island of greenfield work</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p class="small">Each assumption can be tested cheaply before anything is built. The programme plan in the repo sets out how.</p>
 </section>
 
 <section class="col sources">

@@ -12,11 +12,87 @@ Companion documents:
 - **Situation.** Large enterprises ship change through a familiar model: agile squads, specialist roles, stage gates and approval boards. Risk, legal and brand review documents that product managers prepare for them.
 - **Complication.** AI agents can now build a working version of a feature in days, but oversight has not changed. The same reviewers sit on the same weekly boards, and product managers still spend much of their week turning tickets and specs into decks and emails. Adding AI to today's gates makes the queue longer, and it adds new risks: correlated AI errors, prompt injection and rubber-stamping.
 - **Question.** How should an enterprise organise people, agents and oversight to lift the whole delivery team's velocity and outcomes, and be safer than it is today?
-- **Answer.** Redesign oversight, not just coding, around seven pillars. People decide and agents do the work. Risk, legal and brand publish rules that run on every change, and risk tiers decide how many people are involved. Humans approve intent and machines verify code. Stakeholders get immediate plain-English answers instead of briefings. Every decision is evidence. The aim is 3x the velocity of the whole delivery team, and up to 10x on low-risk work.
+- **Answer.** Redesign oversight, not just coding, around seven pillars. People decide and agents do the work. Risk, legal and brand publish rules that run on every change, and risk tiers decide how many people are involved. Humans approve intent and machines verify code. Stakeholders get immediate plain-English answers instead of briefings. Every decision is evidence. The workflow changes from a relay of hand-offs and stage gates to two continuous tracks, discovery and delivery, paced by risk instead of the calendar. The aim is 3x the velocity of the whole delivery team, and up to 10x on low-risk work.
 
 ## The cost of standing still
 
-<!-- COST-OF-INACTION -->
+**In short:** keeping today's delivery model costs a large regulated enterprise tens of millions a year. The cost comes from three places:
+- value that arrives late
+- skilled people doing non-building work
+- change failures that heavyweight approval does not prevent
+
+Adding AI tools to the same process makes all three worse. The pilot that tests a redesign costs less than one month of that delay. Figures marked *estimate* or *from memory* are not sourced measurements.
+
+### 1. Cost of delay
+
+- A feature that takes 4 months to reach customers instead of 1 delivers its value 3 months late, every time.
+- That value is lost outright when the window is competitive, a pricing season, or a regulatory deadline. Otherwise it is pushed back, and across a portfolio that never stops shipping, the lag never closes.
+- McKinsey's Developer Velocity research found that companies in the top quartile for software capability grew revenue **four to five times faster** over 2014 to 2018 than those in the bottom quartile. They also had 60% higher total shareholder returns and 20% higher operating margins ([McKinsey](https://www.mckinsey.com/capabilities/operations/our-insights/developer-velocity-how-software-excellence-fuels-business-performance)).
+- This is a correlation, not proof of cause. Still, it is the best public evidence that delivery capability shows up in revenue.
+
+### 2. People cost in today's process
+
+- In Atlassian's 2025 survey of 3,500 developers and managers, **half lose more than 10 hours a week** to organisational inefficiency, and 90% lose at least 6. Developers spend only about **16% of their time coding** ([Atlassian](https://www.atlassian.com/blog/developer/developer-experience-report-2025)).
+- The same survey found that hours saved by AI are largely cancelled out by friction elsewhere ([ITPro](https://www.itpro.com/software/development/atlassian-says-ai-has-created-an-unexpected-paradox-for-software-developers-theyre-saving-over-10-hours-a-week-but-theyre-still-overworked-and-losing-an-equal-amount-of-time-due-to-organizational-inefficiencies)).
+- No reliable public figure was found for product manager hours spent preparing stakeholder material, change-board time or manual audit-evidence preparation. The pilot baseline measures these directly rather than borrowing a number.
+
+### 3. Risk cost
+
+Badly controlled change is expensive, and the cost lands on the business, not on IT.
+
+| Incident | What happened | Cost |
+|---|---|---|
+| **TSB, 2018** | Platform migration locked about 5.2m customers out of their accounts | About £330m in reported costs. Regulators then fined it £48.65m for failing to control the migration ([FCA](https://www.fca.org.uk/news/press-releases/tsb-fined-ps4865m-operational-resilience-failings); [Yorkshire Post](https://www.yorkshirepost.co.uk/business/tsb-fined-ps487m-over-2018-computer-system-meltdown-3959909)) |
+| **Knight Capital, 2012** | Dormant code reached production | Over **$460m** lost in 45 minutes, plus a $12m SEC penalty ([SEC](https://www.sec.gov/news/press-release/2013-222)) |
+| **CrowdStrike, July 2024** | A single faulty update caused a global outage | About **$5.4bn** in modelled direct losses for US Fortune 500 companies, of which only an estimated $0.5bn to $1.1bn was insured ([Axios](https://www.axios.com/2024/07/24/fortune-500-crowdstrike-outage-impact); [Fortune](https://fortune.com/2024/08/03/crowdstrike-outage-fortune-500-companies-5-4-billion-damages-uninsured-losses/)) |
+
+- **Downtime.** More than 90% of mid-size and large enterprises put one hour of downtime above **$300,000**, and 41% put it at $1m to over $5m, before fines and litigation ([ITIC 2024](https://itic-corp.com/?p=3152)).
+- **Change approval.** Heavyweight approval does not buy this safety back. DORA found no evidence that formal external review lowers change failure rates. External approval was negatively correlated with lead time, deployment frequency and time to restore ([DORA](https://dora.dev/capabilities/streamlining-change-approval/)).
+- Organisations relying on external approval were **2.6 times more likely to be low performers** (State of DevOps 2019; from memory, confirmed only in secondary sources).
+
+### 4. AI makes it worse if the process stays the same
+
+- **More output, longer queues.** Telemetry from about 10,000 developers shows that teams with high AI adoption merged **98% more pull requests**. Review time rose **91%** and pull requests grew 154% larger, with no organisation-level gain ([Faros 2025](https://www.faros.ai/blog/ai-productivity-paradox-report-2025)).
+- **More incidents.** The 2026 follow-up, covering about 22,000 developers, reports median review time up 5x and incidents per pull request up 3x ([Faros 2026](https://www.faros.ai/research/ai-acceleration-whiplash)).
+- **An amplifier, not a fix.** DORA 2025 calls AI an amplifier of the system it lands in ([DORA AI Capabilities Model](https://dora.dev/research/2025/ai-capabilities-model)).
+- **Speed people feel, not speed they get.** In METR's randomised trial, experienced developers were **19% slower** with AI while believing they were 20% faster ([METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)).
+
+Buying AI licences without redesigning the process pays for more code, longer queues and more incidents.
+
+### 5. Talent cost
+
+Four in ten developers plan to leave their employer within a year ([HackerRank 2025](https://www.hackerrank.com/reports/developer-skills-report-2025)). That figure is not specific to bureaucracy, and no sourced figure was found that isolates slow process as the reason people leave. AI-native competitors shipping faster is a real risk, but no reliable figure was found for it.
+
+### Illustrative example (estimate)
+
+**Assumptions** (all estimates):
+- 50 delivery teams of 8 people: 400 people at USD 150k loaded cost each, USD 60m a year in total.
+- 300 meaningful features a year (6 per team).
+- Lead time today is 4 months; a redesigned model gets this to 1 month.
+- Each live feature is worth USD 20k to 100k a month.
+- 2,000 production changes a year, a 10 to 15% change failure rate, and 2 to 5% of failures causing about 1 to 2 hours of customer-impacting outage at USD 0.3m to 1m an hour.
+
+| Cost | Calculation | Annual range |
+|---|---|---|
+| People cost locked in non-building work | 15 to 25% of USD 60m (in line with Atlassian's hours lost) | USD 9m to 15m |
+| Cost of delay | 300 features x 3 months x USD 20k to 100k | USD 18m to 90m |
+| Expected change-failure cost | 4 to 15 incidents x 1 to 2 hours x USD 0.3m to 1m | USD 1m to 30m |
+| **Total** | | **USD 28m to 135m a year** |
+
+Tail events such as TSB or Knight are excluded from this total.
+
+**Which inputs matter most:**
+- Feature value per month and the lead-time gap dominate the result. Measure both first.
+- Loaded cost and friction share come next.
+- Incident cost is the least predictable, and the tail is where the real exposure sits.
+
+Not all of this can be recovered by a redesign. For comparison, the pilot build of 28 to 34 engineer-weeks costs roughly USD 0.1m in engineering time on these assumptions (estimate), plus the time of the people involved.
+
+### Three things to remember
+
+1. **A month of waiting costs more than the pilot that would remove the wait.**
+2. **Approval boards slow us down without making us safer.**
+3. **AI on top of today's process buys more code, longer queues and more incidents. Redesign is what turns AI into speed.**
 
 ## What good looks like
 
@@ -40,6 +116,29 @@ The target state, compared with today:
 - The change reaches staff, then 1% of customers, then everyone, as guardrails hold.
 
 Idea to every customer takes about three weeks instead of months (estimate).
+
+## How the workflow changes
+
+Today's workflow is a relay. Each specialist finishes a document and passes it on, and a calendar decides when the next person looks at it. In the AI-native workflow, **two tracks run continuously**:
+- **Discovery** decides what is worth building by building a cheap, real version and showing it to people.
+- **Delivery** builds only what discovery approved, and releases it as fast as its risk tier allows.
+
+| Step | Today | AI-native |
+|---|---|---|
+| Idea to brief | A requirements document, refined over several sprints | A one-page brief; the risk tier and triggered stakeholders are known on day 0 |
+| Design | Static designs, signed off before any code | A coded prototype on the real design system, built in days |
+| Stakeholder input | Documents and meetings at each gate | Stakeholders review the working prototype through their agents and decide asynchronously |
+| Specification | A spec handed from analyst to engineer | Acceptance criteria and stakeholder conditions written as tests, approved by a person other than the builder |
+| Build | Engineers write the code in sprints | Agents write code until the tests pass; engineers own intent and quality |
+| Testing and review | A QA phase, then line-by-line code review | Machines verify every change; human review scales with risk tier |
+| Release | Batched releases after a change board | Continuous merge behind a feature flag, then staff, 1% and everyone, approved by tier |
+| After release | Rarely measured | Each feature's outcome metric is read and a keep, kill or iterate decision is logged |
+
+**The rhythm changes too.** Scrum ties planning, review and retrospectives to one two-week clock, sized for a time when building took weeks. Here each activity runs on its own cadence:
+- A daily written digest replaces the stand-up.
+- Planning becomes a continuous flow with limits on work in progress.
+- A weekly outcome review replaces the sprint review and retrospective.
+- Strategy, funding and risk appetite are set quarterly.
 
 ## The seven pillars
 
