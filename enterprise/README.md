@@ -18,7 +18,7 @@ Open [`ai-native-bank.html`](ai-native-bank.html) in a browser to see the versio
 1. **People decide; agents do the work.** Every agent acts for a named person who is accountable for its output.
 2. **Automate every check that can be automated, and run it on every change.** People spend their attention on judgement, exceptions and sampling.
 3. **Decouple teams; do not synchronise them.** The goal is fewer dependencies between teams, not a shared timetable.
-4. **Stakeholders self-serve.** Risk, legal, brand, finance and product owners question the work directly through their own agents, asynchronously and at their own pace, without waiting for a briefing or a meeting slot. Product managers stop translating and spend that time on product decisions.
+4. **Stakeholders self-serve.** Risk, legal, brand, finance and product owners question the work directly through their own agents, asynchronously and at their own pace, without waiting for a briefing or a meeting slot. They can raise a question or a risk the moment they spot it, and it is logged and routed to the right owner. Product managers stop translating and spend that time on product decisions.
 
 ## Who is in it
 
