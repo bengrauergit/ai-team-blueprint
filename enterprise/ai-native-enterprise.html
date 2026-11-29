@@ -451,6 +451,62 @@ a{color:var(--human)}
   </div>
 </section>
 
+<section class="wide">
+  <div class="col">
+    <h2>How testing fits</h2>
+    <p>The pod's build loop does the work, and CI decides. Every stakeholder condition that can be checked becomes a test, and each approval is tied to those tests.</p>
+  </div>
+  <figure>
+    <div class="fig">
+      <svg viewBox="0 0 960 200" role="img" aria-labelledby="tstT tstD">
+        <title id="tstT">Testing and verification</title>
+        <desc id="tstD">Criteria, made of pod acceptance criteria plus triggered stakeholder conditions, feed a build loop where a builder writes failing checks then code. An independent tester walks the criteria; failures loop back, and after five passes the loop escalates to a decision request. Passing work goes to CI, which reruns every check, locks bound tests and signs the result into the evidence ledger. Planted faults measure the tester, and Line 2 samples the ledger blind on a second vendor.</desc>
+        <defs>
+          <pattern id="stripe4" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+            <rect width="6" height="6" class="stripe-bg"/><line x1="0" y1="0" x2="0" y2="6" class="stripe-fg"/>
+          </pattern>
+          <marker id="arr4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" style="fill:var(--muted)"/></marker>
+        </defs>
+
+        <rect x="376" y="4" width="184" height="26" rx="4" class="dash"/>
+        <text x="468" y="21" text-anchor="middle" class="t11">Planted faults measure the tester</text>
+        <path d="M468 30 V44" class="dot"/>
+        <rect x="744" y="4" width="192" height="26" rx="4" class="dash"/>
+        <text x="840" y="21" text-anchor="middle" class="t11">Line 2 samples blind, vendor B</text>
+        <path d="M852 30 V44" class="dot"/>
+
+        <rect x="0" y="44" width="168" height="76" rx="5" class="bh"/>
+        <text x="12" y="66" class="t12 b">Criteria</text>
+        <text x="12" y="86" class="t11">pod acceptance criteria</text>
+        <text x="12" y="102" class="t11">+ stakeholder conditions</text>
+        <rect x="192" y="44" width="168" height="76" rx="5" style="fill:url(#stripe4);stroke:var(--agent);stroke-width:1.2"/>
+        <text x="204" y="66" class="t12 b">Build loop</text>
+        <text x="204" y="86" class="t11">builder writes failing</text>
+        <text x="204" y="102" class="t11">checks, then code</text>
+        <rect x="384" y="44" width="168" height="76" rx="5" style="fill:url(#stripe4);stroke:var(--agent);stroke-width:1.2"/>
+        <text x="396" y="66" class="t12 b">Independent tester</text>
+        <text x="396" y="86" class="t11">walks criteria and</text>
+        <text x="396" y="102" class="t11">edge cases</text>
+        <rect x="576" y="44" width="168" height="76" rx="5" class="bc"/>
+        <text x="588" y="66" class="t12 b">CI reruns and signs</text>
+        <text x="588" y="86" class="t11">controls, bound tests</text>
+        <text x="588" y="102" class="t11">locked, fails closed</text>
+        <rect x="768" y="44" width="168" height="76" rx="5" class="box"/>
+        <text x="780" y="66" class="t12 b">Evidence ledger</text>
+        <text x="780" y="86" class="t11">signed CI attestation;</text>
+        <text x="780" y="102" class="t11">approvals tied to tests</text>
+
+        <path d="M168 82 H188 M360 82 H380 M552 82 H572 M744 82 H764" class="ln" marker-end="url(#arr4)"/>
+        <path d="M468 120 V146 H276 V124" class="ln" marker-end="url(#arr4)"/>
+        <text x="372" y="162" text-anchor="middle" class="t11 m">fails: fix and retry, up to 5 passes</text>
+        <path d="M500 120 V180 H560" class="ln" marker-end="url(#arr4)"/>
+        <text x="566" y="184" class="t11 m">still failing after 5: decision request to the product lead</text>
+      </svg>
+    </div>
+    <figcaption>The loop's own receipts are claims. Only CI's signed rerun counts as evidence. Conditions that need judgement, such as brand tone, go to a person as a decision request instead of becoming a test.</figcaption>
+  </figure>
+</section>
+
 <section class="col">
   <h2>Where it goes wrong</h2>
   <div class="tbl">
