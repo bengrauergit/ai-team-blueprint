@@ -1,359 +1,152 @@
-# Enterprise: AI-Native Enterprise Delivery
+# AI-Native Enterprise Delivery
 
-The solo blueprint, extended to a large regulated enterprise. This is a working draft.
+How a large regulated enterprise can organise people, AI agents and oversight to deliver change faster and more safely.
 
-Open [`ai-native-enterprise.html`](ai-native-enterprise.html) in a browser to see the version with the org chart, the timeline and the system diagram. The technical design is in [`technical-solution.md`](technical-solution.md).
+Supporting material: [system design](technical-solution.md), [programme plan](programme-plan.md), and an [illustrated version](ai-native-enterprise.html) of this document.
 
-## SCQA
+## Summary
 
-- **Situation.** Large enterprises ship change through a familiar model: agile squads, specialist roles, stage gates and approval boards. Risk, legal and brand review documents that product managers prepare for them.
-- **Complication.** AI agents can now build a working version of a feature in days, but oversight has not changed. The same reviewers sit on the same weekly boards, and product managers still spend much of their week turning tickets and specs into decks and emails. Adding AI to today's gates makes the queue longer, and it adds new risks: correlated AI errors, prompt injection and rubber-stamping.
-- **Question.** How should an enterprise organise people, agents and oversight to lift the whole delivery team's velocity and outcomes, and be safer than it is today?
-- **Answer.** Redesign oversight, not just coding. Small accountable pods work with agents. Risk, legal and brand publish rules that run on every change, and risk tiers decide how many people are involved. Automated checks cover every change; human judgement is sampled by risk, so the people in risk and control spend their time on judgement. Stakeholders get immediate plain-English answers from agents instead of briefings. Every decision is logged. Target 3x for the whole delivery team, claiming 10x only within the T0/T1 slice and for experiments run, and prove it in a programme of about 26 weeks against the organisation's own baseline.
+**Situation.** Large enterprises deliver change through agile teams, specialist hand-offs, stage gates and approval boards. Risk, legal and brand functions review documents that product managers prepare for them.
 
-## Four operating principles
+**Complication.** AI agents can now produce working software in days, but oversight has not changed. Reviews still happen at the same boards, on the same calendars, and product managers still spend much of their time translating technical work for stakeholders. Adding AI to this process increases the volume of change waiting for review and introduces new risks, including correlated AI errors and prompt injection.
 
-1. **People decide; agents do the work.** Every agent acts for a named person who is accountable for its output.
-2. **Automate every check that can be automated, and run it on every change.** People spend their attention on judgement, exceptions and sampling.
-3. **Decouple teams; do not synchronise them.** The goal is fewer dependencies between teams, not a shared timetable.
-4. **Stakeholders self-serve.** Risk, legal, brand, finance and product owners can ask an agent about a feature at any moment and get an immediate, sourced answer in plain English, drawn from the live tickets, designs, code and test results. Nobody waits for the product manager, a briefing pack or a meeting slot, and each stakeholder works at their own pace. They can raise a question or a risk the moment they spot it, and it is logged and routed to the right owner. Product managers stop translating and spend that time on product decisions.
+**Question.** How should the enterprise organise people, agents and oversight to raise the velocity of the whole delivery team while reducing risk?
 
-## Who is in it
+**Answer.** Redesign oversight, not only engineering. Small accountable teams work with agents. Control functions publish rules that run automatically on every change. Each change's risk determines how many people review it. People approve what a change must do, and machines verify that it does it. Stakeholders query the work directly instead of waiting for briefings. Delivery moves from a sequence of hand-offs to two continuous tracks, paced by risk rather than by the calendar. The target is three times the current velocity for the whole delivery team, with larger gains on low-risk work.
 
-- **Product pods** of two to three people (product lead, design engineer, product engineer), each person with their own agents, own a service end to end and run what they build. A person other than the builder approves the tests before build starts, and machines verify the code against those tests; human code review scales with risk tier (see the velocity section). Independence is per person: one engineer running two agents is one party.
-- **Platform team:** evidence ledger, risk-tier router, agent tooling, feature flags, design system. It runs as a product, with self-serve onboarding for pods.
-- **Core platforms:** a specialist team for legacy core systems, not split into pods.
-- **Line 1 risk** sits in the business line. It runs the risk process, advises the business risk owner and pre-assesses changes against risk appetite. The decision itself belongs to the business.
-- **Control plane:** Line 2 risk (independent, reports to the CRO), legal and compliance, brand, and security and privacy. These functions publish controls and standing conditions instead of reviewing documents.
-- **Business functions:** product owners (P&L), marketing and finance. They are a separate structure with their own reporting lines. Each pod's product lead has a dotted line to the product owner: the product lead delivers against that owner's P&L without reporting to them.
-- **Internal audit** audits the controls and the evidence ledger, not individual changes.
-- **Decision layer:** stakeholder agents in Teams, email and Jira. Every decision is logged.
+## The cost of the current model
 
-Business analysis, QA and release management move into the pods and the automated checks.
+The current model costs a large enterprise in three ways: value delivered late, skilled people occupied with non-delivery work, and change failures that approval boards do not prevent. Adding AI tools without changing the process increases all three.
 
-| Role | Accountable for | Agents do |
-|---|---|---|
-| Product lead | Priorities, trade-offs, resolving stakeholder conflicts. No longer translates the work for stakeholders. | Draft briefs, triage escalations |
-| Product engineer | Whether it works and is safe to ship; can explain any sampled piece of agent-written code | Write code against approved tests |
-| Design engineer | The customer experience, built in code | Generate variants, check brand and accessibility |
-| Line 1 risk | Running the risk process, first-line monitoring, advising the risk owner | Pre-assess changes against risk appetite |
-| Line 2 risk | Turning risk appetite into controls; sampling and challenge | Blind review of a fixed statistical sample, on a different AI vendor |
-| Product owners, marketing | P&L and commercial outcomes; standing conditions on pricing, offers and campaigns; a monthly pipeline of ranked bets | P&L and campaign views of the work |
-| Legal, brand | Standing conditions, pre-approved condition templates, and the decision when one is triggered | Plain-language summaries, issue flags |
-
-## How a change ships
-
-A router applies fixed rules to set each change's risk tier. The rules look at what the change touches: data, money, customer-facing content, and whether it can be rolled back. They read paths tagged in a catalogue that lives in the repo, plus semantic triggers: configuration values that affect price or fees, disclosure placement, and shared libraries. Schema and data-write changes are T2 at minimum, and CI rejects new untagged paths. An AI reviewer can raise a tier but never lower it.
-
-| Tier | Example | Who approves |
-|---|---|---|
-| T0 | Help-text fix, internal tool | Automatic, with evidence logged |
-| T1 | Layout change with no new data or money flow | Explicit test approval by a second person, automated checks, and a random 10% human code sample plus anything the reviewer agent flags. Deemed approved after 48 hours only if no standing condition is triggered; a triggered condition re-tiers the change to T2. |
-| T2 | Moves money, changes a disclosure, uses data in a new way | Business risk owner, advised by Line 1 risk, plus any triggered stakeholders |
-| T3 | New regulated product, critical operation, data migration | Accountable executive, advised by Line 1 risk, after Line 2 review |
-
-Work runs on two tracks.
-
-- **Discovery** decides whether to build. It covers a brief, a coded prototype, review by the stakeholders a change triggers, and customer sessions.
-- **Delivery** builds the change properly and releases it safely. Stakeholder conditions become automated tests, agents build until the tests pass, and automated controls run on every change. The code merges with its feature flag off, then goes to a staff pilot, then 1% of customers, then everyone. How exposure is approved depends on the tier: a rollout policy approved once for T0 and T1, one approval per change for T2, and each step for T3 (see the velocity section).
-
-**Worked example (illustrative T2 change): automatic refunds for late deliveries.** It is T2 because it moves money and changes customer terms.
-
-| Day | Step |
+| Cost | Evidence |
 |---|---|
-| 0 to 6 | Discovery: brief, prototype, four stakeholders review, six customers try it. One 20-minute meeting, to settle a brand and marketing disagreement. The terms are locked here, so any customer notice clock starts now. |
-| 6 to 12 | Delivery: conditions become tests, agents build. |
-| 12 | Tests pass and CI signs, then merge with the flag off. The risk owner approves the rollout plan, with its stop conditions. |
-| 13 to 15 | Staff pilot on real accounts. |
-| 15 | Guardrails held, so the rollout promotes automatically to 1% of customers. |
-| 16 to 20 | Rollout to everyone, new customers first if the notice period has not yet run. |
+| Delay | Organisations in the top quartile for software capability grew revenue four to five times faster than those in the bottom quartile ([McKinsey](https://www.mckinsey.com/capabilities/operations/our-insights/developer-velocity-how-software-excellence-fuels-business-performance)). The relationship is a correlation, not proof of cause. |
+| Capacity | Half of developers and managers lose more than ten hours a week to organisational friction, and about 16% of developer time is spent writing code ([Atlassian, 2025](https://www.atlassian.com/blog/developer/developer-experience-report-2025)). |
+| Failure | TSB's failed 2018 platform migration cost it about £330m, including £125m in customer compensation, as the bank reported in February 2019 ([ITPro](https://www.itpro.com/business-strategy/it-infrastructure/369753/tsb-bank-fined-48-million-over-botched-it-upgrade)), followed by a £48.65m regulatory fine in 2022 ([FCA](https://www.fca.org.uk/news/press-releases/tsb-fined-ps4865m-operational-resilience-failings)). Knight Capital lost over $460m in 45 minutes from a faulty deployment ([SEC](https://www.sec.gov/news/press-release/2013-222)). Over 90% of large enterprises estimate an hour of downtime costs more than $300,000 ([ITIC, 2024](https://itic-corp.com/?p=3152)). |
+| Approval boards | Formal external change approval shows no link to lower change failure rates and is associated with slower delivery ([DORA](https://dora.dev/capabilities/streamlining-change-approval/)). |
+| AI without redesign | Teams with high AI adoption merged 98% more pull requests, but review time rose 91% and organisation-level delivery did not improve ([Faros, 2025](https://www.faros.ai/blog/ai-productivity-paradox-report-2025)). Experienced developers using AI were 19% slower while believing they were 20% faster ([METR, 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)). |
 
-This is about three weeks from idea to customers, and it holds only because the notice clock starts in discovery or the change reaches new customers first. That figure and today's baseline are both estimates, so measure your own lead time before quoting either.
+For an enterprise with 50 delivery teams of eight people, we estimate the annual cost at $28m to $135m. This comprises $9m to $15m of capacity lost to non-delivery work, $18m to $90m of value delayed by a four-month lead time, and $1m to $30m in expected change-failure costs. It excludes rare, severe failures of the TSB or Knight Capital kind. The largest variables are the value of a feature per month and the gap in lead time, and both should be measured first.
 
-## How stakeholders take part
+## The target state
 
-**Self-serve, not translated.** A stakeholder can ask "what does this feature do, who does it affect, and what could go wrong?" at any point and get a full plain-English answer straight away. Product leads no longer write decks, briefing documents or summary emails to explain the work.
-
-- The agent reads the same tickets, designs, code and test results the pod uses, and answers in the stakeholder's terms: P&L, risk, legal or brand.
-- Every answer links to its source.
-- Access is read-only and limited to what each stakeholder is entitled to see.
-
-The product lead's time goes to decisions and escalations, not translation.
-
-Stakeholders register **standing conditions** once, for example "any change to fee disclosures comes to me". After that they see only the work that triggers one of their conditions. Legal and other functions publish **pre-approved condition templates**, each with a named approver per test type, so common conditions become tests without a fresh review.
-
-- Each condition has an owner and a response deadline.
-- Every quarter, each condition is scored on how often it changed an outcome. Conditions with low scores are retired. Without this, the change board simply reappears inside Teams.
-
-When a condition fires, the stakeholder receives a **decision request**. It contains:
-
-- the decision being asked for
-- which condition triggered it
-- the exact version under review
-- the risk tier, and whether silence counts as approval
-- the options: approve, approve with conditions, ask, raise a risk, object, or request a meeting
-
-Three rules apply to every decision request:
-
-- An approval covers only the version the stakeholder saw. The AI summary is a guide, not evidence.
-- Conditions become tests. If a later change breaks one, the decision reopens.
-- The agent never decides. Conflicting positions go to the product lead as a single decision with options.
-
-## How the system fits the organisation
-
-Four layers, plus shared services. The full design is in [`technical-solution.md`](technical-solution.md).
-
-| Layer | What is in it |
-|---|---|
-| People | Pods, Line 1 risk, control plane, business functions, internal audit |
-| Interfaces | IDE, Figma and Jira for pods; Teams, email and a Jira sidebar for stakeholders; a read-only audit console |
-| AI engine | An orchestrator that checks who is asking and routes the request. Model-based agents from two vendors: builder, test author, stakeholder lens, and a second-vendor reviewer. Fixed-rule components: risk-tier router, controls engine. |
-| Systems of record | Code and CI, Jira and Confluence, Figma and the design system, test results, feature flags |
-| Shared services | Policy store (risk appetite, standing conditions, decision rights, and settings such as pod shape, tiers, review depth and sample rates), identity and access, evidence ledger |
-
-- **AI explains, people decide, rules enforce.** No agent can approve a change or lower its risk tier, and no gate depends on a model call. The reviewer agent can only add scrutiny; if it times out, the change goes to the human sample.
-- **Answers respect existing access.** The agent reads through each person's own permissions and quotes a source for every claim. If it cannot find a source, it says so.
-- **Approvals are bound to what was seen.** Each decision is signed evidence tied to the part of the change it covers, and it reopens automatically if that part changes.
-- **Two independent checks.** A second-vendor reviewer agent checks every change automatically. Line 2's blind review is separate and runs on a fixed statistical sample.
-- **Mostly integration.** The new build is the decision workflow, the router, the evidence store and the rollout automation: about 28 to 34 engineer-weeks for the pilot, including the durability controls (estimate), plus vendor risk assessments.
-- **Hardest part deferred.** Connecting each person's access across tools is harder than the AI, so the full stakeholder lens waits until the pilot shows translation is on the critical path. A thin lens is the fallback.
-- **Durability built in.** Controls can be replayed over the ledger history; new dependencies must be on an allowlist, because models invent package names; model upgrades roll out one pod at a time; and a regulatory fallback mode restores full human code review if a regulator mandates it.
-
-## Where it goes wrong
-
-| Risk | Countermeasure |
-|---|---|
-| Consultation creep | Score conditions quarterly and retire low scorers |
-| Rubber-stamping | Plant known faults and publish who catches them |
-| Correlated AI errors | A second-vendor reviewer on every change, a blind Line 2 sample, and human sampling. This reduces the risk; it does not remove it. |
-| Prompt injection | Reviewer agents hold no approval rights and no secrets, deterministic controls back them up, and injection canaries are tested |
-| Gaming the metric | Pre-register outcome metrics with a minimum detectable effect, set a size floor so trivial T0 items do not count as features, and track router overrides |
-| Coupling and funding | Pilot on a journey already separate from core systems, and agree product funding first |
-| Poor source material | Self-serve answers are only as clear as the tickets and designs beneath them, so product leads must keep those records clean |
-
-The model is designed to operate within existing change-management controls, for example SOX, and sector rules such as APRA CPS 230 and CPS 234 in financial services. Confirm this with internal audit before the pilot starts.
-
-## Velocity hypothesis and pilot
-
-### What "velocity" means here
-
-Velocity is how fast the **whole delivery team** gets approved features live and supported for customers.
-
-| Measure | Definition | Role |
+| | Current model | AI-native model |
 |---|---|---|
-| **Approved features live and supported, per whole-team FTE per month** | A customer-visible capability above a size floor, with its own acceptance criteria and a pre-registered outcome metric, approved at its tier, released to 100% of its audience, frontline enabled and support ready. The FTE denominator includes the allocated share of platform, control plane, product owners, design and support. | Headline |
-| Lead time, idea to live and supported | p50 and p85, by tier. Internal and external time split for T3. | Flow |
-| Hours per feature, by function | No function's hours may rise | Guardrail |
-| Tier mix and router overrides | Actual share at T0 to T3; how often a tier was raised or challenged | Makes slicing visible |
-| Absolute weeks saved | Baseline lead time minus new lead time, summed over features | Plain-language result |
-| Approved changes shipped | Merged changes that reached 100% exposure, all tiers | Engineering health |
-| WIP | Features in progress per pod, by stage | Flow |
+| Teams | Squads of eight to ten with specialist hand-offs | Teams of two to three, each person working with agents |
+| Oversight | People review documents and attend boards | Rules run on every change; people judge exceptions |
+| Approval | Every change follows the same path | The level of review depends on the change's risk |
+| Code review | A person reads every change | A person approves the tests in advance; machines verify the code |
+| Stakeholder engagement | Briefings, emails and meetings | Direct, on-demand answers from agents, with decisions recorded |
+| Audit evidence | Assembled manually before an audit | Generated automatically as work happens |
 
-Report every measure per tier, alongside the actual tier mix.
+## How the workflow changes
 
-**Anti-slicing rule.** The blended number is calculated at the **baseline tier mix**, so splitting one T2 feature into five T0 features does not raise it. The baseline tiers the full two-quarter population of features in the pilot journey by hand, using the same feature definition.
+Today's workflow is a relay in which each specialist completes a document and passes it on. In the AI-native model, two tracks run continuously. Discovery establishes what is worth building by producing a working version and testing it with stakeholders and customers. Delivery builds only what discovery has approved and releases it as quickly as its risk allows.
 
-**Little's law.** Lead time equals WIP divided by throughput. At 3x throughput, a WIP cap at 1.2x baseline gives lead time at 0.4x baseline; at 1.5x WIP lead time only halves. Agents make it cheap to start work, so WIP limits are required and are set from the baseline.
-
-### Tiered targets (estimates)
-
-| Tier | Lead-time gain | Throughput target |
+| Step | Current model | AI-native model |
 |---|---|---|
-| T0 | 5 to 20x | 10x |
-| T1 | 2 to 4x | 3 to 5x |
-| T2 | 1.3 to 2x | 1.5 to 2x |
-| T3 | 1.3 to 2x | 2 to 3x less effort per change, with more assurance: more rehearsals and reconciliation coverage |
-| **Whole team, at baseline mix** | At least 50% shorter | **3x** |
+| Brief | A requirements document refined over several sprints | A one-page brief; risk level and affected stakeholders identified on day one |
+| Design | Static designs approved before development | A working prototype on the production design system, built in days |
+| Stakeholder input | Documents and meetings at each gate | Stakeholders review the working prototype and respond asynchronously |
+| Specification | A specification passed from analyst to engineer | Requirements and stakeholder conditions written as automated tests, approved by someone other than the builder |
+| Build | Engineers write code in sprints | Agents write code until the tests pass; engineers own intent and quality |
+| Test and review | A QA phase, then manual code review | Automated verification of every change; human review in proportion to risk |
+| Release | Batched releases after a change board | Continuous release behind feature flags, to staff, then a small share of customers, then all customers |
+| After release | Rarely measured | Outcome measured; the feature is kept, changed or withdrawn |
 
-10x is claimed only within the T0/T1 slice and for experiments run, never for the whole team.
+Scrum's fixed two-week cycle is replaced by activities on their own cadence: a daily written status, continuous planning with limits on work in progress, a weekly outcome review, and quarterly decisions on strategy, funding and risk appetite.
 
-**Tier-mix arithmetic.** Weighting tier gains (T0 10x, T1 4x, T2 1.75x, T3 1.3x) by the baseline share of features:
+An illustrative example: a change that automatically refunds customers for late deliveries moves money and alters customer terms. A team builds a working prototype in days. The four stakeholders whose conditions it triggers review it, and one short meeting resolves a disagreement between brand and marketing. Their conditions become automated tests, agents build to them, and the risk owner approves a single rollout plan. The change reaches all customers in about three weeks, against several months today. This timeline is an estimate.
 
-| Mix (T0/T1/T2/T3) | Blended |
+## Seven pillars
+
+### 1. Accountable teams
+
+Teams of two to three people own a service from design to operation: a product lead, a design engineer and a product engineer, each working with agents. Every agent acts on behalf of a named person, who is accountable for its output. Business analysis, quality assurance and release management are absorbed into the team and its automated checks. Separation of duties is applied to people, not agents: one engineer running two agents counts as one party.
+
+### 2. Oversight as code
+
+Risk, legal, brand, security and privacy publish their requirements as rules that run on every change, rather than reviewing documents. Stakeholders register standing conditions once, for example "any change to fee disclosures requires my approval", and are notified only when a change triggers one. Each condition has an owner and a response time, and is reviewed quarterly against how often it changed an outcome, so that consultation does not grow unchecked.
+
+### 3. Risk-based pace
+
+Each change is assigned a risk tier by fixed rules based on what it affects: data, money, customer-facing content, and whether it can be reversed. An AI reviewer may raise a tier but never lower it.
+
+| Tier | Example | Release approval | Human code review |
+|---|---|---|---|
+| T0 | Help text, internal tools | Automatic, with evidence recorded | None |
+| T1 | Layout change with no new data or payments | A rollout policy approved once, then automatic | A random 10% sample, plus anything flagged |
+| T2 | Moves money, changes a disclosure, uses data in a new way | The business risk owner, once per change | The higher-risk parts of the change |
+| T3 | New regulated product, critical operation, data migration | The accountable executive, at each stage | Full review |
+
+Most delay in high-risk work is waiting rather than review. Replacing sequential committees with a single forum, engaging regulators early and in parallel with development, and starting customer notice periods when terms are agreed can shorten that work substantially without reducing scrutiny.
+
+### 4. Verification of intent
+
+Manual code review does not scale when agents produce many times more code. Instead, before work begins, someone other than the builder approves the tests that define what the change must do. That approval is always explicit. The tests are then locked, and every change is checked against them by mutation testing, a reviewer agent from a second AI vendor and the automated controls. Planted faults measure how reliably the system catches problems. The main risk, that agents learn to satisfy tests without meeting their intent, is managed through independent test authorship and minimum test-strength thresholds. If a regulator requires line-by-line review, a fallback mode restores full human review.
+
+### 5. Stakeholder self-service
+
+Stakeholders can ask an agent about any change at any time and receive an immediate answer in plain language, with every statement linked to its source. The agent draws on the same tickets, designs, code and test results the team uses, and shows each person only what they are entitled to see. When a standing condition is triggered, the stakeholder receives a decision request and can approve, approve with conditions, raise a risk, object or request a meeting, at a time that suits them. Product managers no longer prepare briefing material and can concentrate on product decisions.
+
+### 6. Evidence by design
+
+Every change, check and decision is recorded as it happens: who or what made the change, which controls ran and with what result, and who approved which version. An approval applies only to the version reviewed, and reopens automatically if a later change breaks one of its conditions. Internal audit can test the system once and rely on it, rather than sampling individual changes, and a faulty control can be re-run over past changes to identify everything it wrongly passed.
+
+### 7. Measurement and adaptability
+
+Velocity is measured as approved features in production and supported, per person across the whole delivery team, including platform, control, product, design and support staff. Results are reported by risk tier. Operating settings such as team size, risk tiers, review depth and sample rates are held as configuration and reviewed quarterly. All AI model calls pass through a single gateway, so vendors can be changed, and model upgrades are introduced one team at a time.
+
+## Operating model
+
+**Organisation.**
+- Delivery teams build and run services.
+- A platform team provides shared tooling as a product: the evidence ledger, risk routing, agent tooling, design system and feature flags.
+- First-line risk advises the business risk owner, who makes risk decisions.
+- The control functions publish rules and conditions: second-line risk, which reports independently to the chief risk officer, legal and compliance, brand, and security and privacy.
+- Business functions, including product owners, marketing and finance, keep their own reporting lines. Each team's product lead delivers against a product owner's P&L.
+- Internal audit assures the system rather than individual changes.
+
+**Technology.** People continue to use their existing tools: development tools and Jira for delivery teams, and Teams, email and Jira for stakeholders. Behind them sits a single AI layer comprising an orchestrator, model-based agents from two vendors, and rule-based components for risk routing and controls, supported by shared policy, identity and evidence services. AI explains and drafts; people decide; rules enforce. No control depends on a model being available. The [system design](technical-solution.md) gives the detail.
+
+## Expected impact
+
+| Tier | Expected reduction in lead time (estimate) |
 |---|---|
-| 15/35/40/10 | About 3.7x or more |
-| 5/25/50/20 | About 2.6x |
+| T0 | 5 to 20 times |
+| T1 | 2 to 4 times |
+| T2 | 1.3 to 2 times |
+| T3 | 1.3 to 2 times, with 2 to 3 times less effort and stronger assurance |
+| Whole delivery team | About 3 times, depending on the mix of work |
 
-This weighted average assumes each tier's capacity scales on its own. If the tiers compete for the same people, the effort-weighted figures are lower, about 2.5x and 2x, so report both. Check the real mix in week 1.
+The overall gain depends on the share of low-risk work. A portfolio weighted towards low-risk change could reach about 3.7 times; one dominated by regulated change, about 2.6 times. Gains of ten times are realistic only for low-risk work and for the rate of experimentation.
 
-### Hypothesis
+The model is also designed to be safer than the current one. Automated checks cover every change rather than a sample, human judgement is applied in proportion to risk, and evidence is complete and tamper-evident. It is intended to operate within existing change-management obligations, such as SOX, and sector rules such as APRA CPS 230 and CPS 234 in financial services, subject to confirmation by internal audit.
 
-> In one decoupled, non-critical journey, the whole delivery team will ship at least **3x approved features live and supported per whole-team FTE per month** over a 90-day measured run. This is measured at the baseline tier mix and compared with the journey's last two quarters. Over the same period, p50 lead time to live and supported falls by at least 50%, no function's hours per feature rise, WIP stays within its cap, and all guardrails hold.
+## Conditions for success
 
-**Guardrails**
-
-- **Customer harm at T2 and above:** count incidents. Allow zero severity-1 and no more severity-2 than the baseline count.
-- **Rework:** changes reverted or reopened within 14 days, no more than 1.5x the baseline count.
-- **Change failure rate:** report it, but judge it over 6 months. Around 100 changes is too few to separate a 2-point move from noise.
-- **Approver load:**
-  - p85 decision wait of 1 business day or less.
-  - No approver over budget two weeks running.
-  - Planted-fault catch rate at 3x load no more than 10 points below the rate at 1x.
-- **Outcome-read share:** at least 70% of shipped features get a powered read against their pre-registered metric, or a logged "not readable: extend or kill" decision, within 30 days. Report the win rate but do not target it; it is often around 10%.
-
-**Kill or reshape (the only set of kill criteria)**
-
-- **At day 45 of the run:**
-  - throughput is below 1.5x
-  - outcome-read share is below 50%
-  - WIP is above 1.5x baseline
-- **At day 60:**
-  - fewer than 30% of triggered stakeholders change anything
-  - features still need five or more decisions
-- **At day 90:** whole-team throughput is below 2x.
-- **At any time:**
-  - a severity-1 harm at T2 or above
-  - approver p85 wait over 2 business days for two weeks
-  - catch rate falling under load
-  - any function's hours per feature rising for a month
-  - pod members cannot explain randomly sampled agent-written code
-
-### Approval routing by tier
-
-| Tier | Approval | Promotion to 100% |
-|---|---|---|
-| T0, T1 | Rollout policy approved once per journey by the business risk owner | Automatic, gated on minimum sample size per stage. A breach or a missing metric pauses the rollout (fail closed). |
-| T2 | One approval per change, on a rollout plan with stop conditions | Automatic unless a guardrail or another signal trips, such as complaints, disclosure checks or money reconciliation |
-| T3 | Approval at each step | Manual |
-
-At T2 a human approval stays on each change because fast reliability guardrails miss slow harms: mis-disclosure, pricing errors, unsuitable sales. Internal audit must accept a pre-approved policy as change control.
-
-### Review the spec and tests, not the code
-
-Once pull requests triple, human code review becomes the scarcest capacity in the pod. The answer is to move human independence from the code to the intent.
-
-**Before build starts:**
-- A separate test-author agent drafts the acceptance tests and stakeholder-condition tests, working for a human other than the builder.
-- That human approves them explicitly. Test approval is never deemed by silence.
-- That approval is the independent oracle. It keeps separation of duties on what the change must do.
-
-**Machines then verify the code:**
-- The tests are locked, and the builder cannot edit them.
-- Mutation testing shows the tests actually catch faults.
-- Property-based and contract tests are used where they fit.
-- A second-vendor reviewer agent runs on every change as an automated check. It can only add scrutiny.
-- The controls engine runs on every change.
-
-| Tier | Human code review |
+| Condition | Consequence if not met |
 |---|---|
-| T0 | None |
-| T1 | None routinely. A random 10% sample, chosen independently of the reviewer agent, plus everything it flags or times out on. |
-| T2 | The actual diff of the risky scoped paths. A summary is only a guide. |
-| T3 | Full review |
+| Internal audit accepts approval of tests in place of code review, and pre-approved rollout policies | Low-risk work returns to manual code approval, and the overall gain falls to about 1.5 to 2 times |
+| The portfolio contains enough low-risk work | A threefold gain is not achievable without misclassifying risk |
+| Automated verification catches at least what manual review catches today | Defects emerge at volume and rework offsets the gain |
+| Product owners, support and frontline teams can absorb the pace of change | Delivery accelerates while the wider organisation becomes the constraint |
+| Delivery can be separated from core systems and funded on a continuing basis | Gains are limited to new, standalone services |
 
-**Main risk: agents gaming the tests (reward hacking).** An agent can pass tests without meeting the intent. Two mitigations:
-- **Independent test authorship.** Neither the builder nor the person the builder works for writes the tests its approval depends on.
-- **A mutation-score threshold on changed code.** The figure is set from the baseline; 80% is an estimate. Below it, the change blocks.
-
-Planted faults measure the whole verification stack, not just the tester, and the catch rate is published per tier. Internal audit must confirm that test approval plus machine verification satisfies change-control segregation of duties. If a regulator mandates human code review, the regulatory fallback mode switches every tier to full review.
-
-### Speeding up T3 approvals
-
-T3 work is slow mainly because it waits, not because it is examined. Remove the waiting, not the thinking.
-
-- **Committees.** One joint forum instead of a serial chain of 4 to 7. Conditional approval at concept stage. Board-approved risk envelopes per product class. Asynchronous decisions with a consent agenda and written resolutions. A higher meeting cadence for T3.
-- **Regulator.** Early "no surprises" engagement, run in parallel with the build. Legal triage of notification versus approval. Comfort agreed once per product class. Complete submission packs assembled by agents. Sandboxes where they exist. Later, read-only supervisor access to the ledger.
-- **Notice periods.** Lock terms in discovery and start the clock then. New customers first. Ship favourable changes immediately. Opt-in for existing customers. Digital notice and e-consent. Pre-approved notice templates.
-
-Pilot the joint forum, parallel regulator engagement and early notice first. Speculation: a 9-month T3 change could take 4 to 5. The legal points vary by jurisdiction, so confirm each with counsel.
-
-### Other mechanisms to add
-
-- **WIP limits:** a cap per pod and stage set from the baseline, for example 1.2x baseline WIP, enforced by a Jira automation rule on transitions.
-- **Decision-load budgets:** a weekly report of requests, waits and breaches, aggregated by role where works-council rules require it. Going over budget forces a response: retire a condition, delegate it, or add capacity.
-- **48-hour decision deadline:**
-  - At T1, a breach counts as approval only when no standing condition is triggered.
-  - At T2 and above, a breach escalates and never counts as approval.
-  - Test approval is always explicit.
-- **Flag expiry from day 1:** CI rejects flags without an owner and an expiry date. Kill switches are exempt.
-- **Whole-team enablement:**
-  - Support enablement and frontline training are tiered the same way approvals are.
-  - Agents draft support material from the approved tests.
-  - Line 2 samples a fixed statistical sample size, not a proportional share.
-  - Product owners run a monthly bet pipeline.
-  - Incentives and risk-owner scorecards, tied to approved throughput and guardrails, start on day 1.
-
-### Pilot sequence
-
-The programme runs about 26 weeks: about 2 to 6 weeks of tests before each part of the build, about 11 weeks of build, then a 90-day measured run.
-
-**Week 0: paper walkthrough.** Internal audit walks 5 past changes through the new routing on paper. No build.
-
-**Weeks 0 to 2: test the riskiest assumptions**
-
-1. **Value-stream study** (1.5 to 2 engineer-weeks). Tier the full two-quarter population by hand. Record stage timestamps from idea to live and supported, including frontline enabled and support ready; log each function's hours per feature; split internal from external lead time. This sets the baseline and the tier mix.
-2. **Shadow routing.** Route 50 past changes through the router rules. Zero under-tiering into T2 or above is allowed.
-3. **Wizard-of-Oz approver test** (about 1.5 FTE, no engineering).
-   - For two weeks, approvers receive 3x their usual volume as hand-written packets, including test-approval packets, because that is the new human gate.
-   - Plant enough faults to detect a 10-point drop in catch rate, or widen that guardrail.
-   - Measure waits and catch rate at 1x against 3x.
-4. **Map the T3 approval chain**, with each step's wait.
-5. **Bets and traffic check.** Count the credible, ranked bets.
-   - A clean read of a 1-point lift on 10% conversion needs about 29,000 users.
-   - If the journey cannot supply that, agree leading indicators now.
-6. **Spikes:** a guarded-release spike (can the flag platform gate on our metric source, and how late are the metrics?) and a mutation-testing spike (run time and CI cost).
-
-**Weeks 2 to 6: replay.** Replay the last 20 escaped defects through the test-first stack. The test-first review items wait for this result; tier-independent items such as the ledger and gateway start in week 2.
-
-**Weeks 2 to 13: build (estimates)**
-
-| Item | Engineer-weeks |
-|---|---|
-| Study, spikes and shadow routing | 2 to 3 |
-| Router: catalogue tags in the repo, semantic triggers, dependency allowlist, 4 weeks in shadow mode | 3 to 3.5 |
-| Decision requests, including test approval, step-up auth and 48-hour escalation | 5 to 6 |
-| Ledger: in-toto, KMS signing, WORM, replayable controls | 4 to 4.5 |
-| Gateway and identities: separation-of-duties and locked-test checks, per-pod budgets, reviewer fallback, staged model upgrades | 2.5 to 3.5 |
-| Rollout policy automation (8 or more if the analysis must be built) | 4 to 5 |
-| Telemetry: weekly raw export and decision-load report | 2 |
-| Outcome declaration check; read-outs scheduled by hand | 1 |
-| WIP limits and flag expiry check | 1 |
-| Incremental mutation testing and flaky-test quarantine | 1.5 to 2 |
-| Daily planted-fault replay per model version, merge queue and break-glass path | 2 to 2.5 |
-| **Total** | **28 to 34**, including about 8 to 10 of durability controls |
-
-The full lens agent and token broker are deferred. A thin lens (3 to 4 engineer-weeks) is built only if the study shows that preparing stakeholder material is on the critical path.
-
-**Weeks 13 to 26: the 90-day measured run.** Run a second cohort on shared control-plane staff in parallel, so approver load is measured where people serve more than one journey.
-
-**Preconditions, signed before the run**
-
-- Persistent pod funding, plus a portfolio review that ranks bets and can say no.
-- Internal audit has accepted the rollout policy, test-first review and the ledger as change control.
-- Environments, test data and CI capacity are ready for 3x output.
-- Change freezes, customer notice periods and frontline training lead times are on the pilot calendar.
-- The baseline and its tier mix are frozen and published.
-
-### Scale-out gates
-
-| Gate | Condition to pass | Add at this gate |
-|---|---|---|
-| 2 to 6 pods | Hypothesis met, guardrails held | Catalogue freshness SLO; feature sunset automation; flag-cleanup agent; ephemeral environments per pull request |
-| 6 to 20 pods | Approver load within budget at the new volume | Cap on conditions per function; a brownfield journey |
-| 20 to 50 pods | At least 2x for the whole team on brownfield work | Dependency register and contract tests between pods; a portfolio review across pods |
-
-Settings such as pod shape, tiers, review depth and sample rates are parameters in the policy store, reviewed quarterly, not fixed design.
-
-### Where we still disagree
-
-- **Pilot selection.** A decoupled, T0/T1-heavy journey flatters 3x. The result counts only alongside its tier mix, and scale-out needs a brownfield pass.
-- **Amdahl.** I accept that queues shrink everywhere, not just in coding. But the study must show them shrinking; until then, 1.33x is the honest ceiling for faster coding inside today's process.
-- **Outcome reads.** A guardrail, not the headline, agreed. But a feature that never gets a read is output, not velocity, so the 70% floor stays a kill criterion.
-
-## How to start
-
-The full sequence and the kill criteria are in the [velocity section](#velocity-hypothesis-and-pilot). In short:
-
-1. **Baseline (2 weeks).** Tier the full two-quarter population of features. For each one, count the approvals, how long each waited, whether any approval changed the outcome, and each function's hours. If fewer than one in five approvals changed anything, the organisation's own data makes the case.
-2. **Test before building (2 to 6 weeks).** Audit walkthrough, shadow routing, the approver test at 3x load, and the escaped-defect replay.
-3. **Build (about 11 weeks)**, then a **90-day measured run** in one journey that is not a critical operation. Staff it with two pods, one Line 2 control engineer, one lawyer writing rules, and the brand system owner. Stop or reshape it against the single set of kill criteria above.
+Each condition can be tested at low cost before significant investment. The [programme plan](programme-plan.md) sets out how.
 
 ## Sources
 
+- [McKinsey: Developer Velocity](https://www.mckinsey.com/capabilities/operations/our-insights/developer-velocity-how-software-excellence-fuels-business-performance)
+- [Atlassian: State of Developer Experience 2025](https://www.atlassian.com/blog/developer/developer-experience-report-2025)
+- [FCA: TSB fine](https://www.fca.org.uk/news/press-releases/tsb-fined-ps4865m-operational-resilience-failings)
+- [ITPro: TSB costs and fine](https://www.itpro.com/business-strategy/it-infrastructure/369753/tsb-bank-fined-48-million-over-botched-it-upgrade)
+- [SEC: Knight Capital](https://www.sec.gov/news/press-release/2013-222)
+- [ITIC: 2024 hourly cost of downtime](https://itic-corp.com/?p=3152)
 - [DORA: streamlining change approval](https://dora.dev/capabilities/streamlining-change-approval/)
+- [Faros: AI productivity paradox, 2025](https://www.faros.ai/blog/ai-productivity-paradox-report-2025)
+- [METR: AI and experienced developer productivity, 2025](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/)
 - [Google: DORA 2025 report](https://blog.google/technology/developers/dora-report-2025/)
-- [APRA: letter to industry on AI, April 2026](https://www.apra.gov.au/apra-letter-to-industry-on-artificial-intelligence-ai) (a financial-services regulator example)
 - [Kim et al.: correlated errors in large language models](https://arxiv.org/abs/2506.07962v1)
-- [CSA: prompt injection in AI code-review actions](https://labs.cloudsecurityalliance.org/research/csa-research-note-comment-control-github-prompt-injection-20/)
 
-Timelines and the worked example are illustrative estimates, not measured results.
+Figures described as estimates are illustrative and should be replaced with the organisation's own baseline.
