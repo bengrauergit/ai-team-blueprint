@@ -11,14 +11,14 @@ Open [`ai-native-bank.html`](ai-native-bank.html) in a browser to see the versio
 - AI agents can now produce a first working version of a feature in days.
 - Review and approval have not changed. It is the same lawyers, the same risk headcount and the same weekly change board.
 - The bottleneck has moved from building to oversight. Adding AI to today's approval steps makes the queue longer, not shorter.
-- Product managers still spend much of their week turning tickets, designs and specs into decks, documents and emails for stakeholders. Agents can now do that on demand.
+- Product managers still spend much of their week turning tickets, designs and specs into decks, documents and emails for stakeholders. An agent can now answer any stakeholder's question about a feature immediately, in plain English.
 
 ## Four operating principles
 
 1. **People decide; agents do the work.** Every agent acts for a named person who is accountable for its output.
 2. **Automate every check that can be automated, and run it on every change.** People spend their attention on judgement, exceptions and sampling.
 3. **Decouple teams; do not synchronise them.** The goal is fewer dependencies between teams, not a shared timetable.
-4. **Stakeholders self-serve.** Risk, legal, brand, finance and product owners question the work directly through their own agents, asynchronously and at their own pace, without waiting for a briefing or a meeting slot. They can raise a question or a risk the moment they spot it, and it is logged and routed to the right owner. Product managers stop translating and spend that time on product decisions.
+4. **Stakeholders self-serve.** Risk, legal, brand, finance and product owners can ask an agent about a feature at any moment and get an immediate, complete answer in plain English, drawn from the live tickets, designs, code and test results. Nobody waits for the product manager, a briefing pack or a meeting slot, and each stakeholder works at their own pace. They can raise a question or a risk the moment they spot it, and it is logged and routed to the right owner. Product managers stop translating and spend that time on product decisions.
 
 ## Who is in it
 
@@ -74,7 +74,7 @@ This is about three weeks from idea to customers. That figure and today's baseli
 
 ## How stakeholders take part
 
-**Self-serve, not translated.** Product leads no longer write decks, briefing documents or summary emails to explain the work. Stakeholders ask their own agent instead.
+**Self-serve, not translated.** A stakeholder can ask "what does this feature do, who does it affect, and what could go wrong?" at any point and get a full plain-English answer straight away. Product leads no longer write decks, briefing documents or summary emails to explain the work.
 
 - The agent reads the same tickets, designs, code and test results the pod uses, and answers in the stakeholder's terms: P&L, risk, legal or brand.
 - Every answer links to its source.
