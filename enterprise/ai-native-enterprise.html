@@ -103,9 +103,9 @@ a{color:var(--human)}
     <dt>Complication</dt>
     <dd>AI agents can now build a working version of a feature in days, but oversight has not changed. The same reviewers sit on the same weekly boards, and product managers still spend much of their week turning tickets and specs into decks and emails. Adding AI to today's gates makes the queue longer, and it adds new risks: correlated AI errors, prompt injection and rubber-stamping.</dd>
     <dt>Question</dt>
-    <dd>How should an enterprise organise people, agents and oversight so that it ships faster and is at least as safe?</dd>
+    <dd>How should an enterprise organise people, agents and oversight to lift team velocity and outcomes, and be safer than it is today?</dd>
     <dt>Answer</dt>
-    <dd class="ans">Redesign oversight, not just coding. Small accountable pods work with agents. Risk, legal and brand publish rules that run on every change, and risk tiers decide how many people are involved. Stakeholders get immediate plain-English answers from agents instead of briefings. Every decision is logged. Prove the model with a 90-day pilot measured against the organisation's own baseline.</dd>
+    <dd class="ans">Redesign oversight, not just coding. Small accountable pods work with agents. Risk, legal and brand publish rules that run on every change, and risk tiers decide how many people are involved. Agents apply those risk checks and controls to every change, every time, so automated checks cover every change, human judgement is sampled by risk, and the people in risk and control spend their time on judgement. Stakeholders get immediate plain-English answers from agents instead of briefings. Every decision is logged. Prove the model with a 90-day measured run against the organisation's own baseline, after cheap tests of the riskiest assumptions.</dd>
   </dl>
   <h2>Four operating principles</h2>
   <ol>
@@ -179,8 +179,8 @@ a{color:var(--human)}
         <text x="422" y="178" text-anchor="middle" class="t12 b">Product</text>
         <text x="422" y="194" text-anchor="middle" class="t12 b">engineer</text>
         <text x="422" y="212" text-anchor="middle" class="t11 ta">+ agents</text>
-        <text x="242" y="250" class="t12 m">Code is approved by a second</text>
-        <text x="242" y="268" class="t12 m">engineer, never its author.</text>
+        <text x="242" y="250" class="t12 m">Tests approved by someone</text>
+        <text x="242" y="268" class="t12 m">other than the builder.</text>
         <text x="242" y="292" class="t12 m">Pods run what they build.</text>
 
         <rect x="492" y="104" width="134" height="220" rx="6" class="bc"/>
@@ -216,7 +216,7 @@ a{color:var(--human)}
         <thead><tr><th>Role</th><th>Accountable for</th><th>Agents do</th></tr></thead>
         <tbody>
           <tr><td>Product lead</td><td>Priorities, trade-offs, resolving stakeholder conflicts. No longer translates the work for stakeholders.</td><td>Draft briefs, triage escalations</td></tr>
-          <tr><td>Product engineer</td><td>Whether it works and is safe to ship; can explain any line of code</td><td>Write and test code</td></tr>
+          <tr><td>Product engineer</td><td>Whether it works and is safe to ship; can explain any sampled piece of agent-written code</td><td>Write and test code</td></tr>
           <tr><td>Design engineer</td><td>The customer experience, built in code</td><td>Generate variants, check brand and accessibility</td></tr>
           <tr><td>Line 1 risk</td><td>Running the risk process, first-line monitoring, advising the risk owner</td><td>Pre-assess changes against risk appetite</td></tr>
           <tr><td>Line 2 risk</td><td>Turning risk appetite into controls; sampling and challenge</td><td>Blind review of samples on a different AI vendor</td></tr>
@@ -237,7 +237,7 @@ a{color:var(--human)}
         <thead><tr><th>Tier</th><th>Example</th><th>Who approves</th></tr></thead>
         <tbody>
           <tr><td>T0</td><td>Help-text fix, internal tool</td><td>Automatic, with evidence logged</td></tr>
-          <tr><td>T1</td><td>Layout change with no new data or money flow</td><td>Peer engineer and automated checks. Deemed approved after 48 hours only if no standing condition is triggered.</td></tr>
+          <tr><td>T1</td><td>Layout change with no new data or money flow</td><td>Test approval by a second person, automated checks and a 10% human code sample. Deemed approved after 48 hours only if no standing condition is triggered.</td></tr>
           <tr><td>T2</td><td>Moves money, changes a disclosure, uses data in a new way</td><td>Business risk owner, advised by Line 1 risk, plus any triggered stakeholders</td></tr>
           <tr><td>T3</td><td>New regulated product, critical operation, data migration</td><td>Accountable executive, advised by Line 1 risk, after Line 2 review</td></tr>
         </tbody>
@@ -249,7 +249,7 @@ a{color:var(--human)}
     <div class="fig">
       <svg viewBox="0 0 960 480" role="img" aria-labelledby="procT procD">
         <title id="procT">Timeline for one T2 change</title>
-        <desc id="procD">Discovery, days 0 to 6: brief, coded prototype, review by triggered stakeholders and six customers, then a build decision. Delivery, days 6 to 20: conditions become tests, agents build while automated controls run, peer approval and merge with the flag off on day 12, the business risk owner approves a staff pilot on day 12, staff use it days 13 to 15, the risk owner approves a 1% release on day 15, rollout to 100% by day 20. An evidence ledger runs underneath.</desc>
+        <desc id="procD">Discovery, days 0 to 6: brief, coded prototype, review by triggered stakeholders and six customers, then a build decision. Delivery, days 6 to 20: conditions become tests, agents build while automated controls run, tests pass and CI signs, merge with the flag off on day 12, the business risk owner approves the rollout plan on day 12, staff use it days 13 to 15, the rollout promotes automatically to 1% on day 15 because guardrails held, rollout to 100% by day 20. An evidence ledger runs underneath.</desc>
         <defs>
           <pattern id="stripe" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
             <rect width="6" height="6" class="stripe-bg"/><line x1="0" y1="0" x2="0" y2="6" class="stripe-fg"/>
@@ -291,13 +291,13 @@ a{color:var(--human)}
         <rect x="380" y="264" width="240" height="20" rx="3" class="bc"/>
         <text x="628" y="278" class="t12">Automated controls on every change</text>
         <path d="M620 292 l9 10 l-9 10 l-9 -10 z" class="bh"/>
-        <text x="636" y="306" class="t12">Peer approval; merged, flag off</text>
+        <text x="636" y="306" class="t12">CI signs; merged, flag off</text>
         <path d="M620 320 l9 10 l-9 10 l-9 -10 z" class="bc"/>
-        <text x="636" y="334" class="t12">Risk owner approves staff pilot</text>
+        <text x="636" y="334" class="t12">Risk owner approves rollout plan</text>
         <rect x="660" y="348" width="80" height="20" rx="3" class="bh"/>
         <text x="748" y="362" class="t12">500 staff, real accounts</text>
         <path d="M740 376 l9 10 l-9 10 l-9 -10 z" class="bc"/>
-        <text x="756" y="390" class="t12">Risk owner approves 1%</text>
+        <text x="756" y="390" class="t12">Auto-promote to 1%</text>
         <rect x="740" y="404" width="200" height="20" rx="3" class="bh"/>
         <text x="732" y="418" text-anchor="end" class="t12">Rollout 1% to 100%</text>
 
@@ -309,7 +309,7 @@ a{color:var(--human)}
     <figcaption>Bars are activities and diamonds are decisions. Solid blue: pod. Striped: agents. Dashed amber: risk, legal and brand. One 20-minute meeting, on day 4, settles a brand and marketing disagreement.</figcaption>
   </figure>
   <div class="col">
-    <p class="small">This takes about three weeks from idea to customers. That figure and today's baseline are both estimates, so measure your own lead time before quoting either.</p>
+    <p class="small">This takes about three weeks from idea to customers. Any customer notice period starts when the terms are locked in discovery, so it runs alongside the build rather than after it. That figure and today's baseline are both estimates, so measure your own lead time before quoting either.</p>
   </div>
 </section>
 
@@ -445,7 +445,7 @@ a{color:var(--human)}
       <li><strong>Answers respect existing access.</strong> The agent reads through each person's own permissions in Jira, GitHub and design tools, and quotes a source for every claim. If it cannot find a source, it says so.</li>
       <li><strong>Approvals are bound to what was seen.</strong> Each decision is signed evidence tied to the part of the change it covers, and it reopens automatically if that part changes.</li>
       <li><strong>Independent second line.</strong> Line 2 reviews samples with a different AI vendor and its own controls.</li>
-      <li><strong>Mostly integration.</strong> Identity, CI, feature flags and scanners already exist. The new build is the permission layer, the decision workflow and the evidence store: about 25 to 32 engineer-weeks for a pilot (estimate), plus vendor risk assessments, which may take longer.</li>
+      <li><strong>Mostly integration.</strong> Identity, CI, feature flags and scanners already exist. The new build is the permission layer, the decision workflow and the evidence store: about 28 to 34 engineer-weeks for a pilot (estimate), plus vendor risk assessments, which may take longer.</li>
       <li><strong>Hardest part first.</strong> The hardest part is connecting each person's access across tools, not the AI. A two-week test checks it before anything else is built, and a fallback is ready if it fails.</li>
     </ul>
   </div>
@@ -508,6 +508,35 @@ a{color:var(--human)}
 </section>
 
 <section class="col">
+  <h2>The velocity target</h2>
+  <p>The headline is <strong>3x for the whole delivery team</strong>, measured as approved features live and supported per whole-team FTE per month. Live and supported means released to 100%, with frontline staff enabled and support ready. The FTE count includes the allocated share of platform, control plane, product owners, design and support, so work cannot hide outside the pod. 10x is claimed only for the T0 and T1 slice and for experiments run.</p>
+  <p>The blended figure depends on the tier mix. With every tier on target, a light mix (15/35/40/10 across T0 to T3) gives about 3.7x, and a regulated mix (5/25/50/20) gives about 2.6x. Every result is reported per tier, next to the actual mix, with absolute weeks saved.</p>
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Tier</th><th>Day-90 target</th><th>Exposure approval</th><th>Human code review</th></tr></thead>
+      <tbody>
+        <tr><td>T0</td><td>10x</td><td>Rollout policy approved once, then automatic</td><td>None</td></tr>
+        <tr><td>T1</td><td>3 to 5x</td><td>Rollout policy approved once, then automatic</td><td>10% sample plus anything flagged</td></tr>
+        <tr><td>T2</td><td>1.5 to 2x</td><td>One approval per change, on a rollout plan with stop conditions</td><td>Risky paths only</td></tr>
+        <tr><td>T3</td><td>1.3 to 2x, with more assurance</td><td>Each step, as today</td><td>Full</td></tr>
+        <tr><td>Blended</td><td>3x</td><td></td><td></td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Review the tests, not the code.</strong> Someone other than the builder approves the acceptance and condition tests before build starts. Locked tests, mutation testing, a reviewer agent on a second vendor and the controls engine then verify the code. Human code review is kept only where risk justifies it. Independence holds per person: one engineer running two agents is one party, and test approval is never granted by silence.</p>
+  <p><strong>Speeding up T3.</strong> Replace a chain of committees with one joint forum, engage the regulator early and in parallel with the build, and start customer notice clocks when terms are locked in discovery. These could plausibly take a 9-month T3 change to 4 to 5 months (speculation; confirm legal points with counsel).</p>
+  <p><strong>Stop or reshape the pilot</strong> if any of these happen:</p>
+  <ul>
+    <li>whole-team throughput is below 1.5x at day 45, or below 2x blended at day 90</li>
+    <li>fewer than half of the features shipped get an outcome read</li>
+    <li>work in progress rises above 1.5x baseline, or any function's hours per feature rise</li>
+    <li>approvers wait more than 2 days at p85</li>
+    <li>there is any severity-1 customer harm</li>
+  </ul>
+  <p class="small">These targets are estimates. If 50 to 60% of the work is T2, T3 or brownfield, expect 1.5 to 2.5x blended. The whole programme runs about 26 weeks: up to 6 weeks of tests, about 11 weeks of build, then the 90-day measured run.</p>
+</section>
+
+<section class="col">
   <h2>Where it goes wrong</h2>
   <div class="tbl">
     <table>
@@ -518,6 +547,11 @@ a{color:var(--human)}
         <tr><td>Correlated AI errors</td><td>Use a different vendor for Line 2, review blind, and keep human sampling. This reduces the risk but does not remove it.</td></tr>
         <tr><td>Prompt injection</td><td>Reviewer agents hold no approval rights and no secrets, deterministic controls back them up, and injection canaries are tested regularly</td></tr>
         <tr><td>Coupling and funding</td><td>Pilot on a journey that is already separate from core systems, and agree product funding first</td></tr>
+        <tr><td>Wider team clogs</td><td>Tier support and training like approvals, let agents draft support material from approved tests, and run a second cohort on shared control-plane staff</td></tr>
+        <tr><td>Wrong control found late</td><td>Controls can be replayed over ledger history to find every change they wrongly passed</td></tr>
+        <tr><td>Reviewer agent down</td><td>A timeout routes the change to human sampling instead of blocking it</td></tr>
+        <tr><td>Invented packages</td><td>New dependencies must be on an allowlist</td></tr>
+        <tr><td>Model upgrades</td><td>Roll out one pod at a time and compare planted-fault catch rates</td></tr>
       </tbody>
     </table>
   </div>
@@ -527,23 +561,10 @@ a{color:var(--human)}
 <section class="col">
   <h2>How to start</h2>
   <ol>
-    <li><strong>Baseline, 2 weeks.</strong> For the last 20 features shipped, count the approvals, how long each waited, and whether any changed the outcome. If fewer than one in five did, the organisation's own data makes the case. Also ask product managers to log a fortnight of hours spent preparing stakeholder material, since that is the time self-serve should recover.</li>
-    <li><strong>Pilot, 90 days.</strong> Pick one journey that is not a critical operation. Staff it with two pods, one Line 2 control engineer, one lawyer writing rules, and the brand system owner. Track:
-      <ul>
-        <li>idea-to-customer time</li>
-        <li>decisions per feature</li>
-        <li>wait per decision</li>
-        <li>product lead hours spent preparing stakeholder material (target: near zero)</li>
-        <li>stakeholder hit rate: how often a triggered stakeholder changes the outcome</li>
-        <li>planted-fault catch rate</li>
-        <li>change failure rate, since DORA links AI adoption to lower stability</li>
-      </ul></li>
-    <li><strong>Stop at day 60 if</strong> any of these is true:
-      <ul>
-        <li>fewer than 30% of triggered stakeholders change anything</li>
-        <li>features still need five or more decisions</li>
-        <li>pod members cannot explain agent-written code chosen at random</li>
-      </ul></li>
+    <li><strong>Week 0: audit walkthrough.</strong> With internal audit, re-run 5 past changes on paper under test-first review and the tiered rollout policy. No build. If audit says no, T0 and T1 revert to human code approval and the target drops to about 1.5 to 2x.</li>
+    <li><strong>Weeks 0 to 2: baseline.</strong> Tier the full two quarters of work by hand and shadow-route 50 changes, allowing no under-tiering into T2. Log every function's hours per feature, the T3 approval chain, and the time product leads spend preparing stakeholder material. Run the approver test at 3x load with planted faults.</li>
+    <li><strong>Weeks 2 to 6: defect replay.</strong> Run the last 20 escaped defects through the test-first stack and compare its catches with what human review caught at the time.</li>
+    <li><strong>Then build, then measure.</strong> About 11 weeks of build, then the 90-day run. The stop criteria in the velocity section above are the only ones.</li>
   </ol>
 </section>
 
